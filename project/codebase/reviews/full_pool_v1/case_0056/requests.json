@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "requests": [
+    {
+      "trial_id": "d907db3f1133b433aca2",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_keys_before_target = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            counts_of_keys_before_target[nums[i + 1]] += 1\n    return counts_of_keys_before_target.most_common(1)[0][0] if counts_of_keys_before_target else None\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "d3f20c97753900154b46",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_targets_after_key = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            counts_of_targets_after_key[nums[i + 1]] += 1\n    return counts_of_targets_after_key.most_common(1)[0][0] if counts_of_targets_after_key else None\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "7c9fb5dfa2b72f6b38e9",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "b5208d4b839fc7bca5f3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_keys_before_target = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            counts_of_keys_before_target[nums[i + 1]] += 1\n    return counts_of_keys_before_target.most_common(1)[0][0] if counts_of_keys_before_target else None\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "93c88a6c24be28a74332",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "9678ff700f1944c02de8",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_targets_after_key = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            counts_of_targets_after_key[nums[i + 1]] += 1\n    return counts_of_targets_after_key.most_common(1)[0][0] if counts_of_targets_after_key else None\n\n"
+        }
+      ]
+    }
+  ]
+}

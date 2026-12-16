@@ -1,0 +1,20 @@
+{
+  "trial_id": "0015a91b1325c96fa281",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n    return value_1\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "c73a38620ef63031f90f1b0d78507ed8635662aa9f6c876d8cd70b3ea0648449",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation finds each exam question in the student answers and returns the letter corresponding to the matching correct option. This matches the specification for valid inputs.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

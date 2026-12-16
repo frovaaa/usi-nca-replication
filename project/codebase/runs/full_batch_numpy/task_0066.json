@@ -1,0 +1,31 @@
+{
+  "task_id": 66,
+  "original_mceval_id": "F#/30",
+  "prompt": "from typing import List, Tuple\n\ndef find_fourth_vertex(coordinates: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Given the coordinates of three vertices of a rectangle, this function computes \n    the coordinates of the fourth vertex. The rectangle is assumed to have sides \n    parallel to the coordinate axes.\n\n    Example:\n    >>> find_fourth_vertex([(5, 5), (5, 7), (7, 5)])\n    (7, 7)\n\n    >>> find_fourth_vertex([(10, 20), (30, 10), (10, 10)])\n    (30, 20)\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([(5, 5), (5, 7), (7, 5)]) == (7, 7), \"Test Case 1 failed\"\n    assert candidate([(10, 20), (30, 10), (10, 10)]) == (30, 20), \"Test Case 2 failed\"\n    assert candidate([(2, 2), (2, 4), (4, 2)]) == (4, 4), \"Test Case 3 failed\"\n    assert candidate([(3, 3), (6, 3), (3, 6)]) == (6, 6), \"Test Case 4 failed\"\n    assert candidate([(8, 10), (5, 10), (5, 7)]) == (8, 7), \"Test Case 5 failed\"\n    assert candidate([(12, 15), (9, 12), (12, 12)]) == (9, 15), \"Test Case 6 failed\"\n\ndef test_check():\n    check(find_fourth_vertex)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_fourth_vertex(coordinates: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Given the coordinates of three vertices of a rectangle, this function computes \n    the coordinates of the fourth vertex. The rectangle is assumed to have sides \n    parallel to the coordinate axes.\n\n    Example:\n    >>> find_fourth_vertex([(5, 5), (5, 7), (7, 5)])\n    (7, 7)\n\n    >>> find_fourth_vertex([(10, 20), (30, 10), (10, 10)])\n    (30, 20)\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:26:56.854588+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_fourth_vertex(coordinates: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Given the coordinates of three vertices of a rectangle, this function computes \n    the coordinates of the fourth vertex. The rectangle is assumed to have sides \n    parallel to the coordinate axes.\n\n    Example:\n    >>> find_fourth_vertex([(5, 5), (5, 7), (7, 5)])\n    (7, 7)\n\n    >>> find_fourth_vertex([(10, 20), (30, 10), (10, 10)])\n    (30, 20)\n    \"\"\"\n    x_coords = [coord[0] for coord in coordinates]\n    y_coords = [coord[1] for coord in coordinates]\n    \n    x1, x2, x3 = x_coords\n    y1, y2, y3 = y_coords\n    \n    x4 = x1 + (x3 - x2)\n    y4 = y2 + (y3 - y1)\n    \n    return (x4, y4)\n```",
+  "input_tokens": 189,
+  "output_tokens": 240,
+  "peak_allocated_gpu_mib": 29275.5810546875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 8.294,
+  "code": "from typing import List, Tuple\n\ndef find_fourth_vertex(coordinates: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Given the coordinates of three vertices of a rectangle, this function computes \n    the coordinates of the fourth vertex. The rectangle is assumed to have sides \n    parallel to the coordinate axes.\n\n    Example:\n    >>> find_fourth_vertex([(5, 5), (5, 7), (7, 5)])\n    (7, 7)\n\n    >>> find_fourth_vertex([(10, 20), (30, 10), (10, 10)])\n    (30, 20)\n    \"\"\"\n    x_coords = [coord[0] for coord in coordinates]\n    y_coords = [coord[1] for coord in coordinates]\n    \n    x1, x2, x3 = x_coords\n    y1, y2, y3 = y_coords\n    \n    x4 = x1 + (x3 - x2)\n    y4 = y2 + (y3 - y1)\n    \n    return (x4, y4)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError: Test Case 2 failed\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError: Test Case 2 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

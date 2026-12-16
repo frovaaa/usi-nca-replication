@@ -1,0 +1,20 @@
+{
+  "trial_id": "d84fcc5d1c5bca91f97e",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_incorrect_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_incorrect_options.append(chr(64 + i))\n                        break\n    return list_of_incorrect_options\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "6092ece0a6ade862a8c529077492d19a305fa901957c5476e87531e75bf99b7d",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation matches each exam question to its student-answer entry and returns the letter corresponding to the correct answer\u2019s position among the four options. This produces the specified results.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

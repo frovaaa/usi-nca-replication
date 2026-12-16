@@ -1,0 +1,29 @@
+{
+  "task_id": 79,
+  "original_mceval_id": "Fortran/49",
+  "prompt": "from typing import List, Tuple\n\ndef find_missing_and_duplicate_ids(ids: List[int]) -> Tuple[int, int]:\n    \"\"\"\n    This function finds the missing (discontinuous) and duplicate ID in a sequence of ticket IDs.\n    It takes a list of IDs as input, and returns both the missing and duplicate ID.\n\n    Arguments:\n    - ids: A list of integers representing the ticket IDs.\n\n    Returns:\n    - missing_id: The ID that is missing in the sequence.\n    - duplicate_id: The ID that appears more than once in the sequence.\n\n    Example:\n    >>> find_missing_and_duplicate_ids([5, 6, 8, 11, 9, 10, 12, 9])\n    (7, 9)\n    \"\"\"",
+  "tests": "def check(candidate):\n    # Test Case 1\n    result = candidate([5, 6, 8, 11, 9, 10, 12, 9])\n    assert result == (7, 9), f\"Expected (7, 9), got {result}\"\n\n    # Test Case 2\n    result = candidate([1, 1, 2, 4])\n    assert result == (3, 1), f\"Expected (3, 1), got {result}\"\n\ndef test_check():\n    check(find_missing_and_duplicate_ids)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_missing_and_duplicate_ids(ids: List[int]) -> Tuple[int, int]:\n    \"\"\"\n    This function finds the missing (discontinuous) and duplicate ID in a sequence of ticket IDs.\n    It takes a list of IDs as input, and returns both the missing and duplicate ID.\n\n    Arguments:\n    - ids: A list of integers representing the ticket IDs.\n\n    Returns:\n    - missing_id: The ID that is missing in the sequence.\n    - duplicate_id: The ID that appears more than once in the sequence.\n\n    Example:\n    >>> find_missing_and_duplicate_ids([5, 6, 8, 11, 9, 10, 12, 9])\n    (7, 9)\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:28:24.615365+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_missing_and_duplicate_ids(ids: List[int]) -> Tuple[int, int]:\n    \"\"\"\n    This function finds the missing (discontinuous) and duplicate ID in a sequence of ticket IDs.\n    It takes a list of IDs as input, and returns both the missing and duplicate ID.\n\n    Arguments:\n    - ids: A list of integers representing the ticket IDs.\n\n    Returns:\n    - missing_id: The ID that is missing in the sequence.\n    - duplicate_id: The ID that appears more than once in the sequence.\n\n    Example:\n    >>> find_missing_and_duplicate_ids([5, 6, 8, 11, 9, 10, 12, 9])\n    (7, 9)\n    \"\"\"\n    unique_ids = set(ids)\n    expected_ids = set(range(min(unique_ids), max(unique_ids) + 1))\n    missing_id = expected_ids - unique_ids\n    duplicate_id = [id for id in unique_ids if ids.count(id) > 1]\n    return missing_id.pop(), duplicate_id[0]\n```",
+  "input_tokens": 207,
+  "output_tokens": 231,
+  "peak_allocated_gpu_mib": 29280.9658203125,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 8.043,
+  "code": "from typing import List, Tuple\n\ndef find_missing_and_duplicate_ids(ids: List[int]) -> Tuple[int, int]:\n    \"\"\"\n    This function finds the missing (discontinuous) and duplicate ID in a sequence of ticket IDs.\n    It takes a list of IDs as input, and returns both the missing and duplicate ID.\n\n    Arguments:\n    - ids: A list of integers representing the ticket IDs.\n\n    Returns:\n    - missing_id: The ID that is missing in the sequence.\n    - duplicate_id: The ID that appears more than once in the sequence.\n\n    Example:\n    >>> find_missing_and_duplicate_ids([5, 6, 8, 11, 9, 10, 12, 9])\n    (7, 9)\n    \"\"\"\n    unique_ids = set(ids)\n    expected_ids = set(range(min(unique_ids), max(unique_ids) + 1))\n    missing_id = expected_ids - unique_ids\n    duplicate_id = [id for id in unique_ids if ids.count(id) > 1]\n    return missing_id.pop(), duplicate_id[0]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

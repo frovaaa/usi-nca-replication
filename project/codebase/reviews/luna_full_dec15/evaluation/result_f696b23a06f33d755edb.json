@@ -1,0 +1,25 @@
+{
+  "trial_id": "f696b23a06f33d755edb",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def calculate_energy(s: str) -> int:\n    longest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 2\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_repeated_substring_length, current_energy)\n",
+  "task_id": 105,
+  "case_sha256": "73718fa39e55191941ff0394022277d34a58ae0c2f234963b819d6a73fe3c1cd",
+  "raw_status": "parsed",
+  "response_sha256": "0bf8126114727cea813da283a4d88f616ad9187ae83cbd870188b80954da8eb0",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "For each matching adjacent character, the implementation increases the run length by 2 instead of 1. For example, it returns 3 for \"aa\" instead of 2.",
+    "replacement": "def calculate_energy(s: str) -> int:\n    longest_repeated_substring_length = 0\n    current_energy = 0\n\n    for char in s:\n        if current_energy == 0 or char == previous_char:\n            current_energy += 1\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n        previous_char = char\n\n    return max(longest_repeated_substring_length, current_energy)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.175,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

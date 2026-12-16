@@ -1,0 +1,29 @@
+{
+  "task_id": 58,
+  "original_mceval_id": "Emacs Lisp/23",
+  "prompt": "from typing import List, Tuple\n\ndef goldbach_conjecture(N: int) -> List[Tuple[int, int, int]]:\n    \"\"\"This function tests Goldbach's conjecture for even numbers from 4 to N.\n    Goldbach's conjecture states that every even number greater than 2 can be expressed as the sum of two prime numbers.\n    For each even number, the function finds the pair of prime numbers that add up to it, preferring the pair with the smallest first number.\n\n    Example Usage:\n    >>> goldbach_conjecture(10)\n    [(4, 2, 2), (6, 3, 3), (8, 3, 5), (10, 3, 7)]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(10) == [(4, 2, 2), (6, 3, 3), (8, 3, 5), (10, 3, 7)]\n    assert candidate(12) == [(4, 2, 2), (6, 3, 3), (8, 3, 5), (10, 3, 7), (12, 5, 7)]\n    assert candidate(0) == []\n    assert candidate(2) == []\n    assert candidate(4) == [(4, 2, 2)]\n\ndef test_check():\n    check(goldbach_conjecture)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef goldbach_conjecture(N: int) -> List[Tuple[int, int, int]]:\n    \"\"\"This function tests Goldbach's conjecture for even numbers from 4 to N.\n    Goldbach's conjecture states that every even number greater than 2 can be expressed as the sum of two prime numbers.\n    For each even number, the function finds the pair of prime numbers that add up to it, preferring the pair with the smallest first number.\n\n    Example Usage:\n    >>> goldbach_conjecture(10)\n    [(4, 2, 2), (6, 3, 3), (8, 3, 5), (10, 3, 7)]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:13.970854+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef goldbach_conjecture(N: int) -> List[Tuple[int, int, int]]:\n    def is_prime(num: int) -> bool:\n        if num <= 1:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    result = []\n    for even in range(4, N + 1, 2):\n        for i in range(2, even // 2 + 1):\n            if is_prime(i) and is_prime(even - i):\n                result.append((even, i, even - i))\n                break\n    return result\n```",
+  "input_tokens": 203,
+  "output_tokens": 159,
+  "peak_allocated_gpu_mib": 29279.54150390625,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 5.598,
+  "code": "from typing import List, Tuple\n\ndef goldbach_conjecture(N: int) -> List[Tuple[int, int, int]]:\n    def is_prime(num: int) -> bool:\n        if num <= 1:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    result = []\n    for even in range(4, N + 1, 2):\n        for i in range(2, even // 2 + 1):\n            if is_prime(i) and is_prime(even - i):\n                result.append((even, i, even - i))\n                break\n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

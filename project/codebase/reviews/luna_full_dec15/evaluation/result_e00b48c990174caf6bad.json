@@ -1,0 +1,20 @@
+{
+  "trial_id": "e00b48c990174caf6bad",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    sum_of_divisible_numbers = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            sum_of_divisible_numbers += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = sum_of_divisible_numbers / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n",
+  "task_id": 93,
+  "case_sha256": "cb54174233f794aa89e259ab5b191640568a86e83d30cc4cf6c9e37e3e1e88c9",
+  "raw_status": "parsed",
+  "response_sha256": "f7b7aa2f01df6ce4696fd62e4a6311a7c40f193ce4087db14e3698d042fce769",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "For positive n and nonzero k, the implementation correctly computes both averages. When either class is empty, it returns 0.0 rather than dividing by zero.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 211,
+  "original_mceval_id": "Swift/25",
+  "prompt": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the missing number in a sequence that was originally an arithmetic progression.\n\n    The input is a list of three integers, representing the remaining numbers of the sequence after one number is lost. The function returns the missing number. The original sequence of four numbers was in arithmetic progression.\n\n    Examples:\n    >>> find_missing_number([3, 7, 5])\n    1 # the function returns 1 or 9, since the sequence could have been [1, 3, 5, 7] or [3, 5, 7, 9].\n    >>> find_missing_number([20, 14, 8])\n    26 # the function returns 26 or 2, since the sequence could have been [2, 8, 14, 20] or [8, 14, 20, 26].\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([3, 7, 5]) == 1 or candidate([3, 7, 5]) == 9\n    assert candidate([20, 14, 8]) == 26 or candidate([20, 14, 8]) == 2\n    assert candidate([12, 6, 18]) == 0 or candidate([12, 6, 18]) == 24\n    assert candidate([-4, 0, -8]) == -12 or candidate([-4, 0, -8]) == 4\n    assert candidate([15, 5, 10]) == 0 or candidate([15, 5, 10]) == 20\n\ndef test_check():\n    check(find_missing_number)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the missing number in a sequence that was originally an arithmetic progression.\n\n    The input is a list of three integers, representing the remaining numbers of the sequence after one number is lost. The function returns the missing number. The original sequence of four numbers was in arithmetic progression.\n\n    Examples:\n    >>> find_missing_number([3, 7, 5])\n    1 # the function returns 1 or 9, since the sequence could have been [1, 3, 5, 7] or [3, 5, 7, 9].\n    >>> find_missing_number([20, 14, 8])\n    26 # the function returns 26 or 2, since the sequence could have been [2, 8, 14, 20] or [8, 14, 20, 26].\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:43:15.552279+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    diff1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if diff1 == diff2:\n        return numbers[0] - diff1\n    \n    if diff1 < diff2:\n        return numbers[0] - diff1\n    \n    return numbers[2] + diff2\n```",
+  "input_tokens": 252,
+  "output_tokens": 99,
+  "peak_allocated_gpu_mib": 29297.8876953125,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 3.571,
+  "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    diff1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if diff1 == diff2:\n        return numbers[0] - diff1\n    \n    if diff1 < diff2:\n        return numbers[0] - diff1\n    \n    return numbers[2] + diff2\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.177,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

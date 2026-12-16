@@ -1,0 +1,31 @@
+{
+  "task_id": 95,
+  "original_mceval_id": "Java/5",
+  "prompt": "from typing import List\n\ndef find_largest_substring(strings: List[str]) -> int:\n    \"\"\"\n    Given a number of case-sensitive strings, finds the largest string X, such that either X, or its inverse can be found as a substring of any of the given strings.\n\n    Example:\n    >>> find_largest_substring([\"ABCD\", \"BCDFF\", \"BRCD\"])\n    2\n    >>> find_largest_substring([\"rose\", \"orchid\"])\n    2\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([\"ABCD\", \"BCDFF\", \"BRCD\"]) == 2\n    assert candidate([\"rose\", \"orchid\"]) == 2\n    assert candidate([\"hello\", \"world\"]) == 1\n    print(\"All tests passed\")\n\ndef test_check():\n    check(find_largest_substring)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_largest_substring(strings: List[str]) -> int:\n    \"\"\"\n    Given a number of case-sensitive strings, finds the largest string X, such that either X, or its inverse can be found as a substring of any of the given strings.\n\n    Example:\n    >>> find_largest_substring([\"ABCD\", \"BCDFF\", \"BRCD\"])\n    2\n    >>> find_largest_substring([\"rose\", \"orchid\"])\n    2\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:30:06.988222+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_largest_substring(strings: List[str]) -> int:\n    \"\"\"\n    Given a number of case-sensitive strings, finds the largest string X, such that either X, or its inverse can be found as a substring of any of the given strings.\n\n    Example:\n    >>> find_largest_substring([\"ABCD\", \"BCDFF\", \"BRCD\"])\n    2\n    >>> find_largest_substring([\"rose\", \"orchid\"])\n    2\n    \"\"\"\n    max_length = 0\n    for s in strings:\n        for i in range(len(s)):\n            for j in range(i + 1, len(s) + 1):\n                substring = s[i:j]\n                if substring in strings or substring[::-1] in strings:\n                    max_length = max(max_length, len(substring))\n    return max_length\n```",
+  "input_tokens": 151,
+  "output_tokens": 184,
+  "peak_allocated_gpu_mib": 29260.12744140625,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 6.362,
+  "code": "from typing import List\n\ndef find_largest_substring(strings: List[str]) -> int:\n    \"\"\"\n    Given a number of case-sensitive strings, finds the largest string X, such that either X, or its inverse can be found as a substring of any of the given strings.\n\n    Example:\n    >>> find_largest_substring([\"ABCD\", \"BCDFF\", \"BRCD\"])\n    2\n    >>> find_largest_substring([\"rose\", \"orchid\"])\n    2\n    \"\"\"\n    max_length = 0\n    for s in strings:\n        for i in range(len(s)):\n            for j in range(i + 1, len(s) + 1):\n                substring = s[i:j]\n                if substring in strings or substring[::-1] in strings:\n                    max_length = max(max_length, len(substring))\n    return max_length\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

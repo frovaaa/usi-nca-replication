@@ -1,0 +1,27 @@
+{
+  "trial_id": "a769dc1ff28447289656",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, second_point_y = points[1]\n    x3, y3 = points[2]\n    return (second_point_y - y1) * (x3 - x2) == (y3 - second_point_y) * (x2 - x1)\n",
+  "task_id": 103,
+  "case_sha256": "390d9dd81a9cfd40eaba6c8ce1c778905da2fba7e0c49c5b9ab486e1d307d8e7",
+  "raw_status": "parsed",
+  "response_sha256": "30ac6cfb2adbbfd38c32903eb744d00a118d9d2e0c567286eb85d38e033a311c",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation has a typo in the variable name 'second_point_y'. It should be 'y2'.",
+    "replacement": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    x1, y1 = points[0]\n    x2, y2 = points[1]\n    x3, y3 = points[2]\n    return (y2 - y1) * (x3 - x2) == (y3 - y2) * (x2 - x1)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test case 1 failed\n",
+    "seconds": 0.179,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test case 1 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

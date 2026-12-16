@@ -1,0 +1,29 @@
+{
+  "task_id": 98,
+  "original_mceval_id": "Java/19",
+  "prompt": "from typing import List\n\ndef split_array_same_average(nums: List[int]) -> bool:\n    \"\"\"\n    Check if it is possible to split the given integer list into two non-empty lists\n    with the same average.\n\n    >>> split_array_same_average([1,2,3,4,5,6,7,8])\n    True\n\n    >>> split_array_same_average([3,1])\n    False\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 2, 3, 4, 5, 6, 7, 8]) == True\n    assert candidate([1, 2, 3, 4, 5, 6, 7, 9]) == False\n    assert candidate([1, 2, 3, 4, 5, 6, 7, 10]) == True\n    assert candidate([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == True\n\ndef test_check():\n    check(split_array_same_average)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef split_array_same_average(nums: List[int]) -> bool:\n    \"\"\"\n    Check if it is possible to split the given integer list into two non-empty lists\n    with the same average.\n\n    >>> split_array_same_average([1,2,3,4,5,6,7,8])\n    True\n\n    >>> split_array_same_average([3,1])\n    False\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:30:25.595565+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom itertools import combinations\n\ndef split_array_same_average(nums: List[int]) -> bool:\n    n = len(nums)\n    total_sum = sum(nums)\n    for i in range(1, n // 2 + 1):\n        if total_sum * i % n == 0:\n            target = total_sum * i // n\n            if any(sum(comb) == target for comb in combinations(nums, i)):\n                return True\n    return False\n```",
+  "input_tokens": 133,
+  "output_tokens": 103,
+  "peak_allocated_gpu_mib": 29253.59423828125,
+  "peak_reserved_gpu_mib": 29436.0,
+  "generation_seconds": 3.634,
+  "code": "from typing import List\nfrom itertools import combinations\n\ndef split_array_same_average(nums: List[int]) -> bool:\n    n = len(nums)\n    total_sum = sum(nums)\n    for i in range(1, n // 2 + 1):\n        if total_sum * i % n == 0:\n            target = total_sum * i // n\n            if any(sum(comb) == target for comb in combinations(nums, i)):\n                return True\n    return False\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

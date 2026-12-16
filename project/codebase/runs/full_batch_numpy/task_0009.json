@@ -1,0 +1,31 @@
+{
+  "task_id": 9,
+  "original_mceval_id": "C/15",
+  "prompt": "def count_coloring_methods(n: int, m: int) -> int:\n    \"\"\"\n    Counts the number of different coloring methods for n squares with m colors,\n    considering the requirement that adjacent squares and the first/last squares\n    must have different colors.\n\n    Args:\n        n (int): The number of squares.\n        m (int): The number of colors.\n\n    Returns:\n        int: The count of different coloring methods satisfying the specified conditions. Result is modulo 1000003.\n\n    >>> count_coloring_methods(1,1)\n    1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(1, 1) == 1\n    assert candidate(2, 2) == 2\n    assert candidate(3, 3) == 6\n    assert candidate(4, 2) == 2\n    assert candidate(1000, 10) == 566585\n    assert candidate(2, 3) == 6\n    assert candidate(1000, 1000) == 67911\n    assert candidate(999, 66) == 501817\n    assert candidate(5, 3) == 30\n\ndef test_check():\n    check(count_coloring_methods)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_coloring_methods(n: int, m: int) -> int:\n    \"\"\"\n    Counts the number of different coloring methods for n squares with m colors,\n    considering the requirement that adjacent squares and the first/last squares\n    must have different colors.\n\n    Args:\n        n (int): The number of squares.\n        m (int): The number of colors.\n\n    Returns:\n        int: The count of different coloring methods satisfying the specified conditions. Result is modulo 1000003.\n\n    >>> count_coloring_methods(1,1)\n    1\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:21:08.184385+00:00",
+  "raw_response": "```python\ndef count_coloring_methods(n: int, m: int) -> int:\n    MOD = 1000003\n    if n == 1:\n        return m % MOD\n    if m == 1:\n        return 0\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    dp[1][1] = m - 1\n    dp[1][2] = 1\n    for i in range(2, n + 1):\n        dp[i][1] = (m - 1) * dp[i - 1][2] % MOD\n        dp[i][2] = (m - 1) * (dp[i - 1][1] + dp[i - 1][2]) % MOD\n    return (dp[n][1] + dp[n][2]) % MOD\n```",
+  "input_tokens": 169,
+  "output_tokens": 194,
+  "peak_allocated_gpu_mib": 29266.7998046875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 6.693,
+  "code": "def count_coloring_methods(n: int, m: int) -> int:\n    MOD = 1000003\n    if n == 1:\n        return m % MOD\n    if m == 1:\n        return 0\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    dp[1][1] = m - 1\n    dp[1][2] = 1\n    for i in range(2, n + 1):\n        dp[i][1] = (m - 1) * dp[i - 1][2] % MOD\n        dp[i][2] = (m - 1) * (dp[i - 1][1] + dp[i - 1][2]) % MOD\n    return (dp[n][1] + dp[n][2]) % MOD\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 15, in <module>\n  File \"supplied_tests.py\", line 13, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 15, in <module>\\n  File \\\"supplied_tests.py\\\", line 13, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

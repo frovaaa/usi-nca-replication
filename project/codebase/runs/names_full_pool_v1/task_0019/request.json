@@ -1,0 +1,9 @@
+{
+  "task_id": 19,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n\n\nIMPLEMENTATION:\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    max_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            max_length = max(max_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return max_length\n\n"
+    }
+  ]
+}

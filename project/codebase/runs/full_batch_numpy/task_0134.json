@@ -1,0 +1,31 @@
+{
+  "task_id": 134,
+  "original_mceval_id": "PHP/40",
+  "prompt": "from typing import List\n\ndef max_distinct_letters(rows: int, cols: int, matrix: List[List[str]]) -> int:\n    \"\"\"\n    Calculates the maximum number of distinct letters one can pass through in a letter matrix.\n    Starting from the top-left corner, you can move up, down, left, or right, but cannot visit a cell more than once.\n    This function finds the maximum number of distinct letters that can be traversed in the matrix.\n\n    Args:\n        rows (int): The number of rows in the matrix.\n        cols (int): The number of columns in the matrix.\n        matrix (List[List[str]]): A 2D list representing the letter matrix.\n\n    Returns:\n        int: The maximum number of distinct letters that can be traversed.\n\n    Example:\n        >>> max_distinct_letters(3, 3, [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']])\n        9\n    \"\"\"",
+  "tests": "def check(candidate):\n    matrix = [\n        ['H', 'F', 'D', 'F', 'F', 'B'],\n        ['A', 'J', 'H', 'G', 'D', 'H'],\n        ['D', 'G', 'A', 'G', 'E', 'H']\n    ]\n    assert candidate(3, 6, matrix) == 6\n\n    matrix = [\n        ['H', 'F', 'Y'],\n        ['A', 'J', 'Z'],\n        ['D', 'G', 'A']\n    ]\n    assert candidate(3, 3, matrix) == 8\n\n    matrix = [\n        ['A', 'D', 'G'],\n        ['B', 'E', 'H'],\n        ['C', 'F', 'I']\n    ]\n    assert candidate(3, 3, matrix) == 9\n\ndef test_check():\n    check(max_distinct_letters)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef max_distinct_letters(rows: int, cols: int, matrix: List[List[str]]) -> int:\n    \"\"\"\n    Calculates the maximum number of distinct letters one can pass through in a letter matrix.\n    Starting from the top-left corner, you can move up, down, left, or right, but cannot visit a cell more than once.\n    This function finds the maximum number of distinct letters that can be traversed in the matrix.\n\n    Args:\n        rows (int): The number of rows in the matrix.\n        cols (int): The number of columns in the matrix.\n        matrix (List[List[str]]): A 2D list representing the letter matrix.\n\n    Returns:\n        int: The maximum number of distinct letters that can be traversed.\n\n    Example:\n        >>> max_distinct_letters(3, 3, [['A', 'B', 'C'], ['D', 'E', 'F'], ['G', 'H', 'I']])\n        9\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:34:16.524671+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef max_distinct_letters(rows: int, cols: int, matrix: List[List[str]]) -> int:\n    def dfs(x: int, y: int, visited: set) -> int:\n        if x < 0 or x >= rows or y < 0 or y >= cols or matrix[x][y] in visited:\n            return 0\n        visited.add(matrix[x][y])\n        max_distinct = 1\n        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            max_distinct = max(max_distinct, 1 + dfs(x + dx, y + dy, visited))\n        visited.remove(matrix[x][y])\n        return max_distinct\n\n    max_letters = 0\n    for i in range(rows):\n        for j in range(cols):\n            max_letters = max(max_letters, dfs(i, j, set()))\n    return max_letters\n```",
+  "input_tokens": 254,
+  "output_tokens": 210,
+  "peak_allocated_gpu_mib": 29298.6552734375,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 7.327,
+  "code": "from typing import List\n\ndef max_distinct_letters(rows: int, cols: int, matrix: List[List[str]]) -> int:\n    def dfs(x: int, y: int, visited: set) -> int:\n        if x < 0 or x >= rows or y < 0 or y >= cols or matrix[x][y] in visited:\n            return 0\n        visited.add(matrix[x][y])\n        max_distinct = 1\n        for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            max_distinct = max(max_distinct, 1 + dfs(x + dx, y + dy, visited))\n        visited.remove(matrix[x][y])\n        return max_distinct\n\n    max_letters = 0\n    for i in range(rows):\n        for j in range(cols):\n            max_letters = max(max_letters, dfs(i, j, set()))\n    return max_letters\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 26, in <module>\n  File \"supplied_tests.py\", line 24, in test_check\n  File \"supplied_tests.py\", line 7, in check\nAssertionError\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 26, in <module>\\n  File \\\"supplied_tests.py\\\", line 24, in test_check\\n  File \\\"supplied_tests.py\\\", line 7, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

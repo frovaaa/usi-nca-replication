@@ -1,0 +1,29 @@
+{
+  "task_id": 116,
+  "original_mceval_id": "Kotlin/6",
+  "prompt": "def count_words(input_string: str) -> int:\n    \"\"\"\n    Write a Python function that takes a string as input (length not exceeding 80 characters)\n    and counts the number of unique words in it. Words in the input string are separated by spaces.\n\n    Example:\n    >>> count_words(\"This is a book\")\n    4\n    >>> count_words(\"   Hello   World!   \")\n    2\n    >>> count_words(\"A  string  with  multiple  spaces\")\n    5\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"This is a book\") == 4\n    assert candidate(\"   Hello   World!  World World \") == 3\n    assert candidate(\"A  string  with  multiple  spaces\") == 5\n    assert candidate(\"\") == 0  # Edge case: Empty string should have 0 words\n    assert candidate(\"SingleWord\") == 1  # Edge case: String with a single word\n    assert candidate(\"a a a a a a a a a a a a\") == 1\n    assert candidate(\"a a a ab ab c c c c c c b a c\") == 4\n\ndef test_check():\n    check(count_words)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_words(input_string: str) -> int:\n    \"\"\"\n    Write a Python function that takes a string as input (length not exceeding 80 characters)\n    and counts the number of unique words in it. Words in the input string are separated by spaces.\n\n    Example:\n    >>> count_words(\"This is a book\")\n    4\n    >>> count_words(\"   Hello   World!   \")\n    2\n    >>> count_words(\"A  string  with  multiple  spaces\")\n    5\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:32:31.860821+00:00",
+  "raw_response": "```python\ndef count_words(input_string: str) -> int:\n    # Remove leading and trailing spaces and split the string by spaces\n    words = input_string.strip().split()\n    # Use a set to store unique words\n    unique_words = set(words)\n    # Return the number of unique words\n    return len(unique_words)\n```",
+  "input_tokens": 155,
+  "output_tokens": 71,
+  "peak_allocated_gpu_mib": 29262.9677734375,
+  "peak_reserved_gpu_mib": 29440.0,
+  "generation_seconds": 2.581,
+  "code": "def count_words(input_string: str) -> int:\n    # Remove leading and trailing spaces and split the string by spaces\n    words = input_string.strip().split()\n    # Use a set to store unique words\n    unique_words = set(words)\n    # Return the number of unique words\n    return len(unique_words)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

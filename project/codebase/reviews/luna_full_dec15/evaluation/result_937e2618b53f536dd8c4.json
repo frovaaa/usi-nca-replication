@@ -1,0 +1,20 @@
+{
+  "trial_id": "937e2618b53f536dd8c4",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"\n    # Initialize a list to store the maximum value for each time constraint from 0 to T\n    value_1 = [0] * (T + 1)\n\n    # Iterate over each herb\n    for time, value in herb_data:\n        # Update the dp array from the back to avoid using the same herb multiple times\n        for t in range(T, time - 1, -1):\n            value_1[t] = max(value_1[t], value_1[t - time] + value)\n\n    # The maximum value that can be collected within the time constraint T is stored in dp[T]\n    return value_1[T]\n",
+  "task_id": 174,
+  "case_sha256": "2bd1387aca0cd743b578134fdf625bc6ac6917d57c535519c63cb83350847275",
+  "raw_status": "parsed",
+  "response_sha256": "e3f1bfbe74b907b666d01cf664fa05e2facb7a22807d17086d64e0df1c408870",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation uses a standard 0/1 knapsack dynamic program, updating capacities in descending order so each herb is counted at most once. It returns the maximum value achievable within time T. The M parameter is unused, but the specification does not require it to control processing of herb_data.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

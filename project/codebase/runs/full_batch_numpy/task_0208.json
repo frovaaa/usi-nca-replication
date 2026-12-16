@@ -1,0 +1,29 @@
+{
+  "task_id": 208,
+  "original_mceval_id": "Shell/38",
+  "prompt": "from typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(3, \"1 3 2\") == [1, 2, 3], \"Test 1 failed\"\n    assert candidate(3, \"1 2 3\") == \"ERROR\", \"Test 2 failed\"\n    assert candidate(4, \"2 1 4 3\") == [2, 1, 3, 4], \"Test 3 failed\"\n    assert candidate(5, \"5 4 3 2 1\") == [5, 4, 3, 1, 2], \"Test 4 failed\"\n    assert candidate(4, \"1 4 3 2\") == [1, 4, 2, 3], \"Test 5 failed\"\n\ndef test_check():\n    check(previous_permutation)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:42:47.130632+00:00",
+  "raw_response": "```python\nfrom typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"\n    # Convert the input string to a list of integers\n    perm_list = list(map(int, permutation.split()))\n    \n    # Find the longest non-increasing suffix\n    i = n - 1\n    while i > 0 and perm_list[i - 1] <= perm_list[i]:\n        i -= 1\n    \n    # If the entire list is non-increasing, it's the first permutation\n    if i <= 0:\n        return 'ERROR'\n    \n    # Find the rightmost element that is smaller than the pivot\n    j = n - 1\n    while perm_list[j] >= perm_list[i - 1]:\n        j -= 1\n    \n    # Swap the pivot with this element\n    perm_list[i - 1], perm_list[j] = perm_list[j], perm_list[i - 1]\n    \n    # Reverse the suffix\n    perm_list[i:] = reversed(perm_list[i:])\n    \n    return perm_list\n```",
+  "input_tokens": 204,
+  "output_tokens": 359,
+  "peak_allocated_gpu_mib": 29285.96435546875,
+  "peak_reserved_gpu_mib": 29496.0,
+  "generation_seconds": 12.369,
+  "code": "from typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"\n    # Convert the input string to a list of integers\n    perm_list = list(map(int, permutation.split()))\n    \n    # Find the longest non-increasing suffix\n    i = n - 1\n    while i > 0 and perm_list[i - 1] <= perm_list[i]:\n        i -= 1\n    \n    # If the entire list is non-increasing, it's the first permutation\n    if i <= 0:\n        return 'ERROR'\n    \n    # Find the rightmost element that is smaller than the pivot\n    j = n - 1\n    while perm_list[j] >= perm_list[i - 1]:\n        j -= 1\n    \n    # Swap the pivot with this element\n    perm_list[i - 1], perm_list[j] = perm_list[j], perm_list[i - 1]\n    \n    # Reverse the suffix\n    perm_list[i:] = reversed(perm_list[i:])\n    \n    return perm_list\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

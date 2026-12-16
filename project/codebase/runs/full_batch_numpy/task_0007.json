@@ -1,0 +1,31 @@
+{
+  "task_id": 7,
+  "original_mceval_id": "C#/42",
+  "prompt": "from typing import List, Tuple\n\ndef find_equal_opponents(scores: List[Tuple[int, int, int]]) -> int:\n    \"\"\"Determines the number of pairs of students who are considered \"equal opponents\". Two students are equal opponents if the difference in each of their subjects' scores (Chinese, Mathematics, English) does not exceed 5, and the total difference in their scores does not exceed 10.\n    >>> find_equal_opponents([(90, 90, 90), (85, 95, 90), (80, 100, 91)])\n    2\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([(90, 90, 90), (85, 95, 90), (80, 100, 91)]) == 2\n    assert candidate([(100, 100, 100), (92, 95, 98), (85, 90, 95)]) == 0\n    assert candidate([(100, 95, 90), (95, 90, 85), (90, 85, 80)]) == 0\n    assert candidate([(100, 100, 100), (80, 80, 80)]) == 0\n    assert candidate([(100, 100, 100), (100, 100, 99), (101, 100, 99)]) == 3\n\ndef test_check():\n    check(find_equal_opponents)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_equal_opponents(scores: List[Tuple[int, int, int]]) -> int:\n    \"\"\"Determines the number of pairs of students who are considered \"equal opponents\". Two students are equal opponents if the difference in each of their subjects' scores (Chinese, Mathematics, English) does not exceed 5, and the total difference in their scores does not exceed 10.\n    >>> find_equal_opponents([(90, 90, 90), (85, 95, 90), (80, 100, 91)])\n    2\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:20:57.982092+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_equal_opponents(scores: List[Tuple[int, int, int]]) -> int:\n    count = 0\n    n = len(scores)\n    for i in range(n):\n        for j in range(i + 1, n):\n            diff_chinese = abs(scores[i][0] - scores[j][0])\n            diff_math = abs(scores[i][1] - scores[j][1])\n            diff_english = abs(scores[i][2] - scores[j][2])\n            total_diff = diff_chinese + diff_math + diff_english\n            if diff_chinese <= 5 and diff_math <= 5 and diff_english <= 5 and total_diff <= 10:\n                count += 1\n    return count\n```",
+  "input_tokens": 181,
+  "output_tokens": 166,
+  "peak_allocated_gpu_mib": 29273.4169921875,
+  "peak_reserved_gpu_mib": 29484.0,
+  "generation_seconds": 5.762,
+  "code": "from typing import List, Tuple\n\ndef find_equal_opponents(scores: List[Tuple[int, int, int]]) -> int:\n    count = 0\n    n = len(scores)\n    for i in range(n):\n        for j in range(i + 1, n):\n            diff_chinese = abs(scores[i][0] - scores[j][0])\n            diff_math = abs(scores[i][1] - scores[j][1])\n            diff_english = abs(scores[i][2] - scores[j][2])\n            total_diff = diff_chinese + diff_math + diff_english\n            if diff_chinese <= 5 and diff_math <= 5 and diff_english <= 5 and total_diff <= 10:\n                count += 1\n    return count\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

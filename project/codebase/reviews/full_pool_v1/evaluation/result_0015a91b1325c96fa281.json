@@ -1,0 +1,25 @@
+{
+  "trial_id": "0015a91b1325c96fa281",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n    return value_1\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "f134dfe4e3e4e508f99baeb26b4a829ebf64d09ed2140cab38511e5a64edbf17",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation iterates over all student answers for each question, which is unnecessary. It should directly compare the student's answer with the correct answer from the exam data.",
+    "replacement": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question and student_answer[1] == correct_answer:\n                value_1.append('A')\n                break\n            elif student_answer[0] == question and student_answer[2] == correct_answer:\n                value_1.append('B')\n                break\n            elif student_answer[0] == question and student_answer[3] == correct_answer:\n                value_1.append('C')\n                break\n            elif student_answer[0] == question and student_answer[4] == correct_answer:\n                value_1.append('D')\n                break\n    return value_1"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

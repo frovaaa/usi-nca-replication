@@ -1,0 +1,25 @@
+{
+  "trial_id": "6c07d78c81608db16121",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "10cd8911993a6b4a5ed7623fc8259cefd3c57a68e9eb810553806ebd36335ffa",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The range excludes sequences of length `len(tiles)`, so it misses full-length arrangements. It also counts permutations that reuse identical tiles as distinct sequences, contrary to the available tile counts. For example, it returns 4 for `\"AAB\"` instead of 8.",
+    "replacement": "from collections import Counter\n\ndef num_tile_possibilities(tiles: str) -> int:\n    counts = Counter(tiles)\n\n    def count_sequences() -> int:\n        total = 0\n        for tile in counts:\n            if counts[tile] > 0:\n                counts[tile] -= 1\n                total += 1 + count_sequences()\n                counts[tile] += 1\n        return total\n\n    return count_sequences()"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.185,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

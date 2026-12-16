@@ -1,0 +1,25 @@
+{
+  "trial_id": "420abacbf9a204c9d44a",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    remaining_sum = num1_value + num2_value\n    \n    if remaining_sum == 0:\n        return '0'\n    \n    result = ''\n    while remaining_sum > 0:\n        result = digits[remaining_sum % base] + result\n        remaining_sum //= base\n    \n    return result\n",
+  "task_id": 141,
+  "case_sha256": "443bead0edabee2e6785f7bfa211f3200edd64ca9000c1da85982398f688eef2",
+  "raw_status": "parsed",
+  "response_sha256": "d30fcef19e577daf0d80a85cc31a2a0808a454c8816af446cd43a39d5e367f3a",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation accepts lowercase digits but interprets them as invalid because `digits.index` is case-sensitive. For example, `base_addition(16, 'a', '1')` raises a `ValueError` instead of returning the sum. The specification does not explicitly restrict digit letters to uppercase.",
+    "replacement": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    digit_values = {digit: value for value, digit in enumerate(digits)}\n\n    def parse(number: str) -> int:\n        value = 0\n        for character in number.upper():\n            digit = digit_values[character]\n            if digit >= base:\n                raise ValueError(\"digit is not valid for the specified base\")\n            value = value * base + digit\n        return value\n\n    total = parse(num1) + parse(num2)\n    if total == 0:\n        return '0'\n\n    result = ''\n    while total > 0:\n        result = digits[total % base] + result\n        total //= base\n    return result"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "All tests passed!\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

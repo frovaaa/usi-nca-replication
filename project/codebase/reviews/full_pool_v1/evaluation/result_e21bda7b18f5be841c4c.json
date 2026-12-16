@@ -1,0 +1,25 @@
+{
+  "trial_id": "e21bda7b18f5be841c4c",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        last_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if last_index_of_max_digit[j] < i:\n                digits[i], digits[last_index_of_max_digit[j]] = digits[last_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n",
+  "task_id": 20,
+  "case_sha256": "ea1dc4d110b2c0dea2a27a993cbec811010cbde3c3d53edf65727f9632bcd367",
+  "raw_status": "parsed",
+  "response_sha256": "05b1089f33b99992a94a1d085dbce68ad0c620c36a0996628e5079090bf56ddf",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly handle the case where the maximum digit is already in the most significant position. It should skip the current digit if it is the maximum digit found so far.",
+    "replacement": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        last_index_of_max_digit[int(d)] = i\n\n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if last_index_of_max_digit[j] > i:\n                digits[i], digits[last_index_of_max_digit[j]] = digits[last_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n\n    return num"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.185,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

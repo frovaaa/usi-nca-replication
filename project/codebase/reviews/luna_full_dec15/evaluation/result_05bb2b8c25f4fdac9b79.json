@@ -1,0 +1,25 @@
+{
+  "trial_id": "05bb2b8c25f4fdac9b79",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    value_1 = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if value_1 == nums[i - 1]:\n                intervals.append(f\"{value_1}\")\n            else:\n                intervals.append(f\"{value_1}->{nums[i - 1]}\")\n            value_1 = nums[i]\n    \n    if value_1 != nums[-1]:\n        intervals.append(f\"{value_1}\")\n    else:\n        intervals.append(f\"{value_1}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "bb99472d345f834fecaea7a12b0b8872eac1f88ee76af178eee55bdc11f489de",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The final interval is formatted incorrectly: a single remaining number is emitted as \"n->n\", while a multi-number interval is emitted as just \"n\". This reverses the required cases.",
+    "replacement": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n\n    intervals = []\n    start = nums[0]\n\n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            end = nums[i - 1]\n            intervals.append(str(start) if start == end else f\"{start}->{end}\")\n            start = nums[i]\n\n    end = nums[-1]\n    intervals.append(str(start) if start == end else f\"{start}->{end}\")\n    return intervals"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "FindIntervals function passed all tests\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

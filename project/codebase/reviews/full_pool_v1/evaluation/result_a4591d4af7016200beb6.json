@@ -1,0 +1,25 @@
+{
+  "trial_id": "a4591d4af7016200beb6",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    value_1 = 0\n    while value_1 < len(encoded_sequence):\n        if value_1 + 1 < len(encoded_sequence) and int(encoded_sequence[value_1:value_1+2]) <= 26:\n            result.append(chr(int(encoded_sequence[value_1:value_1+2]) + 64))\n            value_1 += 2\n        else:\n            result.append(chr(int(encoded_sequence[value_1]) + 64))\n            value_1 += 2\n    return ''.join(result)\n",
+  "task_id": 182,
+  "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+  "raw_status": "parsed",
+  "response_sha256": "81ec78fe41cdf847c9724b497a0be143864ff0209076cc19fa8e861140208037",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly increments the index by 2 in both cases, which leads to skipping characters when the sequence contains single-digit numbers. It should increment by 1 when a single-digit number is processed.",
+    "replacement": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    value_1 = 0\n    while value_1 < len(encoded_sequence):\n        if value_1 + 1 < len(encoded_sequence) and int(encoded_sequence[value_1:value_1+2]) <= 26:\n            result.append(chr(int(encoded_sequence[value_1:value_1+2]) + 64))\n            value_1 += 2\n        else:\n            result.append(chr(int(encoded_sequence[value_1]) + 64))\n            value_1 += 1\n    return ''.join(result)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.123,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

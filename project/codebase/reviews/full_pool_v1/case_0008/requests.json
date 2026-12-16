@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "requests": [
+    {
+      "trial_id": "2e22434fb6e78ee6d7ac",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "eb7324d9f53c0ec98216",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "92719f4b8108a3f0db6f",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "e9363b517307d0e4bf54",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "6c07d78c81608db16121",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "838cf4ba5690cb41732d",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n\n"
+        }
+      ]
+    }
+  ]
+}

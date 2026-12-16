@@ -1,0 +1,29 @@
+{
+  "task_id": 193,
+  "original_mceval_id": "Scheme/3",
+  "prompt": "def roman_to_int(roman: str) -> int:\n    \"\"\"\n    Converts a Roman numeral to an integer.\n\n    Examples:\n    >>> roman_to_int(\"III\")\n    3\n    >>> roman_to_int(\"IV\")\n    4\n    >>> roman_to_int(\"IX\")\n    9\n    >>> roman_to_int(\"LVIII\")\n    58\n    >>> roman_to_int(\"MCMXCIV\")\n    1994\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"III\") == 3\n    assert candidate(\"IV\") == 4\n    assert candidate(\"IX\") == 9\n    assert candidate(\"LVIII\") == 58\n    assert candidate(\"MCMXCIV\") == 1994\n    assert candidate(\"MCDXLIV\") == 1444\n\ndef test_check():\n    check(roman_to_int)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef roman_to_int(roman: str) -> int:\n    \"\"\"\n    Converts a Roman numeral to an integer.\n\n    Examples:\n    >>> roman_to_int(\"III\")\n    3\n    >>> roman_to_int(\"IV\")\n    4\n    >>> roman_to_int(\"IX\")\n    9\n    >>> roman_to_int(\"LVIII\")\n    58\n    >>> roman_to_int(\"MCMXCIV\")\n    1994\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:11.822256+00:00",
+  "raw_response": "```python\ndef roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < prev_value:\n            total -= value\n        else:\n            total += value\n        prev_value = value\n    return total\n```",
+  "input_tokens": 143,
+  "output_tokens": 140,
+  "peak_allocated_gpu_mib": 29256.2353515625,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 4.873,
+  "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < prev_value:\n            total -= value\n        else:\n            total += value\n        prev_value = value\n    return total\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "5ac51086a63d9e38f54c",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    current_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value <= current_symbol_value:\n            total -= value\n        else:\n            total += value\n        current_symbol_value = value\n    return total\n",
+  "task_id": 193,
+  "case_sha256": "ba626b1802a4b230c50fd2c23d6735f6e020705fa1dc6721cb94d0f70f901fb5",
+  "raw_status": "parsed",
+  "response_sha256": "4a06561bf940f15ba3f77a985724ffe4004a1353db58a6e436714179adb0fe52",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The subtraction condition is reversed for equal-valued symbols. Repeated symbols such as \"III\" are subtracted after the first character, producing -1 instead of 3.",
+    "replacement": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    current_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < current_symbol_value:\n            total -= value\n        else:\n            total += value\n        current_symbol_value = value\n    return total"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

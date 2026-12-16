@@ -1,0 +1,31 @@
+{
+  "task_id": 32,
+  "original_mceval_id": "Common Lisp/27",
+  "prompt": "from typing import List\n\ndef calculate_year_end_amount(monthly_budgets: List[int]) -> float:\n    \"\"\"Calculates whether Jinjin can follow her savings plan without running out of money in any month.\n    'monthly_budgets' is a list of 12 integers representing Jinjin's monthly budget.\n    If successful, returns the total amount of money Jinjin will have by year-end, including 20% interest on savings.\n    Otherwise, returns -X, where X is the first month Jinjin runs out of money.\n    Example:\n    >>> calculate_year_end_amount([290, 230, 280, 200, 300, 170, 340, 50, 90, 80, 200, 60])\n    -7\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([290, 230, 280, 200, 300, 170, 340, 50, 90, 80, 200, 60]) == -7\n    assert candidate([100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]) == 2880.0  # Assuming all savings\n    assert candidate([300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300, 300]) == 0.0  # No savings\n    assert candidate([150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150]) == 2160.0  # Half savings\n    assert candidate([250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250, 250]) == 720.0  # Runs out first month\n\ndef test_check():\n    check(calculate_year_end_amount)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef calculate_year_end_amount(monthly_budgets: List[int]) -> float:\n    \"\"\"Calculates whether Jinjin can follow her savings plan without running out of money in any month.\n    'monthly_budgets' is a list of 12 integers representing Jinjin's monthly budget.\n    If successful, returns the total amount of money Jinjin will have by year-end, including 20% interest on savings.\n    Otherwise, returns -X, where X is the first month Jinjin runs out of money.\n    Example:\n    >>> calculate_year_end_amount([290, 230, 280, 200, 300, 170, 340, 50, 90, 80, 200, 60])\n    -7\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:23:09.204294+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef calculate_year_end_amount(monthly_budgets: List[int]) -> float:\n    savings = 0\n    for month, budget in enumerate(monthly_budgets, start=1):\n        savings += budget\n        if savings < 0:\n            return -month\n    return savings * 1.2\n```",
+  "input_tokens": 228,
+  "output_tokens": 74,
+  "peak_allocated_gpu_mib": 29288.6796875,
+  "peak_reserved_gpu_mib": 29480.0,
+  "generation_seconds": 2.724,
+  "code": "from typing import List\n\ndef calculate_year_end_amount(monthly_budgets: List[int]) -> float:\n    savings = 0\n    for month, budget in enumerate(monthly_budgets, start=1):\n        savings += budget\n        if savings < 0:\n            return -month\n    return savings * 1.2\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

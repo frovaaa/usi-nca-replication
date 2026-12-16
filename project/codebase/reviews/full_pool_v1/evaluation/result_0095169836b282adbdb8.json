@@ -1,0 +1,20 @@
+{
+  "trial_id": "0095169836b282adbdb8",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    value_1 = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            value_1 += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = value_1 / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n",
+  "task_id": 93,
+  "case_sha256": "cb54174233f794aa89e259ab5b191640568a86e83d30cc4cf6c9e37e3e1e88c9",
+  "raw_status": "parsed",
+  "response_sha256": "e429a090d0c315c09e80995043d9dc0d8c4ece2fc445fad5b0a1d9fd838ce4ea",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

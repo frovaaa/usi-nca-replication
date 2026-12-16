@@ -1,0 +1,25 @@
+{
+  "trial_id": "fbfb05c1c55fe7dd5907",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for added_letter in count_t:\n        if count_t[added_letter] == count_s.get(added_letter, 0):\n            return added_letter\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "c41f6cfe42df22c920169689ed3124b5cff0b3d040d8d3e4e2c99e616c1889be",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly identify the added letter. It returns the first letter that has the same count in both strings, which is not necessarily the added letter.",
+    "replacement": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for added_letter in count_t:\n        if count_t[added_letter] != count_s.get(added_letter, 0):\n            return added_letter"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

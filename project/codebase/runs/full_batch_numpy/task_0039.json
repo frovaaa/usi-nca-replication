@@ -1,0 +1,31 @@
+{
+  "task_id": 39,
+  "original_mceval_id": "Dart/16",
+  "prompt": "from typing import List\n\ndef max_energy(beads: List[int]) -> int:\n    \"\"\"Calculates the maximum energy that can be obtained by breaking a circular necklace of beads.\n\n    This function simulates the energy released when breaking a circular necklace of beads into individual parts.\n    The energy obtained from breaking the necklace at a certain point is the product of the values of the beads\n    at the breaking points. The function uses a dynamic programming approach to find the sequence of breaks\n    that maximizes the total energy released.\n\n    Arguments:\n      beads (list of int): A list of integers representing the value of each bead in the circular necklace.\n\n    Returns:\n      int: The maximum energy obtainable by breaking the necklace.\n\n    Examples:\n      >>> max_energy([1, 2, 3])\n      6\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    # Test case 1: Simple case with three beads\n    assert candidate([1, 2, 3]) == 6, f\"Test Case 1 Failed: Expected maximum energy to be 6, got {candidate([1, 2, 3])}\"\n\n    # Test case 2: Another simple case with four beads\n    assert candidate([4, 3, 2, 1]) == 32, f\"Test Case 2 Failed: Expected maximum energy to be 32, got {candidate([4, 3, 2, 1])}\"\n\n    # Test case 3: Case with more beads\n    assert candidate([1, 3, 5, 8]) == 144, f\"Test Case 3 Failed: Expected maximum energy to be 144, got {candidate([1, 3, 5, 8])}\"\n\n    # Additional test cases can be added here as needed.\n\ndef test_check():\n    check(max_energy)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef max_energy(beads: List[int]) -> int:\n    \"\"\"Calculates the maximum energy that can be obtained by breaking a circular necklace of beads.\n\n    This function simulates the energy released when breaking a circular necklace of beads into individual parts.\n    The energy obtained from breaking the necklace at a certain point is the product of the values of the beads\n    at the breaking points. The function uses a dynamic programming approach to find the sequence of breaks\n    that maximizes the total energy released.\n\n    Arguments:\n      beads (list of int): A list of integers representing the value of each bead in the circular necklace.\n\n    Returns:\n      int: The maximum energy obtainable by breaking the necklace.\n\n    Examples:\n      >>> max_energy([1, 2, 3])\n      6\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:24:11.888115+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef max_energy(beads: List[int]) -> int:\n    n = len(beads)\n    dp = [[0] * n for _ in range(n)]\n\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = max(dp[i][k] + dp[k + 1][j] + beads[i] * beads[k] * beads[j] for k in range(i, j))\n\n    return dp[0][n - 1]\n```",
+  "input_tokens": 216,
+  "output_tokens": 131,
+  "peak_allocated_gpu_mib": 29285.3427734375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 4.662,
+  "code": "from typing import List\n\ndef max_energy(beads: List[int]) -> int:\n    n = len(beads)\n    dp = [[0] * n for _ in range(n)]\n\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            j = i + length - 1\n            dp[i][j] = max(dp[i][k] + dp[k + 1][j] + beads[i] * beads[k] * beads[j] for k in range(i, j))\n\n    return dp[0][n - 1]\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 16, in <module>\n  File \"supplied_tests.py\", line 14, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError: Test Case 1 Failed: Expected maximum energy to be 6, got 15\n",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 16, in <module>\\n  File \\\"supplied_tests.py\\\", line 14, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError: Test Case 1 Failed: Expected maximum energy to be 6, got 15\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

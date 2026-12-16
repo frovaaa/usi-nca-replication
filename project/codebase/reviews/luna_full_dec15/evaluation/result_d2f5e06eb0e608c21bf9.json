@@ -1,0 +1,25 @@
+{
+  "trial_id": "d2f5e06eb0e608c21bf9",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, first_point_y = points[1]\n    x3, y3 = points[2]\n    return (first_point_y - y1) * (x3 - x2) == (y3 - first_point_y) * (x2 - x1)\n",
+  "task_id": 103,
+  "case_sha256": "390d9dd81a9cfd40eaba6c8ce1c778905da2fba7e0c49c5b9ab486e1d307d8e7",
+  "raw_status": "parsed",
+  "response_sha256": "37ec83cc5f4489caf229f4d32a57c25a5d7620ef8ac240e6ce0553cdb6effd44",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The equality checks whether the three points are collinear, so it returns true for a degenerate set rather than for a boomerang. A boomerang requires three distinct, non-collinear points.",
+    "replacement": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    x1, y1 = points[0]\n    x2, y2 = points[1]\n    x3, y3 = points[2]\n    return (x2 - x1) * (y3 - y1) != (y2 - y1) * (x3 - x1)\n"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.134,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

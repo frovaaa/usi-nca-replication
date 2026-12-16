@@ -1,0 +1,10 @@
+{
+  "task_id": 104,
+  "source_sha256": "d7737c31fa9daf0302dfa0971c07e2eea18e9dc551b962931eb8267149ae80fe",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "eb2cb57769bc4caa2c853e3e1be69107a16778c31ae1c3b4f6698864586be6c8",
+  "specification": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"",
+  "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    i2 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[i2] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[i2] * 2:\n            i2 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+  "tests": "def check(candidate):\n    assert candidate(1) == 1, \"Test case 1 failed\"\n    assert candidate(7) == 8, \"Test case 2 failed\"\n    assert candidate(15) == 24, \"Test case 3 failed\"\n\ndef test_check():\n    check(find_nth_ugly_number)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

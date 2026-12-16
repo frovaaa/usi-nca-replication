@@ -1,0 +1,29 @@
+{
+  "task_id": 191,
+  "original_mceval_id": "Scala/15",
+  "prompt": "def is_k_palindrome(s: str, k: int) -> bool:\n    \"\"\"\n    Check if a string is a k-palindrome.\n\n    A k-palindrome is a string that can be converted into a palindrome by removing at most k characters.\n\n    Args:\n        s: The input string.\n        k: The maximum number of characters that can be removed.\n\n    Returns:\n        True if the string is a k-palindrome, otherwise False.\n\n    Examples:\n        >>> is_k_palindrome(\"abcdeca\", 2)\n        True\n\n        >>> is_k_palindrome(\"abbababa\", 1)\n        True\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(\"abcdeca\", 2) == True\n    assert candidate(\"abbababa\", 1) == True\n    assert candidate(\"abcdefg\", 3) == False\n\ndef test_check():\n    check(is_k_palindrome)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef is_k_palindrome(s: str, k: int) -> bool:\n    \"\"\"\n    Check if a string is a k-palindrome.\n\n    A k-palindrome is a string that can be converted into a palindrome by removing at most k characters.\n\n    Args:\n        s: The input string.\n        k: The maximum number of characters that can be removed.\n\n    Returns:\n        True if the string is a k-palindrome, otherwise False.\n\n    Examples:\n        >>> is_k_palindrome(\"abcdeca\", 2)\n        True\n\n        >>> is_k_palindrome(\"abbababa\", 1)\n        True\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:52.710341+00:00",
+  "raw_response": "```python\ndef is_k_palindrome(s: str, k: int) -> bool:\n    n = len(s)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n\n    for i in range(n - 1, -1, -1):\n        dp[i][i] = 1\n        for j in range(i + 1, n):\n            if s[i] == s[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n\n    return dp[0][n - 1] >= n - k\n```",
+  "input_tokens": 180,
+  "output_tokens": 161,
+  "peak_allocated_gpu_mib": 29274.2509765625,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 5.583,
+  "code": "def is_k_palindrome(s: str, k: int) -> bool:\n    n = len(s)\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n\n    for i in range(n - 1, -1, -1):\n        dp[i][i] = 1\n        for j in range(i + 1, n):\n            if s[i] == s[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n\n    return dp[0][n - 1] >= n - k\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

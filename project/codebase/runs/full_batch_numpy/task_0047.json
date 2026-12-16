@@ -1,0 +1,31 @@
+{
+  "task_id": 47,
+  "original_mceval_id": "Elixir/24",
+  "prompt": "from datetime import datetime\ndef calculate_theft(start_time: str, end_time: str, notebooks_per_second: int) -> int:\n    \"\"\"\n    Calculates the number of notebooks that Zhu Bajie can steal from Sha Wujing\n    in the time before Sun Wukong arrives. The function takes two time strings in the format\n    \"HH:MM:SS\" representing the start and end times, and an integer representing the\n    number of notebooks Zhu Bajie can steal per second.\n\n    Examples:\n    >>> calculate_theft(\"00:00:00\", \"00:00:10\", 10)\n    100\n    >>> calculate_theft(\"01:23:45\", \"02:00:00\", 5)\n    10875\n    \"\"\"",
+  "tests": "def check(candidate):\n    # calculates notebook theft correctly\n    assert candidate(\"00:00:00\", \"00:00:10\", 10) == 100\n    assert candidate(\"01:23:45\", \"02:00:00\", 5) == 10875\n\n    # handles edge cases\n    assert candidate(\"23:59:59\", \"00:00:01\", 1) == 2\n    assert candidate(\"12:30:00\", \"12:30:30\", 2) == 60\n\ndef test_check():\n    check(calculate_theft)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom datetime import datetime\ndef calculate_theft(start_time: str, end_time: str, notebooks_per_second: int) -> int:\n    \"\"\"\n    Calculates the number of notebooks that Zhu Bajie can steal from Sha Wujing\n    in the time before Sun Wukong arrives. The function takes two time strings in the format\n    \"HH:MM:SS\" representing the start and end times, and an integer representing the\n    number of notebooks Zhu Bajie can steal per second.\n\n    Examples:\n    >>> calculate_theft(\"00:00:00\", \"00:00:10\", 10)\n    100\n    >>> calculate_theft(\"01:23:45\", \"02:00:00\", 5)\n    10875\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:25:02.707488+00:00",
+  "raw_response": "```python\nfrom datetime import datetime\n\ndef calculate_theft(start_time: str, end_time: str, notebooks_per_second: int) -> int:\n    start = datetime.strptime(start_time, \"%H:%M:%S\")\n    end = datetime.strptime(end_time, \"%H:%M:%S\")\n    time_difference = (end - start).total_seconds()\n    return int(time_difference * notebooks_per_second)\n```",
+  "input_tokens": 227,
+  "output_tokens": 85,
+  "peak_allocated_gpu_mib": 29288.2958984375,
+  "peak_reserved_gpu_mib": 29480.0,
+  "generation_seconds": 3.091,
+  "code": "from datetime import datetime\n\ndef calculate_theft(start_time: str, end_time: str, notebooks_per_second: int) -> int:\n    start = datetime.strptime(start_time, \"%H:%M:%S\")\n    end = datetime.strptime(end_time, \"%H:%M:%S\")\n    time_difference = (end - start).total_seconds()\n    return int(time_difference * notebooks_per_second)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 13, in <module>\n  File \"supplied_tests.py\", line 11, in test_check\n  File \"supplied_tests.py\", line 7, in check\nAssertionError\n",
+    "seconds": 0.177,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 13, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in test_check\\n  File \\\"supplied_tests.py\\\", line 7, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

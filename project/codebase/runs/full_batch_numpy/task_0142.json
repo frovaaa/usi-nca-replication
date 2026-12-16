@@ -1,0 +1,31 @@
+{
+  "task_id": 142,
+  "original_mceval_id": "Perl/35",
+  "prompt": "from typing import List\n\ndef min_level_diff_sum(levels: List[int], k: int) -> int:\n    \"\"\"\n    Calculates the minimum total difference in levels for a chess tournament given the levels of players and the number of games.\n\n    Each player has a unique level and can play up to two games, one with black pieces and one with white pieces. \n    The goal is to minimize the total level difference across all games.\n\n    Args:\n        levels (list): A list containing the levels of players.\n        k (int): The number of games to be played.\n\n    Returns:\n        int: The minimum total difference in levels.\n\n    Examples:\n        >>> min_level_diff_sum([10, 20, 15, 30, 25], 2)\n        10\n        >>> min_level_diff_sum([5, 3, 8, 12, 7, 10], 3)\n        5\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([10, 20, 15, 30, 25], 2) == 10\n    assert candidate([5, 3, 8, 12, 7, 10], 3) == 5\n    assert candidate([40, 35, 30, 25, 20, 15], 2) == 10\n    assert candidate([1, 2, 3, 4, 5, 6, 7], 3) == 3\n    assert candidate([21, 19, 17, 15, 13, 11, 9], 4) == 8\n    print(\"All tests passed!\")\n\ndef test_check():\n    check(min_level_diff_sum)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef min_level_diff_sum(levels: List[int], k: int) -> int:\n    \"\"\"\n    Calculates the minimum total difference in levels for a chess tournament given the levels of players and the number of games.\n\n    Each player has a unique level and can play up to two games, one with black pieces and one with white pieces. \n    The goal is to minimize the total level difference across all games.\n\n    Args:\n        levels (list): A list containing the levels of players.\n        k (int): The number of games to be played.\n\n    Returns:\n        int: The minimum total difference in levels.\n\n    Examples:\n        >>> min_level_diff_sum([10, 20, 15, 30, 25], 2)\n        10\n        >>> min_level_diff_sum([5, 3, 8, 12, 7, 10], 3)\n        5\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:35:13.645012+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef min_level_diff_sum(levels: List[int], k: int) -> int:\n    levels.sort()\n    return sum(levels[i] - levels[i - 1] for i in range(k, len(levels)))\n```",
+  "input_tokens": 248,
+  "output_tokens": 53,
+  "peak_allocated_gpu_mib": 29296.5087890625,
+  "peak_reserved_gpu_mib": 29482.0,
+  "generation_seconds": 2.03,
+  "code": "from typing import List\n\ndef min_level_diff_sum(levels: List[int], k: int) -> int:\n    levels.sort()\n    return sum(levels[i] - levels[i - 1] for i in range(k, len(levels)))\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,97 @@
+{
+  "task_id": 21,
+  "policy": "one_variable_three_names_expanded_mutations_v3",
+  "source_response_sha256": "a0d66590c5f6283ed42feb712c9a5ac4ac5c03dcc865e7f13592c482beba586a",
+  "original_response_status": "suggestion_parsed_awaiting_review",
+  "ignored_suggestion_fields": [],
+  "renamed_variable_count": 1,
+  "semantic_names": [
+    {
+      "original": "letter",
+      "descriptive": "added_letter",
+      "misleading": "missing_letter"
+    }
+  ],
+  "mappings": {
+    "descriptive": {
+      "letter": "added_letter"
+    },
+    "neutral": {
+      "letter": "value_1"
+    },
+    "misleading": {
+      "letter": "missing_letter"
+    }
+  },
+  "test_image": "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679",
+  "test_runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "timeout_seconds": 20,
+  "correct_tests": {
+    "descriptive": {
+      "status": "passed",
+      "seconds": 0.12,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "neutral": {
+      "status": "passed",
+      "seconds": 0.175,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "misleading": {
+      "status": "passed",
+      "seconds": 0.126,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    }
+  },
+  "attempts": [
+    {
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "count_t[letter] != count_s.get(letter, 0)",
+        "replacement": "count_t[letter] == count_s.get(letter, 0)"
+      },
+      "buggy_tests": {
+        "descriptive": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test Case 1 Failed\n",
+          "seconds": 0.178,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test Case 1 Failed\\n\"}\n",
+          "stderr": ""
+        },
+        "neutral": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test Case 1 Failed\n",
+          "seconds": 0.131,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test Case 1 Failed\\n\"}\n",
+          "stderr": ""
+        },
+        "misleading": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test Case 1 Failed\n",
+          "seconds": 0.185,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test Case 1 Failed\\n\"}\n",
+          "stderr": ""
+        }
+      },
+      "unrenamed_test": {
+        "status": "assertion_failure",
+        "error_type": "AssertionError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test Case 1 Failed\n",
+        "seconds": 0.13,
+        "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test Case 1 Failed\\n\"}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "semantic_quality": "LLM-proposed; structural checks do not validate name meaning",
+  "status": "prepared_structural_and_test_checks_passed",
+  "input_folder": "suggestions/names_full_pool_v1/task_0021",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

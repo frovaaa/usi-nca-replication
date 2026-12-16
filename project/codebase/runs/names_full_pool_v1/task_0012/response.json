@@ -1,0 +1,39 @@
+{
+  "task_id": 12,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    \"\"\"\n    Count the number of acute-angled triangles that can be formed by selecting any 3 edges out of a given set of edges.\n    \n    Args:\n        edges_count: The number of edges passed.\n        *edges: An arbitrary number of integer arguments representing the lengths of the edges.\n    \n    Returns:\n        int: The count of distinct acute-angled triangles that can be formed.\n    \n    Examples:\n        >>> count_acute_triangles(4, 1, 1, 1, 1)\n        4\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    acute_count = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                acute_count += 1\n    return acute_count\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:17:22.103395+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "cbe5991e0d78f2fda5d92acffe61eabe4383a939e8cd59c7d801fe22af07a837",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"acute_count\", \"descriptive\": \"number_of_acute_triangles\", \"misleading\": \"number_of_obtuse_triangles\"}\n```",
+  "input_tokens": 382,
+  "output_tokens": 37,
+  "generation_seconds": 1.649,
+  "suggestion": {
+    "original": "acute_count",
+    "descriptive": "number_of_acute_triangles",
+    "misleading": "number_of_obtuse_triangles"
+  },
+  "json_fence_removed": true
+}

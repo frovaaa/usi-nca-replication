@@ -1,0 +1,25 @@
+{
+  "trial_id": "86aa073b462f1da637d5",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    value_1 = num1_value + num2_value\n    \n    if value_1 == 0:\n        return '0'\n    \n    result = ''\n    while value_1 > 0:\n        result = digits[value_1 % base] + result\n        value_1 //= base\n    \n    return result\n",
+  "task_id": 141,
+  "case_sha256": "443bead0edabee2e6785f7bfa211f3200edd64ca9000c1da85982398f688eef2",
+  "raw_status": "parsed",
+  "response_sha256": "75a2c6b93e08a3f67299cd1e09acce9e7e860e7160ffccff8bf771cc9d08a8e3",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "Digits are looked up without checking whether they are valid for the specified base. For example, base_addition(2, '2', '0') incorrectly returns '10' instead of rejecting an invalid input. The implementation also does not handle lowercase letters if they are intended as valid digits.",
+    "replacement": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    if not 2 <= base <= 36:\n        raise ValueError(\"base must be between 2 and 36\")\n\n    def parse(value: str) -> int:\n        if not value:\n            raise ValueError(\"number must not be empty\")\n        total = 0\n        for char in value.upper():\n            digit = digits.find(char)\n            if digit < 0 or digit >= base:\n                raise ValueError(\"digit is not valid for the specified base\")\n            total = total * base + digit\n        return total\n\n    total = parse(num1) + parse(num2)\n    if total == 0:\n        return '0'\n\n    result = ''\n    while total:\n        result = digits[total % base] + result\n        total //= base\n    return result"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "All tests passed!\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

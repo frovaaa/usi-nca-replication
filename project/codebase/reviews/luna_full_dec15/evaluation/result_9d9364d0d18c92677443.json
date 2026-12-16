@@ -1,0 +1,25 @@
+{
+  "trial_id": "9d9364d0d18c92677443",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    value_1 = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    value_1 += 2\n    return value_1\n",
+  "task_id": 17,
+  "case_sha256": "6654318588ea632a4c46c037eae62743d03a5b0ab2b683a522c6513e67049c45",
+  "raw_status": "parsed",
+  "response_sha256": "704ac4ba79df6bbd8a8f3e1e17c5a1ae443f4b4dcabc039986d8a33e0faf2215",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "Each qualifying triplet is counted twice, but the specification asks for the number of ways to choose a triplet, so each combination should count once.",
+    "replacement": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    count = 0\n    n = len(heights)\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                if gcd(max(heights[i], heights[j], heights[k]), min(heights[i], heights[j], heights[k])) == 1:\n                    count += 1\n    return count"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.134,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

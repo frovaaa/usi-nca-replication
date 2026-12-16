@@ -1,0 +1,29 @@
+{
+  "task_id": 101,
+  "original_mceval_id": "Java/42",
+  "prompt": "import math\nfrom typing import List\n\ndef square_permutations(A: List[int]) -> int:\n    \"\"\"\n    Given a non-negative integer list A, if the sum of each pair of adjacent elements in the list is a perfect square, then the list is considered a square list.\n    Return the number of square permutations of A. Two permutations A1 and A2 are considered different if there exists an index i such that A1[i] != A2[i].\n\n    Args:\n        A: The input non-negative integer list.\n\n    Returns:\n        The number of square permutations of A.\n\n    Example:\n        >>> square_permutations([1, 17, 8])\n        2\n\n        >>> square_permutations([2, 2, 2])\n        1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 8, 27]) == 0\n    assert candidate([1, 8, 17]) == 2\n    assert candidate([4, 1, 3, 0, 2]) == 0\n\ndef test_check():\n    check(square_permutations)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport math\nfrom typing import List\n\ndef square_permutations(A: List[int]) -> int:\n    \"\"\"\n    Given a non-negative integer list A, if the sum of each pair of adjacent elements in the list is a perfect square, then the list is considered a square list.\n    Return the number of square permutations of A. Two permutations A1 and A2 are considered different if there exists an index i such that A1[i] != A2[i].\n\n    Args:\n        A: The input non-negative integer list.\n\n    Returns:\n        The number of square permutations of A.\n\n    Example:\n        >>> square_permutations([1, 17, 8])\n        2\n\n        >>> square_permutations([2, 2, 2])\n        1\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:30:43.693755+00:00",
+  "raw_response": "```python\nimport math\nfrom typing import List\nfrom itertools import permutations\n\ndef square_permutations(A: List[int]) -> int:\n    def is_perfect_square(n: int) -> bool:\n        return int(math.isqrt(n)) ** 2 == n\n\n    def is_square_list(lst: List[int]) -> bool:\n        return all(is_perfect_square(lst[i] + lst[i + 1]) for i in range(len(lst) - 1))\n\n    count = 0\n    for perm in permutations(A):\n        if is_square_list(list(perm)):\n            count += 1\n    return count\n```",
+  "input_tokens": 208,
+  "output_tokens": 130,
+  "peak_allocated_gpu_mib": 29284.22802734375,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 4.627,
+  "code": "import math\nfrom typing import List\nfrom itertools import permutations\n\ndef square_permutations(A: List[int]) -> int:\n    def is_perfect_square(n: int) -> bool:\n        return int(math.isqrt(n)) ** 2 == n\n\n    def is_square_list(lst: List[int]) -> bool:\n        return all(is_perfect_square(lst[i] + lst[i + 1]) for i in range(len(lst) - 1))\n\n    count = 0\n    for perm in permutations(A):\n        if is_square_list(list(perm)):\n            count += 1\n    return count\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

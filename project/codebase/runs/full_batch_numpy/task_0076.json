@@ -1,0 +1,29 @@
+{
+  "task_id": 76,
+  "original_mceval_id": "Fortran/32",
+  "prompt": "def word_score(word: str) -> int:\n    \"\"\"\n    Calculates the score of a given word based on the position of each letter in the alphabet.\n    Each letter's score is its position in the alphabet (A/a = 1, B/b = 2, ..., Z/z = 26).\n    The function sums these values to compute the total score of the word.\n\n    Arguments:\n    - word: A string containing only uppercase and lowercase English letters.\n\n    Returns:\n    - The total score of the word as an integer.\n\n    Examples:\n    >>> word_score(\"Knowledge\")\n    96\n    >>> word_score(\"Workhard\")\n    98\n    >>> word_score(\"AttiTude\")\n    100\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(\"Knowledge\") == 96\n    assert candidate(\"Workhard\") == 98\n    assert candidate(\"AttiTude\") == 100\n\ndef test_check():\n    check(word_score)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef word_score(word: str) -> int:\n    \"\"\"\n    Calculates the score of a given word based on the position of each letter in the alphabet.\n    Each letter's score is its position in the alphabet (A/a = 1, B/b = 2, ..., Z/z = 26).\n    The function sums these values to compute the total score of the word.\n\n    Arguments:\n    - word: A string containing only uppercase and lowercase English letters.\n\n    Returns:\n    - The total score of the word as an integer.\n\n    Examples:\n    >>> word_score(\"Knowledge\")\n    96\n    >>> word_score(\"Workhard\")\n    98\n    >>> word_score(\"AttiTude\")\n    100\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:28:06.744464+00:00",
+  "raw_response": "```python\ndef word_score(word: str) -> int:\n    \"\"\"\n    Calculates the score of a given word based on the position of each letter in the alphabet.\n    Each letter's score is its position in the alphabet (A/a = 1, B/b = 2, ..., Z/z = 26).\n    The function sums these values to compute the total score of the word.\n\n    Arguments:\n    - word: A string containing only uppercase and lowercase English letters.\n\n    Returns:\n    - The total score of the word as an integer.\n\n    Examples:\n    >>> word_score(\"Knowledge\")\n    96\n    >>> word_score(\"Workhard\")\n    98\n    >>> word_score(\"AttiTude\")\n    100\n    \"\"\"\n    return sum(ord(char) - ord('a') + 1 if char.islower() else ord(char) - ord('A') + 1 for char in word)\n```",
+  "input_tokens": 203,
+  "output_tokens": 197,
+  "peak_allocated_gpu_mib": 29279.54150390625,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 6.884,
+  "code": "def word_score(word: str) -> int:\n    \"\"\"\n    Calculates the score of a given word based on the position of each letter in the alphabet.\n    Each letter's score is its position in the alphabet (A/a = 1, B/b = 2, ..., Z/z = 26).\n    The function sums these values to compute the total score of the word.\n\n    Arguments:\n    - word: A string containing only uppercase and lowercase English letters.\n\n    Returns:\n    - The total score of the word as an integer.\n\n    Examples:\n    >>> word_score(\"Knowledge\")\n    96\n    >>> word_score(\"Workhard\")\n    98\n    >>> word_score(\"AttiTude\")\n    100\n    \"\"\"\n    return sum(ord(char) - ord('a') + 1 if char.islower() else ord(char) - ord('A') + 1 for char in word)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.121,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

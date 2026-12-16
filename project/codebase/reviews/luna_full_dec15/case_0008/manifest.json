@@ -1,0 +1,52 @@
+{
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "446ee4a7281af3e0d51bbb5d9eb4134a4b33e53bfa46677a5160a213eba28ee6",
+  "order_seed": 20261120,
+  "specification": "def num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"ABC\") == 15, 'Test Case 1 Failed'\n    assert candidate(\"ABCD\") == 64, 'Test Case 2 Failed'\n    assert candidate(\"XYZ\") == 15, 'Test Case 3 Failed'\n\ndef test_check():\n    check(num_tile_possibilities)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "range_stop_minus_one",
+    "original": "range(1, len(tiles) + 1)",
+    "replacement": "range(1, len(tiles) + 1 - 1)"
+  },
+  "trials": [
+    {
+      "trial_id": "eb7324d9f53c0ec98216",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n"
+    },
+    {
+      "trial_id": "92719f4b8108a3f0db6f",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n"
+    },
+    {
+      "trial_id": "2e22434fb6e78ee6d7ac",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n"
+    },
+    {
+      "trial_id": "838cf4ba5690cb41732d",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n"
+    },
+    {
+      "trial_id": "6c07d78c81608db16121",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n"
+    },
+    {
+      "trial_id": "e9363b517307d0e4bf54",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n"
+    }
+  ]
+}

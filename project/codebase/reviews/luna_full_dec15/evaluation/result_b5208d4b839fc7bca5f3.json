@@ -1,0 +1,25 @@
+{
+  "trial_id": "b5208d4b839fc7bca5f3",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_keys_before_target = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            counts_of_keys_before_target[nums[i + 1]] += 1\n    return counts_of_keys_before_target.most_common(1)[0][0] if counts_of_keys_before_target else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "f19095846fc05d886d74780204a6a7115b65e1010c701bbefcd59f09bf758a58",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The condition is reversed: it counts values following elements that are not the key, rather than values immediately following the key. It also returns None when no target exists, despite the specified int return type.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts = Counter(\n        nums[i + 1]\n        for i in range(len(nums) - 1)\n        if nums[i] == key\n    )\n    return counts.most_common(1)[0][0] if counts else None"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

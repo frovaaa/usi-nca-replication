@@ -1,0 +1,25 @@
+{
+  "trial_id": "2a223ff83431b60ddb71",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n\n\nIMPLEMENTATION:\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    shortest_run_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            shortest_run_length = max(shortest_run_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return shortest_run_length\n\n"
+    }
+  ],
+  "status": "parsed",
+  "timestamp_utc": "2026-11-20T02:33:18.471534+00:00",
+  "raw_response": "```json\n{\n  \"has_bug\": true,\n  \"explanation\": \"The variable `shortest_run_length` is used to keep track of the longest sequence of consecutive 1s, but it is initialized to 0. This will always result in the function returning 0, as the longest sequence of 1s cannot be less than 0. The correct variable name should be `longest_run_length` and it should be initialized to 0.\",\n  \"replacement\": \"def find_longest_consecutive_ones_length(n: int) -> int:\\n    longest_run_length = 0\\n    current_length = 0\\n    while n > 0:\\n        if n & 1:\\n            current_length += 1\\n            longest_run_length = max(longest_run_length, current_length)\\n        else:\\n            current_length = 0\\n        n >>= 1\\n    return longest_run_length\"\n}\n```",
+  "input_tokens": 448,
+  "output_tokens": 196,
+  "peak_allocated_gpu_mib": 29373.2578125,
+  "peak_reserved_gpu_mib": 29654.0,
+  "generation_seconds": 7.165,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The variable `shortest_run_length` is used to keep track of the longest sequence of consecutive 1s, but it is initialized to 0. This will always result in the function returning 0, as the longest sequence of 1s cannot be less than 0. The correct variable name should be `longest_run_length` and it should be initialized to 0.",
+    "replacement": "def find_longest_consecutive_ones_length(n: int) -> int:\n    longest_run_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            longest_run_length = max(longest_run_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return longest_run_length"
+  },
+  "inconsistent": false
+}

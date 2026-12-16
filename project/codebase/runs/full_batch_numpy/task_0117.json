@@ -1,0 +1,31 @@
+{
+  "task_id": 117,
+  "original_mceval_id": "Kotlin/19",
+  "prompt": "def calculate_max_vaccinations(initial_amount: int, monthly_savings: int) -> int:\n    \"\"\"\n    Time passed quickly, and Wang Wang had reached the age of months for vaccination. Wang Wang came to the hospital and wanted to give himself a shot of rabies vaccine, but he couldn't resist the doctor's temptation. He needs a total of 4 injections. He first received three shots of Miao Sanduo, and then the rabies vaccine. A shot of Miao Sanduo costs 120 yuan, and a shot of rabies vaccine costs 100 yuan. However, Wang Wang only has a yuan of money and cannot take all the shots at once. At this time, the doctor said: \"How can we complete the injection at one time? There needs to be a month's interval between every two injections...\" So Wang Wang decided to save money while giving himself injections (because Wang Wang is a meow who loves injections), Wang Wang If I can save B yuan every month, how many vaccinations can Wangwang get on time?\n    \n    Example:\n    >>> calculate_max_vaccinations(10, 200)\n    0\n    >>> calculate_max_vaccinations(150, 100)\n    2\n    >>> calculate_max_vaccinations(500, 100)\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(10, 200) == 0\n    assert candidate(150, 100) == 2\n    assert candidate(500, 100) == 4\n    assert candidate(300, 50) == 3\n    assert candidate(0, 200) == 0\n    assert candidate(100, 20) == 0\n    assert candidate(120, 100) == 1\n    assert candidate(400, 0) == 3\n\ndef test_check():\n    check(calculate_max_vaccinations)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate_max_vaccinations(initial_amount: int, monthly_savings: int) -> int:\n    \"\"\"\n    Time passed quickly, and Wang Wang had reached the age of months for vaccination. Wang Wang came to the hospital and wanted to give himself a shot of rabies vaccine, but he couldn't resist the doctor's temptation. He needs a total of 4 injections. He first received three shots of Miao Sanduo, and then the rabies vaccine. A shot of Miao Sanduo costs 120 yuan, and a shot of rabies vaccine costs 100 yuan. However, Wang Wang only has a yuan of money and cannot take all the shots at once. At this time, the doctor said: \"How can we complete the injection at one time? There needs to be a month's interval between every two injections...\" So Wang Wang decided to save money while giving himself injections (because Wang Wang is a meow who loves injections), Wang Wang If I can save B yuan every month, how many vaccinations can Wangwang get on time?\n    \n    Example:\n    >>> calculate_max_vaccinations(10, 200)\n    0\n    >>> calculate_max_vaccinations(150, 100)\n    2\n    >>> calculate_max_vaccinations(500, 100)\n    4\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:32:34.447276+00:00",
+  "raw_response": "```python\ndef calculate_max_vaccinations(initial_amount: int, monthly_savings: int) -> int:\n    miao_sanduo_cost = 120\n    rabies_vaccine_cost = 100\n    total_cost = 3 * miao_sanduo_cost + rabies_vaccine_cost\n    vaccinations = 0\n    \n    while initial_amount >= total_cost:\n        initial_amount -= total_cost\n        vaccinations += 1\n        initial_amount += monthly_savings\n    \n    return vaccinations\n```",
+  "input_tokens": 332,
+  "output_tokens": 109,
+  "peak_allocated_gpu_mib": 29328.64111328125,
+  "peak_reserved_gpu_mib": 29528.0,
+  "generation_seconds": 4.09,
+  "code": "def calculate_max_vaccinations(initial_amount: int, monthly_savings: int) -> int:\n    miao_sanduo_cost = 120\n    rabies_vaccine_cost = 100\n    total_cost = 3 * miao_sanduo_cost + rabies_vaccine_cost\n    vaccinations = 0\n    \n    while initial_amount >= total_cost:\n        initial_amount -= total_cost\n        vaccinations += 1\n        initial_amount += monthly_savings\n    \n    return vaccinations\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 14, in <module>\n  File \"supplied_tests.py\", line 12, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 14, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

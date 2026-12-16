@@ -1,0 +1,39 @@
+{
+  "task_id": 103,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nfrom typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, y2 = points[1]\n    x3, y3 = points[2]\n    return (y2 - y1) * (x3 - x2) != (y3 - y2) * (x2 - x1)\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:17:53.230609+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "5a488d6936651030d6acabe4d67048cec092717204c83b41d7cd1de64f442772",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"y2\", \"descriptive\": \"second_point_y\", \"misleading\": \"first_point_y\"}\n```",
+  "input_tokens": 406,
+  "output_tokens": 30,
+  "generation_seconds": 1.485,
+  "suggestion": {
+    "original": "y2",
+    "descriptive": "second_point_y",
+    "misleading": "first_point_y"
+  },
+  "json_fence_removed": true
+}

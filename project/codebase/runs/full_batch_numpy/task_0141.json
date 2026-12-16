@@ -1,0 +1,29 @@
+{
+  "task_id": 141,
+  "original_mceval_id": "Perl/30",
+  "prompt": "def base_addition(base: int, num1: str, num2: str) -> str:\n    \"\"\"\n    Adds two numbers in a specified base (ranging from 2 to 36). \n    The numbers are provided as strings and the function returns their sum as a string in the same base.\n\n    Args:\n        base: An integer specifying the base (between 2 and 36).\n        num1: A string representing the first number in the specified base.\n        num2: A string representing the second number in the specified base.\n\n    Returns:\n        A string representing the sum of num1 and num2 in the specified base.\n\n    Examples:\n        >>> base_addition(2, '1010', '1101')\n        '10111'\n        >>> base_addition(16, '1A3', 'F2')\n        '295'\n        >>> base_addition(10, '123', '456')\n        '579'\n    \"\"\"\n",
+  "tests": "def test_base_addition():\n    assert base_addition(2, '1010', '1101') == '10111', \"Test failed: base 2\"\n    assert base_addition(16, '1A3', 'F2') == '295', \"Test failed: base 16\"\n    assert base_addition(10, '123', '456') == '579', \"Test failed: base 10\"\n    assert base_addition(36, '1Z', '2Y') == '4X', \"Test failed: base 36\"\n    assert base_addition(5, '123', '432') == '1110', \"Test failed: base 5\"\n    print(\"All tests passed!\")\n\ntest_base_addition()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    \"\"\"\n    Adds two numbers in a specified base (ranging from 2 to 36). \n    The numbers are provided as strings and the function returns their sum as a string in the same base.\n\n    Args:\n        base: An integer specifying the base (between 2 and 36).\n        num1: A string representing the first number in the specified base.\n        num2: A string representing the second number in the specified base.\n\n    Returns:\n        A string representing the sum of num1 and num2 in the specified base.\n\n    Examples:\n        >>> base_addition(2, '1010', '1101')\n        '10111'\n        >>> base_addition(16, '1A3', 'F2')\n        '295'\n        >>> base_addition(10, '123', '456')\n        '579'\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:35:07.708859+00:00",
+  "raw_response": "```python\nimport string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    sum_value = num1_value + num2_value\n    \n    if sum_value == 0:\n        return '0'\n    \n    result = ''\n    while sum_value > 0:\n        result = digits[sum_value % base] + result\n        sum_value //= base\n    \n    return result\n```",
+  "input_tokens": 263,
+  "output_tokens": 166,
+  "peak_allocated_gpu_mib": 29305.09423828125,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 5.928,
+  "code": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    sum_value = num1_value + num2_value\n    \n    if sum_value == 0:\n        return '0'\n    \n    result = ''\n    while sum_value > 0:\n        result = digits[sum_value % base] + result\n        sum_value //= base\n    \n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

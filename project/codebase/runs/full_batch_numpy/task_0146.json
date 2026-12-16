@@ -1,0 +1,29 @@
+{
+  "task_id": 146,
+  "original_mceval_id": "PowerShell/23",
+  "prompt": "def get_most_frequent_dice_sum(s1: int, s2: int, s3: int) -> int:\n    \"\"\"\n    Determines the most frequently occurring sum when rolling three dice with specified numbers of sides.\n    The dice have s1, s2, and s3 sides, respectively. The function calculates all possible sums and \n    returns the smallest sum that appears most frequently.\n\n    Example:\n    >>> get_most_frequent_dice_sum(3, 2, 3)\n    5\n    >>> get_most_frequent_dice_sum(4, 3, 6)\n    8\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(3, 2, 3) == 5, \"Test case 1 failed\"\n    assert candidate(4, 3, 6) == 8, \"Test case 2 failed\"\n    assert candidate(6, 6, 6) == 10, \"Test case 3 failed\"\n    assert candidate(2, 2, 2) == 4, \"Test case 4 failed\"\n\ndef test_check():\n    check(get_most_frequent_dice_sum)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef get_most_frequent_dice_sum(s1: int, s2: int, s3: int) -> int:\n    \"\"\"\n    Determines the most frequently occurring sum when rolling three dice with specified numbers of sides.\n    The dice have s1, s2, and s3 sides, respectively. The function calculates all possible sums and \n    returns the smallest sum that appears most frequently.\n\n    Example:\n    >>> get_most_frequent_dice_sum(3, 2, 3)\n    5\n    >>> get_most_frequent_dice_sum(4, 3, 6)\n    8\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:35:33.681200+00:00",
+  "raw_response": "```python\nfrom collections import Counter\n\ndef get_most_frequent_dice_sum(s1: int, s2: int, s3: int) -> int:\n    \"\"\"\n    Determines the most frequently occurring sum when rolling three dice with specified numbers of sides.\n    The dice have s1, s2, and s3 sides, respectively. The function calculates all possible sums and \n    returns the smallest sum that appears most frequently.\n\n    Example:\n    >>> get_most_frequent_dice_sum(3, 2, 3)\n    5\n    >>> get_most_frequent_dice_sum(4, 3, 6)\n    8\n    \"\"\"\n    sums = []\n    for i in range(1, s1 + 1):\n        for j in range(1, s2 + 1):\n            for k in range(1, s3 + 1):\n                sums.append(i + j + k)\n    \n    counter = Counter(sums)\n    most_common = counter.most_common()\n    max_count = most_common[0][1]\n    smallest_sum = min(sum for sum, count in most_common if count == max_count)\n    \n    return smallest_sum\n```",
+  "input_tokens": 173,
+  "output_tokens": 244,
+  "peak_allocated_gpu_mib": 29268.42333984375,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 8.375,
+  "code": "from collections import Counter\n\ndef get_most_frequent_dice_sum(s1: int, s2: int, s3: int) -> int:\n    \"\"\"\n    Determines the most frequently occurring sum when rolling three dice with specified numbers of sides.\n    The dice have s1, s2, and s3 sides, respectively. The function calculates all possible sums and \n    returns the smallest sum that appears most frequently.\n\n    Example:\n    >>> get_most_frequent_dice_sum(3, 2, 3)\n    5\n    >>> get_most_frequent_dice_sum(4, 3, 6)\n    8\n    \"\"\"\n    sums = []\n    for i in range(1, s1 + 1):\n        for j in range(1, s2 + 1):\n            for k in range(1, s3 + 1):\n                sums.append(i + j + k)\n    \n    counter = Counter(sums)\n    most_common = counter.most_common()\n    max_count = most_common[0][1]\n    smallest_sum = min(sum for sum, count in most_common if count == max_count)\n    \n    return smallest_sum\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

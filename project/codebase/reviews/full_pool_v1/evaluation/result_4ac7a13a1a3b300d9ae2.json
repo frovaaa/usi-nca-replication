@@ -1,0 +1,25 @@
+{
+  "trial_id": "4ac7a13a1a3b300d9ae2",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "df28a7483264c32f4847544f0c44a665360ddda921e821815fbc799740b85610",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly calculates the preferences for individuals A, B, C, and D. Specifically, individual A's preference is incorrectly calculated as the opposite of whether the number is even, and individual C's preference is incorrectly calculated using the XOR operator, which does not correctly represent the condition that C likes integers that satisfy exactly one of the properties.",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    individual_B_preference = even or in_range\n    individual_C_preference = (even and not in_range) or (not even and in_range)\n    individual_D_preference = not (even or in_range)\n    return [int(individual_A_preference), int(individual_B_preference), int(individual_C_preference), int(individual_D_preference)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.121,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

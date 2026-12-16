@@ -1,0 +1,25 @@
+{
+  "trial_id": "336c2e2d24e7f46bd910",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"\n    # Convert the input string to a list of integers\n    perm_list = list(map(int, permutation.split()))\n    \n    # Find the longest non-increasing suffix\n    value_1 = n - 1\n    while value_1 > 0 and perm_list[value_1 - 1] <= perm_list[value_1]:\n        value_1 -= 1\n    \n    # If the entire list is non-increasing, it's the first permutation\n    if value_1 < 0:\n        return 'ERROR'\n    \n    # Find the rightmost element that is smaller than the pivot\n    j = n - 1\n    while perm_list[j] >= perm_list[value_1 - 1]:\n        j -= 1\n    \n    # Swap the pivot with this element\n    perm_list[value_1 - 1], perm_list[j] = perm_list[j], perm_list[value_1 - 1]\n    \n    # Reverse the suffix\n    perm_list[value_1:] = reversed(perm_list[value_1:])\n    \n    return perm_list\n",
+  "task_id": 208,
+  "case_sha256": "5827b8de742c827542375764c417736d3b5e5e7e448df3172c8af472257686b2",
+  "raw_status": "parsed",
+  "response_sha256": "e9a276e8aa416bbb85dd0f795117afa6ca61478f23a4720fd0cb6bf75987b964",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The pivot search uses the rightmost non-increasing suffix, but when the entire sequence is non-increasing it leaves value_1 at 0 and then incorrectly proceeds instead of returning 'ERROR'. The condition `value_1 < 0` is unreachable, so inputs such as `\"3 2 1\"` produce an invalid result or an index error rather than 'ERROR'.",
+    "replacement": "from typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    perm_list = list(map(int, permutation.split()))\n\n    # Find the rightmost position where the sequence decreases.\n    pivot = n - 2\n    while pivot >= 0 and perm_list[pivot] <= perm_list[pivot + 1]:\n        pivot -= 1\n\n    if pivot < 0:\n        return 'ERROR'\n\n    # Find the rightmost element smaller than the pivot.\n    j = n - 1\n    while perm_list[j] >= perm_list[pivot]:\n        j -= 1\n\n    perm_list[pivot], perm_list[j] = perm_list[j], perm_list[pivot]\n    perm_list[pivot + 1:] = reversed(perm_list[pivot + 1:])\n    return perm_list"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

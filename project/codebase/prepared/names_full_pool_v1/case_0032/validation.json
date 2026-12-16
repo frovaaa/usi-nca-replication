@@ -1,0 +1,55 @@
+{
+  "task_id": 126,
+  "policy": "one_variable_three_names_expanded_mutations_v3",
+  "source_response_sha256": "3ec0369a945604508d2d5dde90426f1ff0527a11b27d2dcfe0f96e656483b1c7",
+  "original_response_status": "suggestion_parsed_awaiting_review",
+  "ignored_suggestion_fields": [],
+  "renamed_variable_count": 1,
+  "semantic_names": [
+    {
+      "original": "rank_index1",
+      "descriptive": "first_card_rank_index",
+      "misleading": "second_card_rank_index"
+    }
+  ],
+  "mappings": {
+    "descriptive": {
+      "rank_index1": "first_card_rank_index"
+    },
+    "neutral": {
+      "rank_index1": "value_1"
+    },
+    "misleading": {
+      "rank_index1": "second_card_rank_index"
+    }
+  },
+  "test_image": "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679",
+  "test_runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "timeout_seconds": 20,
+  "correct_tests": {
+    "descriptive": {
+      "status": "passed",
+      "seconds": 0.12,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "neutral": {
+      "status": "passed",
+      "seconds": 0.177,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "misleading": {
+      "status": "passed",
+      "seconds": 0.13,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    }
+  },
+  "attempts": [],
+  "semantic_quality": "LLM-proposed; structural checks do not validate name meaning",
+  "status": "rejected_no_assertion_killed_mutation",
+  "input_folder": "suggestions/names_full_pool_v1/task_0126",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

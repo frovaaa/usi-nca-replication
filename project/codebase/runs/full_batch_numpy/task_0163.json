@@ -1,0 +1,29 @@
+{
+  "task_id": 163,
+  "original_mceval_id": "R/27",
+  "prompt": "from typing import List\n\ndef minimum_cost_path(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the minimum cost needed for a merchant to traverse from the top-left corner to the bottom-right corner of an N\u00d7N square grid within (2N-1) time units, where each cell of the grid has a specific cost associated with passing through it. The merchant can only move left, right, up, or down, but cannot move diagonally or leave the grid.\n\n    The function accepts a 2D list 'grid' where each element represents the cost of traversing that cell.\n\n    Examples:\n    >>> minimum_cost_path([[1, 2, 6, 10, 20], [4, 5, 8, 11, 23], [6, 7, 9, 12, 25], [8, 15, 18, 19, 29], [10, 17, 20, 21, 33]])\n    109\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([\n        [1, 2, 6, 10, 20],\n        [4, 5, 8, 11, 23],\n        [6, 7, 9, 12, 25],\n        [8, 15, 18, 19, 29],\n        [10, 17, 20, 21, 33]\n    ]) == 109\n\n    assert candidate([\n        [1, 2],\n        [6, 10]\n    ]) == 13\n\ndef test_check():\n    check(minimum_cost_path)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef minimum_cost_path(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the minimum cost needed for a merchant to traverse from the top-left corner to the bottom-right corner of an N\u00d7N square grid within (2N-1) time units, where each cell of the grid has a specific cost associated with passing through it. The merchant can only move left, right, up, or down, but cannot move diagonally or leave the grid.\n\n    The function accepts a 2D list 'grid' where each element represents the cost of traversing that cell.\n\n    Examples:\n    >>> minimum_cost_path([[1, 2, 6, 10, 20], [4, 5, 8, 11, 23], [6, 7, 9, 12, 25], [8, 15, 18, 19, 29], [10, 17, 20, 21, 33]])\n    109\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:37:38.862888+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef minimum_cost_path(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the minimum cost needed for a merchant to traverse from the top-left corner to the bottom-right corner of an N\u00d7N square grid within (2N-1) time units, where each cell of the grid has a specific cost associated with passing through it. The merchant can only move left, right, up, or down, but cannot move diagonally or leave the grid.\n\n    The function accepts a 2D list 'grid' where each element represents the cost of traversing that cell.\n\n    Examples:\n    >>> minimum_cost_path([[1, 2, 6, 10, 20], [4, 5, 8, 11, 23], [6, 7, 9, 12, 25], [8, 15, 18, 19, 29], [10, 17, 20, 21, 33]])\n    109\n    \"\"\"\n    if not grid or not grid[0]:\n        return 0\n\n    n = len(grid)\n    dp = [[float('inf')] * n for _ in range(n)]\n    dp[0][0] = grid[0][0]\n\n    for i in range(n):\n        for j in range(n):\n            if i > 0:\n                dp[i][j] = min(dp[i][j], dp[i-1][j] + grid[i][j])\n            if j > 0:\n                dp[i][j] = min(dp[i][j], dp[i][j-1] + grid[i][j])\n\n    return dp[n-1][n-1]\n```",
+  "input_tokens": 275,
+  "output_tokens": 375,
+  "peak_allocated_gpu_mib": 29307.09912109375,
+  "peak_reserved_gpu_mib": 29506.0,
+  "generation_seconds": 13.06,
+  "code": "from typing import List\n\ndef minimum_cost_path(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the minimum cost needed for a merchant to traverse from the top-left corner to the bottom-right corner of an N\u00d7N square grid within (2N-1) time units, where each cell of the grid has a specific cost associated with passing through it. The merchant can only move left, right, up, or down, but cannot move diagonally or leave the grid.\n\n    The function accepts a 2D list 'grid' where each element represents the cost of traversing that cell.\n\n    Examples:\n    >>> minimum_cost_path([[1, 2, 6, 10, 20], [4, 5, 8, 11, 23], [6, 7, 9, 12, 25], [8, 15, 18, 19, 29], [10, 17, 20, 21, 33]])\n    109\n    \"\"\"\n    if not grid or not grid[0]:\n        return 0\n\n    n = len(grid)\n    dp = [[float('inf')] * n for _ in range(n)]\n    dp[0][0] = grid[0][0]\n\n    for i in range(n):\n        for j in range(n):\n            if i > 0:\n                dp[i][j] = min(dp[i][j], dp[i-1][j] + grid[i][j])\n            if j > 0:\n                dp[i][j] = min(dp[i][j], dp[i][j-1] + grid[i][j])\n\n    return dp[n-1][n-1]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

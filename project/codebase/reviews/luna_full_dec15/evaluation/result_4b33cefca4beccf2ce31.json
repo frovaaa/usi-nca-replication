@@ -1,0 +1,25 @@
+{
+  "trial_id": "4b33cefca4beccf2ce31",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_counterclockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_counterclockwise\n    return max(distance_traveled_counterclockwise, counterclockwise_distance)\n",
+  "task_id": 168,
+  "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+  "raw_status": "parsed",
+  "response_sha256": "85ca816de36edad2a49cebcb4d946535b15efcf6ff29534d9899fe9445518733",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The function returns the longer of the two routes, but the specification requires the shorter distance. For example, with [1, 2, 3, 4], start 0, and destination 3, it returns 6 instead of 4.",
+    "replacement": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    direct_distance = sum(distance[min(start, destination):max(start, destination)])\n    around_distance = sum(distance) - direct_distance\n    return min(direct_distance, around_distance)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.121,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

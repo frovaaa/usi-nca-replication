@@ -1,0 +1,25 @@
+{
+  "trial_id": "e9363b517307d0e4bf54",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "e2a584942187c53a10d310fcb29b39b9948ece01dc75dcc58bf10f061b2537a3",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The range excludes sequences of the full tile length, and the set removes duplicates but does not add those omitted sequences. For example, \"V\" returns 0 instead of 1.",
+    "replacement": "from collections import Counter\n\ndef num_tile_possibilities(tiles: str) -> int:\n    counts = Counter(tiles)\n\n    def count_from(prefix_length: int) -> int:\n        total = 0\n        for tile in counts:\n            if counts[tile] > 0:\n                counts[tile] -= 1\n                total += 1 + count_from(prefix_length + 1)\n                counts[tile] += 1\n        return total\n\n    return count_from(0)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

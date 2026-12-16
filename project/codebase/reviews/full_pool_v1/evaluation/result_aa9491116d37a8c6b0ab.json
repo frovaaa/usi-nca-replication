@@ -1,0 +1,25 @@
+{
+  "trial_id": "aa9491116d37a8c6b0ab",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    unparsed_string = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        unparsed_string = unparsed_string * 10 + int(char)\n    \n    unparsed_string = sign * unparsed_string\n    unparsed_string = max(-2**31, min(unparsed_string, 2**31 - 1))\n    \n    return unparsed_string\n",
+  "task_id": 143,
+  "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+  "raw_status": "parsed",
+  "response_sha256": "3cc237fff60648a76fb2d29df4a836ce99221a56bb8c5545c77b9206a449b5eb",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly sets the sign to -1 if the first character is not '-' and then immediately breaks the loop if the first character is not a digit. This causes the function to return 0 for strings like '42' instead of 42.",
+    "replacement": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n\n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n\n    unparsed_string = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        unparsed_string = unparsed_string * 10 + int(char)\n\n    unparsed_string = sign * unparsed_string\n    unparsed_string = max(-2**31, min(unparsed_string, 2**31 - 1))\n\n    return unparsed_string"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

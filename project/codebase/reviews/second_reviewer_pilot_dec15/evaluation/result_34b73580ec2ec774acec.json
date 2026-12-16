@@ -1,0 +1,20 @@
+{
+  "trial_id": "34b73580ec2ec774acec",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "7fabb80f034c8ee0a9618b06cf0251c077daf5a8c49be5b91374ad42fc8756b4",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation correctly computes A as even and in range, B as either property, C as exactly one property, and D as neither. It returns these preferences as integers in the required order.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

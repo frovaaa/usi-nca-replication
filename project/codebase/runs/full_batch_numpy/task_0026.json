@@ -1,0 +1,29 @@
+{
+  "task_id": 26,
+  "original_mceval_id": "CoffeeScript/26",
+  "prompt": "from typing import List\n\ndef count_longest_increasing_subsequences(nums: List[int]) -> int:\n    \"\"\"Given a list of integers nums, return the number of longest increasing subsequences.\n    The subsequence must be strictly increasing.\n\n    Args:\n        nums: A list of integers.\n\n    Returns:\n        The number of longest increasing subsequences.\n\n    Example 1:\n    >>> count_longest_increasing_subsequences([1,3,5,4,7])\n    2\n    Explanation: There are two longest increasing subsequences: [1, 3, 4, 7] and [1, 3, 5, 7].\n\n    Example 2:\n    >>> count_longest_increasing_subsequences([2,2,2,2,2])\n    5\n    Explanation: The length of the longest increasing subsequence is 1, and there are 5 subsequences with length 1, so the output is 5.\n    \"\"\"",
+  "tests": "def check(candidate):\n    nums1 = [1, 3, 5, 4, 7]\n    assert candidate(nums1) == 2, \"Test case 1 failed\"\n\n    nums2 = [2, 2, 2, 2, 2]\n    assert candidate(nums2) == 5, \"Test case 2 failed\"\n\n    nums3 = [3, 1, 2, 4, 6, 5, 8]\n    assert candidate(nums3) == 2, \"Test case 3 failed\"\n\ndef test_check():\n    check(count_longest_increasing_subsequences)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef count_longest_increasing_subsequences(nums: List[int]) -> int:\n    \"\"\"Given a list of integers nums, return the number of longest increasing subsequences.\n    The subsequence must be strictly increasing.\n\n    Args:\n        nums: A list of integers.\n\n    Returns:\n        The number of longest increasing subsequences.\n\n    Example 1:\n    >>> count_longest_increasing_subsequences([1,3,5,4,7])\n    2\n    Explanation: There are two longest increasing subsequences: [1, 3, 4, 7] and [1, 3, 5, 7].\n\n    Example 2:\n    >>> count_longest_increasing_subsequences([2,2,2,2,2])\n    5\n    Explanation: The length of the longest increasing subsequence is 1, and there are 5 subsequences with length 1, so the output is 5.\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:40.405088+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef count_longest_increasing_subsequences(nums: List[int]) -> int:\n    if not nums:\n        return 0\n\n    n = len(nums)\n    lengths = [1] * n\n    counts = [1] * n\n\n    for i in range(1, n):\n        for j in range(i):\n            if nums[i] > nums[j]:\n                if lengths[j] + 1 > lengths[i]:\n                    lengths[i] = lengths[j] + 1\n                    counts[i] = counts[j]\n                elif lengths[j] + 1 == lengths[i]:\n                    counts[i] += counts[j]\n\n    max_length = max(lengths)\n    return sum(count for length, count in zip(lengths, counts) if length == max_length)\n```",
+  "input_tokens": 248,
+  "output_tokens": 167,
+  "peak_allocated_gpu_mib": 29296.5087890625,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 5.866,
+  "code": "from typing import List\n\ndef count_longest_increasing_subsequences(nums: List[int]) -> int:\n    if not nums:\n        return 0\n\n    n = len(nums)\n    lengths = [1] * n\n    counts = [1] * n\n\n    for i in range(1, n):\n        for j in range(i):\n            if nums[i] > nums[j]:\n                if lengths[j] + 1 > lengths[i]:\n                    lengths[i] = lengths[j] + 1\n                    counts[i] = counts[j]\n                elif lengths[j] + 1 == lengths[i]:\n                    counts[i] += counts[j]\n\n    max_length = max(lengths)\n    return sum(count for length, count in zip(lengths, counts) if length == max_length)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

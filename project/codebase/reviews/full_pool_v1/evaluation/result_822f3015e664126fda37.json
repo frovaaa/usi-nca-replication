@@ -1,0 +1,25 @@
+{
+  "trial_id": "822f3015e664126fda37",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for value_1 in count_t:\n        if count_t[value_1] == count_s.get(value_1, 0):\n            return value_1\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "6ed0e28833195dda74d93b53d333241acaffabca44e4cb544183f7dbf2f56407",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation returns the first character that has the same count in both strings, which is not necessarily the added letter. It should return the character that has a count in `t` that is one more than in `s`.",
+    "replacement": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for value_1 in count_t:\n        if count_t[value_1] == count_s.get(value_1, 0) + 1:\n            return value_1"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": 182,
+  "source_sha256": "21d88bf111294a9348519a9f1f64f876257db63ce9935841512f0612614e1d21",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "72331518e3696609ee7104d5bdb2f6f508402d0af6279f7eb461f780e07405b0",
+  "specification": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    \"\"\"\n    Converts a given sequence of numbers into the lexicographically largest possible string of uppercase English letters, where each letter corresponds to its position in the alphabet (A=1, B=2, ..., Z=26).\n\n    The function interprets the sequence of numbers as either a single-digit or double-digit number (representing a letter) to maximize the lexicographic order of the resulting string.\n\n    Arguments:\n    - encoded_sequence: A string consisting of digits representing the encoded letter positions.\n\n    Returns:\n    - A string of uppercase English letters that represents the lexicographically largest possible interpretation of the encoded sequence.\n\n    Examples:\n    >>> max_lexicographic_string(\"123242526\")\n    'LCXYZ'\n    >>> max_lexicographic_string(\"231819\")\n    'WRS'\n    >>> max_lexicographic_string(\"102\")\n    'JB'\n    \"\"\"",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    i = 0\n    while i < len(encoded_sequence):\n        if i + 1 < len(encoded_sequence) and int(encoded_sequence[i:i+2]) <= 26:\n            result.append(chr(int(encoded_sequence[i:i+2]) + 64))\n            i += 2\n        else:\n            result.append(chr(int(encoded_sequence[i]) + 64))\n            i += 1\n    return ''.join(result)\n",
+  "tests": "def check(candidate):\n    assert candidate(\"123242526\") == \"LCXYZ\"\n    assert candidate(\"231819\") == \"WRS\"\n    assert candidate(\"102\") == \"JB\"\n    assert candidate(\"26\") == \"Z\"\n\ndef test_check():\n    check(max_lexicographic_string)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

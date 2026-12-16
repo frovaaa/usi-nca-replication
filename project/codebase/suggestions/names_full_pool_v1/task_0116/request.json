@@ -1,0 +1,9 @@
+{
+  "task_id": 116,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef count_words(input_string: str) -> int:\n    \"\"\"\n    Write a Python function that takes a string as input (length not exceeding 80 characters)\n    and counts the number of unique words in it. Words in the input string are separated by spaces.\n\n    Example:\n    >>> count_words(\"This is a book\")\n    4\n    >>> count_words(\"   Hello   World!   \")\n    2\n    >>> count_words(\"A  string  with  multiple  spaces\")\n    5\n    \"\"\"\n\nIMPLEMENTATION:\ndef count_words(input_string: str) -> int:\n    # Remove leading and trailing spaces and split the string by spaces\n    words = input_string.strip().split()\n    # Use a set to store unique words\n    unique_words = set(words)\n    # Return the number of unique words\n    return len(unique_words)\n\n"
+    }
+  ]
+}

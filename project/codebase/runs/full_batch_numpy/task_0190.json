@@ -1,0 +1,29 @@
+{
+  "task_id": 190,
+  "original_mceval_id": "Scala/5",
+  "prompt": "from typing import List\n\ndef generate_palindromes(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible palindrome strings by rearranging the characters in the input string.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        A list of all possible palindrome strings, without duplicates.\n\n    Example:\n        >>> generate_palindromes(\"aabb\")\n        ['abba', 'baab']\n    \"\"\"",
+  "tests": "def check(candidate):\n    result1 = candidate(\"aabb\")\n    assert \"abba\" in result1\n    assert \"baab\" in result1\n\n    result2 = candidate(\"abc\")\n    assert result2 == [] or len(result2) == 0\n\n    result3 = candidate(\"aabbc\")\n    assert \"abcba\" in result3\n    assert \"bacab\" in result3\n\ndef test_check():\n    check(generate_palindromes)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef generate_palindromes(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible palindrome strings by rearranging the characters in the input string.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        A list of all possible palindrome strings, without duplicates.\n\n    Example:\n        >>> generate_palindromes(\"aabb\")\n        ['abba', 'baab']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:43.977231+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom collections import Counter\n\ndef generate_palindromes(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible palindrome strings by rearranging the characters in the input string.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        A list of all possible palindrome strings, without duplicates.\n\n    Example:\n        >>> generate_palindromes(\"aabb\")\n        ['abba', 'baab']\n    \"\"\"\n    count = Counter(s)\n    half = ''.join([char * (count[char] // 2) for char in count])\n    mid = [char for char in count if count[char] % 2 == 1]\n    if len(mid) > 1:\n        return []\n    mid = mid[0] if mid else ''\n    half = half[::-1]\n    def backtrack(path):\n        if len(path) == len(s) // 2:\n            result.add(path + mid + path[::-1])\n            return\n        for i in range(len(half)):\n            if i > 0 and half[i] == half[i - 1]:\n                continue\n            backtrack(path + half[i])\n    result = set()\n    backtrack('')\n    return list(result)\n```",
+  "input_tokens": 134,
+  "output_tokens": 255,
+  "peak_allocated_gpu_mib": 29256.5830078125,
+  "peak_reserved_gpu_mib": 29464.0,
+  "generation_seconds": 8.724,
+  "code": "from typing import List\nfrom collections import Counter\n\ndef generate_palindromes(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible palindrome strings by rearranging the characters in the input string.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        A list of all possible palindrome strings, without duplicates.\n\n    Example:\n        >>> generate_palindromes(\"aabb\")\n        ['abba', 'baab']\n    \"\"\"\n    count = Counter(s)\n    half = ''.join([char * (count[char] // 2) for char in count])\n    mid = [char for char in count if count[char] % 2 == 1]\n    if len(mid) > 1:\n        return []\n    mid = mid[0] if mid else ''\n    half = half[::-1]\n    def backtrack(path):\n        if len(path) == len(s) // 2:\n            result.add(path + mid + path[::-1])\n            return\n        for i in range(len(half)):\n            if i > 0 and half[i] == half[i - 1]:\n                continue\n            backtrack(path + half[i])\n    result = set()\n    backtrack('')\n    return list(result)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.177,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

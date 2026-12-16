@@ -1,0 +1,25 @@
+{
+  "trial_id": "14038320b8553ac371df",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def calculate_energy(s: str) -> int:\n    shortest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            shortest_repeated_substring_length = max(shortest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(shortest_repeated_substring_length, current_energy)\n",
+  "task_id": 105,
+  "case_sha256": "73718fa39e55191941ff0394022277d34a58ae0c2f234963b819d6a73fe3c1cd",
+  "raw_status": "parsed",
+  "response_sha256": "c97013e6fe99bb6661bf2792c7d28f113266a265d90b496865df22cb673705c9",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the length of the shortest repeated substring, not the longest non-empty substring containing only one character.",
+    "replacement": "def calculate_energy(s: str) -> int:\n    longest_substring_length = 0\n    current_length = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_length += 1\n        else:\n            longest_substring_length = max(longest_substring_length, current_length)\n            current_length = 1\n\n    return max(longest_substring_length, current_length)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.182,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

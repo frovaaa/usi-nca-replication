@@ -1,0 +1,29 @@
+{
+  "task_id": 198,
+  "original_mceval_id": "Scheme/28",
+  "prompt": "from typing import List\n\ndef max_calorie_value(max_volume: int, max_weight: int, food_items: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the maximum total calories that can be carried within the given volume and weight constraints.\n    Each food item is represented as a list of three values: volume, weight, and calorie content.\n    The function selects a combination of these items to maximize the total calorie content without exceeding the volume and weight limits.\n    Each food item can only be used once.\n\n    Examples:\n    >>> max_calorie_value(300, 300, [[100, 50, 200], [200, 100, 300], [150, 150, 400]])\n    600\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(300, 300, [[100, 50, 200], [200, 100, 300], [150, 150, 400]]) == 600\n    assert candidate(250, 200, [[80, 30, 100], [60, 70, 150], [110, 100, 200]]) == 450\n    assert candidate(400, 450, [[100, 300, 350], [150, 100, 400], [200, 50, 500]]) == 900\n    assert candidate(500, 500, [[120, 80, 250], [130, 90, 300], [250, 330, 450]]) == 1000\n    assert candidate(200, 150, [[50, 30, 100], [70, 80, 150], [80, 40, 200]]) == 450\n\ndef test_check():\n    check(max_calorie_value)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef max_calorie_value(max_volume: int, max_weight: int, food_items: List[List[int]]) -> int:\n    \"\"\"\n    Calculates the maximum total calories that can be carried within the given volume and weight constraints.\n    Each food item is represented as a list of three values: volume, weight, and calorie content.\n    The function selects a combination of these items to maximize the total calorie content without exceeding the volume and weight limits.\n    Each food item can only be used once.\n\n    Examples:\n    >>> max_calorie_value(300, 300, [[100, 50, 200], [200, 100, 300], [150, 150, 400]])\n    600\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:55.282227+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef max_calorie_value(max_volume: int, max_weight: int, food_items: List[List[int]]) -> int:\n    n = len(food_items)\n    dp = [[0 for _ in range(max_weight + 1)] for _ in range(max_volume + 1)]\n\n    for i in range(1, n + 1):\n        volume, weight, calorie = food_items[i - 1]\n        for v in range(max_volume, volume - 1, -1):\n            for w in range(max_weight, weight - 1, -1):\n                dp[v][w] = max(dp[v][w], dp[v - volume][w - weight] + calorie)\n\n    return dp[max_volume][max_weight]\n```",
+  "input_tokens": 222,
+  "output_tokens": 160,
+  "peak_allocated_gpu_mib": 29286.37841796875,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 5.643,
+  "code": "from typing import List\n\ndef max_calorie_value(max_volume: int, max_weight: int, food_items: List[List[int]]) -> int:\n    n = len(food_items)\n    dp = [[0 for _ in range(max_weight + 1)] for _ in range(max_volume + 1)]\n\n    for i in range(1, n + 1):\n        volume, weight, calorie = food_items[i - 1]\n        for v in range(max_volume, volume - 1, -1):\n            for w in range(max_weight, weight - 1, -1):\n                dp[v][w] = max(dp[v][w], dp[v - volume][w - weight] + calorie)\n\n    return dp[max_volume][max_weight]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.239,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

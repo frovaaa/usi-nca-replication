@@ -1,0 +1,29 @@
+{
+  "task_id": 62,
+  "original_mceval_id": "Erlang/21",
+  "prompt": "def quick_sort(arr: list[int]) -> list[int]:\n    \"\"\"\n    This function implements the Quick Sort algorithm to sort a list of integers.\n    Quick Sort is a divide-and-conquer algorithm that selects a 'pivot' element from the list\n    and partitions the other elements into two sub-lists, according to whether they are less than\n    or greater than the pivot. The sub-lists are then sorted recursively.\n    This function takes a list of integers and returns a sorted list.\n\n    Example:\n    >>> quick_sort([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5])\n    [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]\n    >>> quick_sort([5, 4, 3, 2, 1])\n    [1, 2, 3, 4, 5]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]) == [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]\n    assert candidate([5, 4, 3, 2, 1]) == [1, 2, 3, 4, 5]\n    assert candidate([]) == []\n    assert candidate([1]) == [1]\n    assert candidate([10, 9, 8, 7, 6, 5, 4, 3, 2, 1]) == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\n\ndef test_check():\n    check(quick_sort)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef quick_sort(arr: list[int]) -> list[int]:\n    \"\"\"\n    This function implements the Quick Sort algorithm to sort a list of integers.\n    Quick Sort is a divide-and-conquer algorithm that selects a 'pivot' element from the list\n    and partitions the other elements into two sub-lists, according to whether they are less than\n    or greater than the pivot. The sub-lists are then sorted recursively.\n    This function takes a list of integers and returns a sorted list.\n\n    Example:\n    >>> quick_sort([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5])\n    [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]\n    >>> quick_sort([5, 4, 3, 2, 1])\n    [1, 2, 3, 4, 5]\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:39.594275+00:00",
+  "raw_response": "```python\ndef quick_sort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quick_sort(left) + middle + quick_sort(right)\n\n# Example usage:\nif __name__ == \"__main__\":\n    print(quick_sort([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]))  # Output: [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]\n    print(quick_sort([5, 4, 3, 2, 1]))  # Output: [1, 2, 3, 4, 5]\n```",
+  "input_tokens": 258,
+  "output_tokens": 222,
+  "peak_allocated_gpu_mib": 29300.19287109375,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 7.832,
+  "code": "def quick_sort(arr: list[int]) -> list[int]:\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quick_sort(left) + middle + quick_sort(right)\n\n# Example usage:\nif __name__ == \"__main__\":\n    print(quick_sort([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5]))  # Output: [1, 1, 2, 3, 3, 4, 5, 5, 5, 6, 9]\n    print(quick_sort([5, 4, 3, 2, 1]))  # Output: [1, 2, 3, 4, 5]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.18,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

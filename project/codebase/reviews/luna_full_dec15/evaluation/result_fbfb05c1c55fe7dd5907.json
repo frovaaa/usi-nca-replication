@@ -1,0 +1,25 @@
+{
+  "trial_id": "fbfb05c1c55fe7dd5907",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for added_letter in count_t:\n        if count_t[added_letter] == count_s.get(added_letter, 0):\n            return added_letter\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "b9f76b9913f985eb6a804024f4b5c33dc4080b6da2227b47d711097b2517c5c4",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The condition is reversed: it returns a letter whose count did not increase, rather than the added letter. It can also return None when no character meets that condition.",
+    "replacement": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter, count in count_t.items():\n        if count > count_s.get(letter, 0):\n            return letter"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

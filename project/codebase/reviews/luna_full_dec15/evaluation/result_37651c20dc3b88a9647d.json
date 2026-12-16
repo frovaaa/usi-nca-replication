@@ -1,0 +1,25 @@
+{
+  "trial_id": "37651c20dc3b88a9647d",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_correct_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_correct_options.append(chr(64 + i))\n                        break\n    return list_of_correct_options\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "ac9f8b2b1e6a8f4af24fbe2ebda15fbbc446fd6396ab965d6978bb9005992a4e",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The specification asks for one answer for each question in student_answers, but the implementation iterates over exam_data and matches by question. This can return answers in a different order and omit questions without a matching exam entry. It also appends multiple results if student_answers contains duplicate entries for a question.",
+    "replacement": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    correct_answers = dict(exam_data)\n    result = []\n    for student_answer in student_answers:\n        question = student_answer[0]\n        correct_answer = correct_answers[question]\n        for i in range(1, 5):\n            if student_answer[i] == correct_answer:\n                result.append(chr(64 + i))\n                break\n    return result"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

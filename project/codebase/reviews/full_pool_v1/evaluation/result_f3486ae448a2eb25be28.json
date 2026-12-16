@@ -1,0 +1,20 @@
+{
+  "trial_id": "f3486ae448a2eb25be28",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_hidden_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height >= 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_hidden_surface_area += 2\n                # Add the side surface area for the four sides\n                total_hidden_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_hidden_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_hidden_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_hidden_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_hidden_surface_area -= min(height, grid[i][j+1])\n\n    return total_hidden_surface_area\n",
+  "task_id": 147,
+  "case_sha256": "af89d4165f1932e6e303790864472129a54d9fb0627ab0065a26f40e071c4a45",
+  "raw_status": "parsed",
+  "response_sha256": "b1a86e97dad63c95776b6d76e16167c474efceae5b9dda596e7369fac54d5fa7",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the total hidden surface area instead of the total surface area. The hidden surface area is subtracted from the total surface area, but the problem requires the total surface area.",
+    "replacement": null
+  },
+  "inconsistent": true,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

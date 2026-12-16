@@ -1,0 +1,10 @@
+{
+  "task_id": 21,
+  "source_sha256": "1aae34e7179c80ce2ecd38c794a59edd78041e9760e7a5c783293d5ad10bde27",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "8a39eb180ab54f2532dc0e70de18fbc48d5a2eb453a65956f5dcb69d40e9e06e",
+  "specification": "def find_added_letter(s: str, t: str) -> str:\n    \"\"\"Given two strings s and t, where t is formed by randomly shuffling the characters in s and adding one extra letter at a random position.\n    Find the letter that was added in t.\n\n    Args:\n        s: The original string.\n        t: The shuffled string with one extra letter.\n\n    Returns:\n        The letter that was added in t.\n\n    Examples:\n        >>> find_added_letter(\"abcd\", \"abcde\")\n        'e'\n        >>> find_added_letter(\"\", \"y\")\n        'y'\n\n    Constraints:\n        0 <= len(s) <= 1000\n        len(t) == len(s) + 1\n        s and t contain only lowercase letters.\n    \"\"\"\n",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter in count_t:\n        if count_t[letter] != count_s.get(letter, 0):\n            return letter\n",
+  "tests": "def check(candidate):\n    assert candidate(\"abcd\", \"abcde\") == \"e\", 'Test Case 1 Failed'\n    assert candidate(\"\", \"y\") == \"y\", 'Test Case 2 Failed'\n    assert candidate(\"hello\", \"hlello\") == \"l\", 'Test Case 3 Failed'\n\ndef test_check():\n    check(find_added_letter)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

@@ -1,0 +1,20 @@
+{
+  "trial_id": "2b959da14e71af4b17dc",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, value_1 = points[1]\n    x3, y3 = points[2]\n    return (value_1 - y1) * (x3 - x2) != (y3 - value_1) * (x2 - x1)\n",
+  "task_id": 103,
+  "case_sha256": "390d9dd81a9cfd40eaba6c8ce1c778905da2fba7e0c49c5b9ab486e1d307d8e7",
+  "raw_status": "parsed",
+  "response_sha256": "76904fb4af83f1b66819c627a4aeaa7a9bd29a85c25c51b1b6516a2f15e2ffe9",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation compares the slopes of the two consecutive point pairs using cross multiplication, correctly returning false exactly when the three points are collinear (including duplicate points).",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

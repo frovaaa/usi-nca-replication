@@ -1,0 +1,7 @@
+{
+  "status": "rejected_invalid_suggestion_or_source",
+  "reason": "Model returned null: no suitable variable",
+  "input_folder": "suggestions/names_full_pool_v1/task_0122",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

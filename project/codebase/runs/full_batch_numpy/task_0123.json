@@ -1,0 +1,29 @@
+{
+  "task_id": 123,
+  "original_mceval_id": "Kotlin/40",
+  "prompt": "from typing import List, Tuple\n\ndef find_most_published_author(books: List[Tuple[int, str]]) -> Tuple[str, List[int]]:\n    \"\"\"\n    Find the author who has published the most books and return the author's initial along with the IDs of books they've contributed to.\n    The input is a list of tuples, where each tuple consists of a book ID (int) and a string of unique uppercase letters representing authors.\n    The function returns a tuple with the most published author's initial (str) and a list of book IDs (List[int]) they've contributed to.\n\n    Example:\n\n    >>> find_most_published_author([(410, \"GPKCV\"), (567, \"SPIM\"), (822, \"YSHDLPM\")])\n    ('P', [410, 567, 822])\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([(307, \"F\"), (895, \"HF\")]) == ('F', [307, 895])\n    assert candidate([\n        (307, \"F\"),\n        (895, \"H\"),\n        (410, \"GPKCV\"),\n        (567, \"SPIM\"),\n        (822, \"YSHDLPM\"),\n        (834, \"BXPRD\"),\n        (872, \"LJU\"),\n        (791, \"BPJWIA\"),\n        (580, \"AGMVY\"),\n        (619, \"NAFL\"),\n        (233, \"PDJWXK\")\n    ]) == ('P', [410, 567, 822, 834, 791, 233])\n\ndef test_check():\n    check(find_most_published_author)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_most_published_author(books: List[Tuple[int, str]]) -> Tuple[str, List[int]]:\n    \"\"\"\n    Find the author who has published the most books and return the author's initial along with the IDs of books they've contributed to.\n    The input is a list of tuples, where each tuple consists of a book ID (int) and a string of unique uppercase letters representing authors.\n    The function returns a tuple with the most published author's initial (str) and a list of book IDs (List[int]) they've contributed to.\n\n    Example:\n\n    >>> find_most_published_author([(410, \"GPKCV\"), (567, \"SPIM\"), (822, \"YSHDLPM\")])\n    ('P', [410, 567, 822])\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:33:18.010283+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_most_published_author(books: List[Tuple[int, str]]) -> Tuple[str, List[int]]:\n    author_counts = {}\n    book_ids = set()\n\n    for book_id, authors in books:\n        for author in authors:\n            if author in author_counts:\n                author_counts[author].append(book_id)\n            else:\n                author_counts[author] = [book_id]\n            book_ids.add(book_id)\n\n    most_published_author = max(author_counts, key=lambda x: len(author_counts[x]))\n    return (most_published_author, author_counts[most_published_author])\n```",
+  "input_tokens": 227,
+  "output_tokens": 130,
+  "peak_allocated_gpu_mib": 29288.2958984375,
+  "peak_reserved_gpu_mib": 29496.0,
+  "generation_seconds": 4.602,
+  "code": "from typing import List, Tuple\n\ndef find_most_published_author(books: List[Tuple[int, str]]) -> Tuple[str, List[int]]:\n    author_counts = {}\n    book_ids = set()\n\n    for book_id, authors in books:\n        for author in authors:\n            if author in author_counts:\n                author_counts[author].append(book_id)\n            else:\n                author_counts[author] = [book_id]\n            book_ids.add(book_id)\n\n    most_published_author = max(author_counts, key=lambda x: len(author_counts[x]))\n    return (most_published_author, author_counts[most_published_author])\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.135,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

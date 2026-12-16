@@ -1,0 +1,29 @@
+{
+  "task_id": 195,
+  "original_mceval_id": "Scheme/21",
+  "prompt": "from typing import List, Tuple\n\ndef minimum_nuts_to_defeat_zombies(zombie_info: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    This function calculates the minimum number of nuts required to defeat all zombies in a game scenario.\n    The game field is a 6x60 grid, with zombies appearing at the rightmost column (column 60) and moving left each second.\n    A nut can be placed at the leftmost column (column 1) of any row, instantly defeating all zombies in that row.\n\n    'zombie_info' is a list of tuples, each tuple containing a row number and the time of appearance for a zombie.\n    The function returns the minimum number of nuts needed to defeat all zombies.\n\n    Examples:\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (3, 3)])\n    3\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (1, 2), (1, 3)])\n    1\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (1, 61)])\n    2\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([(1, 1), (2, 2), (3, 3)]) == 3\n    assert candidate([(1, 1), (1, 2), (1, 3)]) == 1\n    assert candidate([(1, 1), (2, 2), (1, 61)]) == 2\n    assert candidate([(1, 1), (1, 61), (2, 1), (2, 60), (3, 2), (4, 2), (5, 3)]) == 5\n    assert candidate([(1, 10), (2, 20), (3, 30), (4, 40), (5, 50), (6, 60)]) == 6\n\ndef test_check():\n    check(minimum_nuts_to_defeat_zombies)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef minimum_nuts_to_defeat_zombies(zombie_info: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    This function calculates the minimum number of nuts required to defeat all zombies in a game scenario.\n    The game field is a 6x60 grid, with zombies appearing at the rightmost column (column 60) and moving left each second.\n    A nut can be placed at the leftmost column (column 1) of any row, instantly defeating all zombies in that row.\n\n    'zombie_info' is a list of tuples, each tuple containing a row number and the time of appearance for a zombie.\n    The function returns the minimum number of nuts needed to defeat all zombies.\n\n    Examples:\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (3, 3)])\n    3\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (1, 2), (1, 3)])\n    1\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (1, 61)])\n    2\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:18.325088+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef minimum_nuts_to_defeat_zombies(zombie_info: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    This function calculates the minimum number of nuts required to defeat all zombies in a game scenario.\n    The game field is a 6x60 grid, with zombies appearing at the rightmost column (column 60) and moving left each second.\n    A nut can be placed at the leftmost column (column 1) of any row, instantly defeating all zombies in that row.\n\n    'zombie_info' is a list of tuples, each tuple containing a row number and the time of appearance for a zombie.\n    The function returns the minimum number of nuts needed to defeat all zombies.\n\n    Examples:\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (3, 3)])\n    3\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (1, 2), (1, 3)])\n    1\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (1, 61)])\n    2\n    \"\"\"\n    rows = set()\n    for row, time in zombie_info:\n        rows.add(row)\n    return len(rows)\n```",
+  "input_tokens": 303,
+  "output_tokens": 285,
+  "peak_allocated_gpu_mib": 29317.7822265625,
+  "peak_reserved_gpu_mib": 29534.0,
+  "generation_seconds": 10.002,
+  "code": "from typing import List, Tuple\n\ndef minimum_nuts_to_defeat_zombies(zombie_info: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    This function calculates the minimum number of nuts required to defeat all zombies in a game scenario.\n    The game field is a 6x60 grid, with zombies appearing at the rightmost column (column 60) and moving left each second.\n    A nut can be placed at the leftmost column (column 1) of any row, instantly defeating all zombies in that row.\n\n    'zombie_info' is a list of tuples, each tuple containing a row number and the time of appearance for a zombie.\n    The function returns the minimum number of nuts needed to defeat all zombies.\n\n    Examples:\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (3, 3)])\n    3\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (1, 2), (1, 3)])\n    1\n    >>> minimum_nuts_to_defeat_zombies([(1, 1), (2, 2), (1, 61)])\n    2\n    \"\"\"\n    rows = set()\n    for row, time in zombie_info:\n        rows.add(row)\n    return len(rows)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

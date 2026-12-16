@@ -1,0 +1,29 @@
+{
+  "task_id": 92,
+  "original_mceval_id": "Haskell/35",
+  "prompt": "def days_in_month(year: int, month: int) -> int:\n    \"\"\"\n    Returns the number of days in a given month of a specified year.\n    The function takes into account leap years.\n    >>> days_in_month(2021, 2)\n    28\n    >>> days_in_month(2024, 2)\n    29\n    >>> days_in_month(2021, 4)\n    30\n    >>> days_in_month(2021, 12)\n    31\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    test_cases = [\n        ((2021, 2), 28),\n        ((2024, 2), 29),\n        ((2021, 4), 30),\n        ((2021, 12), 31),\n        ((1900, 2), 28),\n        ((2000, 2), 29),\n    ]\n    for (year, month), expected in test_cases:\n        result = candidate(year, month)\n        print(\n            f\"Input: Year {year} Month {month}, Expected: {expected}, Result: {result}\",\n            \"(Pass)\" if result == expected else \"(Fail)\"\n        )\n        assert result == expected, \"Test failed. Exiting...\"\n\ndef test_check():\n    check(days_in_month)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef days_in_month(year: int, month: int) -> int:\n    \"\"\"\n    Returns the number of days in a given month of a specified year.\n    The function takes into account leap years.\n    >>> days_in_month(2021, 2)\n    28\n    >>> days_in_month(2024, 2)\n    29\n    >>> days_in_month(2021, 4)\n    30\n    >>> days_in_month(2021, 12)\n    31\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:29:49.857685+00:00",
+  "raw_response": "```python\nfrom calendar import isleap\n\ndef days_in_month(year: int, month: int) -> int:\n    \"\"\"\n    Returns the number of days in a given month of a specified year.\n    The function takes into account leap years.\n    >>> days_in_month(2021, 2)\n    28\n    >>> days_in_month(2024, 2)\n    29\n    >>> days_in_month(2021, 4)\n    30\n    >>> days_in_month(2021, 12)\n    31\n    \"\"\"\n    if month == 2:\n        return 29 if isleap(year) else 28\n    elif month in [4, 6, 9, 11]:\n        return 30\n    else:\n        return 31\n```",
+  "input_tokens": 167,
+  "output_tokens": 187,
+  "peak_allocated_gpu_mib": 29266.03076171875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 6.454,
+  "code": "from calendar import isleap\n\ndef days_in_month(year: int, month: int) -> int:\n    \"\"\"\n    Returns the number of days in a given month of a specified year.\n    The function takes into account leap years.\n    >>> days_in_month(2021, 2)\n    28\n    >>> days_in_month(2024, 2)\n    29\n    >>> days_in_month(2021, 4)\n    30\n    >>> days_in_month(2021, 12)\n    31\n    \"\"\"\n    if month == 2:\n        return 29 if isleap(year) else 28\n    elif month in [4, 6, 9, 11]:\n        return 30\n    else:\n        return 31\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "Input: Year 2021 Month 2, Expected: 28, Result: 28 (Pass)\nInput: Year 2024 Month 2, Expected: 29, Result: 29 (Pass)\nInput: Year 2021 Month 4, Expected: 30, Result: 30 (Pass)\nInput: Year 2021 Month 12, Expected: 31, Result: 31 (Pass)\nInput: Year 1900 Month 2, Expected: 28, Result: 28 (Pass)\nInput: Year 2000 Month 2, Expected: 29, Result: 29 (Pass)\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

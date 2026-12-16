@@ -1,0 +1,29 @@
+{
+  "task_id": 140,
+  "original_mceval_id": "Perl/29",
+  "prompt": "from typing import List\n\ndef generate_snail_matrix(n: int) -> List[List[int]]:\n    \"\"\"\n    This function generates a snail matrix of size n x n.\n    A snail matrix is a square matrix filled with numbers from 1 to n^2 in a spiral pattern,\n    starting from the top-left corner and spiraling inwards in a clockwise direction.\n\n    Args:\n        n (int): The size of the matrix.\n\n    Returns:\n        A 2D list representing the snail matrix.\n\n    Example:\n    >>> generate_snail_matrix(3)\n    [[1, 2, 3], [8, 9, 4], [7, 6, 5]]\n    >>> generate_snail_matrix(2)\n    [[1, 2], [4, 3]]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(3) == [[1, 2, 3], [8, 9, 4], [7, 6, 5]], \"Test failed for n=3!\"\n    assert candidate(2) == [[1, 2], [4, 3]], \"Test failed for n=2!\"\n    assert candidate(5) == [\n        [1, 2, 3, 4, 5],\n        [16, 17, 18, 19, 6],\n        [15, 24, 25, 20, 7],\n        [14, 23, 22, 21, 8],\n        [13, 12, 11, 10, 9]\n    ], \"Test failed for n=5!\"\n\ndef test_check():\n    check(generate_snail_matrix)\n    print(\"All tests passed!\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef generate_snail_matrix(n: int) -> List[List[int]]:\n    \"\"\"\n    This function generates a snail matrix of size n x n.\n    A snail matrix is a square matrix filled with numbers from 1 to n^2 in a spiral pattern,\n    starting from the top-left corner and spiraling inwards in a clockwise direction.\n\n    Args:\n        n (int): The size of the matrix.\n\n    Returns:\n        A 2D list representing the snail matrix.\n\n    Example:\n    >>> generate_snail_matrix(3)\n    [[1, 2, 3], [8, 9, 4], [7, 6, 5]]\n    >>> generate_snail_matrix(2)\n    [[1, 2], [4, 3]]\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:34:59.565512+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef generate_snail_matrix(n: int) -> List[List[int]]:\n    matrix = [[0] * n for _ in range(n)]\n    num = 1\n    top, bottom, left, right = 0, n - 1, 0, n - 1\n\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            matrix[top][i] = num\n            num += 1\n        top += 1\n\n        for i in range(top, bottom + 1):\n            matrix[i][right] = num\n            num += 1\n        right -= 1\n\n        if top <= bottom:\n            for i in range(right, left - 1, -1):\n                matrix[bottom][i] = num\n                num += 1\n            bottom -= 1\n\n        if left <= right:\n            for i in range(bottom, top - 1, -1):\n                matrix[i][left] = num\n                num += 1\n            left += 1\n\n    return matrix\n```",
+  "input_tokens": 216,
+  "output_tokens": 234,
+  "peak_allocated_gpu_mib": 29285.3427734375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 8.136,
+  "code": "from typing import List\n\ndef generate_snail_matrix(n: int) -> List[List[int]]:\n    matrix = [[0] * n for _ in range(n)]\n    num = 1\n    top, bottom, left, right = 0, n - 1, 0, n - 1\n\n    while top <= bottom and left <= right:\n        for i in range(left, right + 1):\n            matrix[top][i] = num\n            num += 1\n        top += 1\n\n        for i in range(top, bottom + 1):\n            matrix[i][right] = num\n            num += 1\n        right -= 1\n\n        if top <= bottom:\n            for i in range(right, left - 1, -1):\n                matrix[bottom][i] = num\n                num += 1\n            bottom -= 1\n\n        if left <= right:\n            for i in range(bottom, top - 1, -1):\n                matrix[i][left] = num\n                num += 1\n            left += 1\n\n    return matrix\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

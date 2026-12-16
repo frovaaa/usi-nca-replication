@@ -1,0 +1,20 @@
+{
+  "trial_id": "7c9fb5dfa2b72f6b38e9",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "27c14759841b302c8e36de6cce3628be0b7d147c64952acee254e7f4bcfb086d",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

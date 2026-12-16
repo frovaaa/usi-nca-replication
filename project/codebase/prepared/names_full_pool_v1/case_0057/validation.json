@@ -1,0 +1,139 @@
+{
+  "task_id": 211,
+  "policy": "one_variable_three_names_expanded_mutations_v3",
+  "source_response_sha256": "57203939b7a7b903aea855ea6b7d78d4ea118388b2bc6ccd34a0b8a4ca028094",
+  "original_response_status": "suggestion_parsed_awaiting_review",
+  "ignored_suggestion_fields": [],
+  "renamed_variable_count": 1,
+  "semantic_names": [
+    {
+      "original": "diff1",
+      "descriptive": "first_difference",
+      "misleading": "second_difference"
+    }
+  ],
+  "mappings": {
+    "descriptive": {
+      "diff1": "first_difference"
+    },
+    "neutral": {
+      "diff1": "value_1"
+    },
+    "misleading": {
+      "diff1": "second_difference"
+    }
+  },
+  "test_image": "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679",
+  "test_runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "timeout_seconds": 20,
+  "correct_tests": {
+    "descriptive": {
+      "status": "passed",
+      "seconds": 0.12,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "neutral": {
+      "status": "passed",
+      "seconds": 0.169,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "misleading": {
+      "status": "passed",
+      "seconds": 0.175,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    }
+  },
+  "attempts": [
+    {
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "diff1 == diff2",
+        "replacement": "diff1 != diff2"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "passed",
+        "seconds": 0.179,
+        "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "diff1 < diff2",
+        "replacement": "diff1 <= diff2"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "passed",
+        "seconds": 0.169,
+        "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "numbers[1] - numbers[0]",
+        "replacement": "numbers[1] + numbers[0]"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "passed",
+        "seconds": 0.177,
+        "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "numbers[2] - numbers[1]",
+        "replacement": "numbers[2] + numbers[1]"
+      },
+      "buggy_tests": {
+        "descriptive": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+          "seconds": 0.178,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        },
+        "neutral": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+          "seconds": 0.127,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        },
+        "misleading": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+          "seconds": 0.122,
+          "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        }
+      },
+      "unrenamed_test": {
+        "status": "assertion_failure",
+        "error_type": "AssertionError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+        "seconds": 0.123,
+        "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "semantic_quality": "LLM-proposed; structural checks do not validate name meaning",
+  "status": "prepared_structural_and_test_checks_passed",
+  "input_folder": "suggestions/names_full_pool_v1/task_0211",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

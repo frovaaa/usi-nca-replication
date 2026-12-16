@@ -1,0 +1,31 @@
+{
+  "task_id": 130,
+  "original_mceval_id": "PHP/36",
+  "prompt": "def evaluate_polish_expression(expression: str) -> float:\n    \"\"\"\n    Evaluate a Polish expression and return the result.\n    In Polish notation, operators precede their operands. For example, the expression \"+ 11.0 12.0\" is equivalent to \"11.0 + 12.0\".\n    Supported operators are +, -, *, and /.\n    \n    Args:\n        expression: A string containing a valid Polish expression separated by spaces.\n    \n    Returns:\n        A float representing the result of evaluating the expression.\n\n    Example:\n    >>> evaluate_polish_expression(\"+ 11.0 12.0\")\n    23.0\n    >>> evaluate_polish_expression(\"* + 2.0 3.0 4.0\")\n    20.0\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"* + 11.0 12.0 + 24.0 35.0\") == 1357.0\n    assert candidate(\"+ 2.0 2.0\") == 4.0\n    assert candidate(\"- 10.0 5.0\") == 5.0\n\n    # Testcase 1\n    expression1 = \"+ 11.0 12.0\"\n    result1 = candidate(expression1)\n    assert result1 == 23.0\n\n    # Testcase 2\n    expression2 = \"* + 2.0 3.0 4.0\"\n    result2 = candidate(expression2)\n    assert result2 == 20.0\n\ndef test_check():\n    check(evaluate_polish_expression)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef evaluate_polish_expression(expression: str) -> float:\n    \"\"\"\n    Evaluate a Polish expression and return the result.\n    In Polish notation, operators precede their operands. For example, the expression \"+ 11.0 12.0\" is equivalent to \"11.0 + 12.0\".\n    Supported operators are +, -, *, and /.\n    \n    Args:\n        expression: A string containing a valid Polish expression separated by spaces.\n    \n    Returns:\n        A float representing the result of evaluating the expression.\n\n    Example:\n    >>> evaluate_polish_expression(\"+ 11.0 12.0\")\n    23.0\n    >>> evaluate_polish_expression(\"* + 2.0 3.0 4.0\")\n    20.0\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:34:00.025960+00:00",
+  "raw_response": "```python\ndef evaluate_polish_expression(expression: str) -> float:\n    stack = []\n    tokens = expression.split()\n    \n    for token in tokens:\n        if token.isdigit() or (token.replace('.', '', 1).isdigit()):\n            stack.append(float(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                stack.append(a / b)\n    \n    return stack.pop()\n```",
+  "input_tokens": 216,
+  "output_tokens": 129,
+  "peak_allocated_gpu_mib": 29285.3427734375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 4.599,
+  "code": "def evaluate_polish_expression(expression: str) -> float:\n    stack = []\n    tokens = expression.split()\n    \n    for token in tokens:\n        if token.isdigit() or (token.replace('.', '', 1).isdigit()):\n            stack.append(float(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                stack.append(a / b)\n    \n    return stack.pop()\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 19, in <module>\n  File \"supplied_tests.py\", line 17, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 9, in evaluate_polish_expression\nIndexError: pop from empty list\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"IndexError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 19, in <module>\\n  File \\\"supplied_tests.py\\\", line 17, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 9, in evaluate_polish_expression\\nIndexError: pop from empty list\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

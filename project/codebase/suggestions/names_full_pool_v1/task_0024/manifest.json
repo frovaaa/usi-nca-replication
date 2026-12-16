@@ -1,0 +1,10 @@
+{
+  "task_id": 24,
+  "source_sha256": "ab4d4d54e57a2f423835680f0c131f3fb6dfe37c4a6d2837bd376241e1c2817a",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "1fe79830682418e9474e24622c48c7b26aa7fd52d6a33a5daff0cddac68b1dae",
+  "specification": "def num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    total_possibilities = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            total_possibilities.add(''.join(perm))\n    \n    return len(total_possibilities)\n",
+  "tests": "def check(candidate):\n    assert candidate(\"ABC\") == 15, 'Test Case 1 Failed'\n    assert candidate(\"ABCD\") == 64, 'Test Case 2 Failed'\n    assert candidate(\"XYZ\") == 15, 'Test Case 3 Failed'\n\ndef test_check():\n    check(num_tile_possibilities)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "d56ba004b00c13c84f93",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    value_1 = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=value_1)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n",
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "raw_status": "parsed",
+  "response_sha256": "909c1ed0a7bfd3d39f791ce5cd54693370892b937c7f136164af8fcb65f218f0",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation subtracts the travel time from 08:00 AM, which results in a negative time if the travel time is greater than or equal to 80 minutes. This is incorrect because the latest departure time should not be earlier than 00:00 AM.",
+    "replacement": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    # Calculate the total time required to reach the school including garbage sorting\n    value_1 = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=value_1)\n    # Ensure the latest departure time is not earlier than 00:00 AM\n    if latest_departure < datetime.strptime('00:00', '%H:%M'):\n        latest_departure += timedelta(days=1)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

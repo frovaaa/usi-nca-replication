@@ -1,0 +1,52 @@
+{
+  "task_id": 46,
+  "case_sha256": "65804a0c3de7d67ec37438139ec537eeb661214f4b6ca7e075c49c1387cadb8d",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "4226b68d498a6a2bb743f33061d9741923d20c3d71be3bb9c02824722e21733e",
+  "order_seed": 20261120,
+  "specification": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    \"\"\"\n    Determines whether the fish will be in danger given the distance to the detector (s)\n    and the range of the detector (x). The fish swims at 7 meters in the first second\n    and then at 98% of the previous second's speed subsequently.\n    Returns 'y' if the fish will be in danger, 'n' otherwise.\n\n    Examples:\n    >>> will_fish_be_in_danger(50, 5)\n    'n'\n    >>> will_fish_be_in_danger(13, 2)\n    'n'\n    \"\"\"",
+  "tests": "def check(candidate):\n    # fish escapes the danger zone\n    assert candidate(14, 1) == 'n'\n    assert candidate(20, 1.5) == 'n'\n\n    # fish does not escape the danger zone\n    assert candidate(13, 2) == 'y'\n\n    # edge cases\n    assert candidate(15, 0.5) == 'n'\n    assert candidate(50, 5) == 'n'\n\ndef test_check():\n    check(will_fish_be_in_danger)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "increment_one_to_two",
+    "original": "time += 1",
+    "replacement": "time += 2"
+  },
+  "trials": [
+    {
+      "trial_id": "a8caef82cd4a11df8662",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    initial_speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 1\n        if time == 1:\n            distance += initial_speed\n        else:\n            initial_speed *= 0.98\n            distance += initial_speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    },
+    {
+      "trial_id": "1c0e263ea095a6a627f5",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    value_1 = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 1\n        if time == 1:\n            distance += value_1\n        else:\n            value_1 *= 0.98\n            distance += value_1\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    },
+    {
+      "trial_id": "9c0f0a5cbc0d9e4b03a7",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    final_speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 1\n        if time == 1:\n            distance += final_speed\n        else:\n            final_speed *= 0.98\n            distance += final_speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    },
+    {
+      "trial_id": "6764a532018742212826",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    initial_speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 2\n        if time == 1:\n            distance += initial_speed\n        else:\n            initial_speed *= 0.98\n            distance += initial_speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    },
+    {
+      "trial_id": "7c6bb4a2174ca4afa635",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    value_1 = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 2\n        if time == 1:\n            distance += value_1\n        else:\n            value_1 *= 0.98\n            distance += value_1\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    },
+    {
+      "trial_id": "f27a2f3779bff0c6e341",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    final_speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 2\n        if time == 1:\n            distance += final_speed\n        else:\n            final_speed *= 0.98\n            distance += final_speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n"
+    }
+  ]
+}

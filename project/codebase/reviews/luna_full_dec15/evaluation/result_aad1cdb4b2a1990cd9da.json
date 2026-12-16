@@ -1,0 +1,25 @@
+{
+  "trial_id": "aad1cdb4b2a1990cd9da",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from collections import deque\nfrom typing import List, Tuple\n\ndef generate_numbers(n: int, rules: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Generate all unique numbers from the given number by applying transformation rules.\n\n    Each rule allows a single digit to be transformed into another. A breadth-first search\n    (BFS) is used to explore all possible transformations. The function returns the count\n    of unique numbers that can be generated from the original number, including the number itself.\n\n    Args:\n    - n (int): The original integer number to transform.\n    - rules (list of tuples): A list of transformation rules, where each rule is represented\n                              as a tuple (x, y) indicating that digit x can be transformed into y.\n\n    Returns:\n    - int: The total count of unique numbers that can be generated.\n\n    Examples:\n    >>> generate_numbers(234, [(2, 5), (3, 6)])\n    4\n    >>> generate_numbers(100, [(1, 9)])\n    2\n    \"\"\"\n    queue = deque([n])\n    visited = set([n])\n\n    while queue:\n        current_number = queue.popleft()\n        current_str = str(current_number)\n\n        for i in range(len(current_str)):\n            digit = int(current_str[i])\n            for x, y in rules:\n                if digit != x:\n                    new_number = int(current_str[:i] + str(y) + current_str[i+1:])\n                    if new_number not in visited:\n                        visited.add(new_number)\n                        queue.append(new_number)\n\n    return len(visited)\n",
+  "task_id": 154,
+  "case_sha256": "d643f50d4ef4915cca7633afb6b5d753ca4cbfd49c9cc4ae28947d1381ebe2c6",
+  "raw_status": "parsed",
+  "response_sha256": "cfbf00b515942c19b26b3b63397922ebf669bf96e6b8c9e0436cafa9d897411a",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The condition is reversed: it transforms a digit whenever it differs from x, rather than when it equals x. This generates invalid numbers and misses valid transformations.",
+    "replacement": "from collections import deque\nfrom typing import List, Tuple\n\ndef generate_numbers(n: int, rules: List[Tuple[int, int]]) -> int:\n    queue = deque([n])\n    visited = {n}\n\n    while queue:\n        current_number = queue.popleft()\n        current_str = str(current_number)\n\n        for i, char in enumerate(current_str):\n            digit = int(char)\n            for x, y in rules:\n                if digit == x:\n                    new_number = int(current_str[:i] + str(y) + current_str[i + 1:])\n                    if new_number not in visited:\n                        visited.add(new_number)\n                        queue.append(new_number)\n\n    return len(visited)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

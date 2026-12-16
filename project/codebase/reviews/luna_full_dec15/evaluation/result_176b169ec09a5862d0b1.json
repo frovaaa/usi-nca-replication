@@ -1,0 +1,20 @@
+{
+  "trial_id": "176b169ec09a5862d0b1",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            number_of_times_first_cow_wins = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    number_of_times_first_cow_wins += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if number_of_times_first_cow_wins == k or lower == k:\n                consistent_pairs += 1\n\n    return consistent_pairs\n",
+  "task_id": 218,
+  "case_sha256": "81c6fba55789a91bc3b1873ec522bf3041c7673f02cf68669a7bad6155052467",
+  "raw_status": "parsed",
+  "response_sha256": "754d7dac81b49d122f6e5999a1bda22f7bee2fd9940673e668dfb6afa822da49",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "For each pair of cows, the implementation counts the pair exactly when the first cow ranks ahead in every session or the second cow ranks ahead in every session, which matches the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 3,
+  "original_mceval_id": "C#/31",
+  "prompt": "import re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    \"\"\"\n    Finds the first longest and the first shortest word in a given sentence.\n    A word is defined as a continuous sequence of letters (A-Z, a-z),\n    and words are separated by spaces and commas. Quotation marks and other\n    punctuation are not part of the words.\n\n    Examples:\n    >>> find_longest_and_shortest_word(\"The quick, brown fox jumps over a lazy dog\")\n    (\"quick\", \"a\")\n\n    >>> find_longest_and_shortest_word(\"Hello world, this is an example sentence\")\n    (\"sentence\", \"is\")\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"Fast cars, smooth drives\") == (\"smooth\", \"Fast\")\n    assert candidate(\"Sunshine brings happiness\") == (\"happiness\", \"brings\")\n    assert candidate(\"A\") == (\"A\", \"A\")  # Edge case: Only one word\n    assert candidate(\"Every cloud has a silver lining\") == (\"silver\", \"a\")\n\ndef test_check():\n    check(find_longest_and_shortest_word)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    \"\"\"\n    Finds the first longest and the first shortest word in a given sentence.\n    A word is defined as a continuous sequence of letters (A-Z, a-z),\n    and words are separated by spaces and commas. Quotation marks and other\n    punctuation are not part of the words.\n\n    Examples:\n    >>> find_longest_and_shortest_word(\"The quick, brown fox jumps over a lazy dog\")\n    (\"quick\", \"a\")\n\n    >>> find_longest_and_shortest_word(\"Hello world, this is an example sentence\")\n    (\"sentence\", \"is\")\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:20:40.533937+00:00",
+  "raw_response": "```python\nimport re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    words = re.findall(r'\\b[a-zA-Z]+\\b', sentence)\n    longest_word = max(words, key=len)\n    shortest_word = min(words, key=len)\n    return longest_word, shortest_word\n```",
+  "input_tokens": 192,
+  "output_tokens": 75,
+  "peak_allocated_gpu_mib": 29275.998046875,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 2.703,
+  "code": "import re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    words = re.findall(r'\\b[a-zA-Z]+\\b', sentence)\n    longest_word = max(words, key=len)\n    shortest_word = min(words, key=len)\n    return longest_word, shortest_word\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

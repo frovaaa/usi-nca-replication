@@ -1,0 +1,31 @@
+{
+  "task_id": 177,
+  "original_mceval_id": "Ruby/17",
+  "prompt": "def minimum_swaps_to_group_companies(s: str) -> int:\n    \"\"\"\n    Calculates the minimum number of seat swaps required to group representatives of the same company together.\n    Given a string representing a sequence of seats occupied by representatives of three companies, A, B, and T,\n    the function returns the minimum number of swaps needed so that all representatives of each company are seated together.\n    The input string contains only the characters 'A', 'B', and 'T', and each character represents a seat taken by a representative from the respective companies.\n\n    Examples:\n    >>> minimum_swaps_to_group_companies(\"TABTABBTTTT\")\n    3\n    >>> minimum_swaps_to_group_companies(\"BBTAAT\")\n    1\n    \"\"\"",
+  "tests": "assert minimum_swaps_to_group_companies(\"TABTABBTTTT\") == 3\nassert minimum_swaps_to_group_companies(\"BBTAAT\") == 1\nassert minimum_swaps_to_group_companies(\"AABBBTTT\") == 0\nassert minimum_swaps_to_group_companies(\"ATBT\") == 1\nassert minimum_swaps_to_group_companies(\"TTABAB\") == 1\n\nprint('All tests passed!')\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef minimum_swaps_to_group_companies(s: str) -> int:\n    \"\"\"\n    Calculates the minimum number of seat swaps required to group representatives of the same company together.\n    Given a string representing a sequence of seats occupied by representatives of three companies, A, B, and T,\n    the function returns the minimum number of swaps needed so that all representatives of each company are seated together.\n    The input string contains only the characters 'A', 'B', and 'T', and each character represents a seat taken by a representative from the respective companies.\n\n    Examples:\n    >>> minimum_swaps_to_group_companies(\"TABTABBTTTT\")\n    3\n    >>> minimum_swaps_to_group_companies(\"BBTAAT\")\n    1\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:39:14.912686+00:00",
+  "raw_response": "```python\ndef minimum_swaps_to_group_companies(s: str) -> int:\n    from collections import Counter\n\n    def count_swaps(s: str, target: str) -> int:\n        count = 0\n        left = 0\n        for right in range(len(s)):\n            if s[right] != target:\n                count += 1\n            if right - left + 1 > len(target):\n                if s[left] != target:\n                    count -= 1\n                left += 1\n        return count\n\n    counts = Counter(s)\n    if counts['A'] == 0 or counts['B'] == 0 or counts['T'] == 0:\n        return 0\n\n    return min(count_swaps(s, 'AAA'), count_swaps(s, 'BBB'), count_swaps(s, 'TTT'))\n```",
+  "input_tokens": 202,
+  "output_tokens": 178,
+  "peak_allocated_gpu_mib": 29279.185546875,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 6.257,
+  "code": "def minimum_swaps_to_group_companies(s: str) -> int:\n    from collections import Counter\n\n    def count_swaps(s: str, target: str) -> int:\n        count = 0\n        left = 0\n        for right in range(len(s)):\n            if s[right] != target:\n                count += 1\n            if right - left + 1 > len(target):\n                if s[left] != target:\n                    count -= 1\n                left += 1\n        return count\n\n    counts = Counter(s)\n    if counts['A'] == 0 or counts['B'] == 0 or counts['T'] == 0:\n        return 0\n\n    return min(count_swaps(s, 'AAA'), count_swaps(s, 'BBB'), count_swaps(s, 'TTT'))\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 2, in <module>\nAssertionError\n",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 2, in <module>\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

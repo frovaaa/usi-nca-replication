@@ -1,0 +1,31 @@
+{
+  "task_id": 187,
+  "original_mceval_id": "Rust/25",
+  "prompt": "def transform_password(input: str) -> str:\n    \"\"\"\n    Transforms a given password according to a specific algorithm.\n\n    The algorithm works as follows:\n    - Lowercase letters are transformed to numbers based on the telephone keypad mapping (e.g., abc -> 2, def -> 3, ...).\n    - Uppercase letters are first converted to lowercase and then shifted to the next letter in the alphabet (e.g., A -> b, Z -> a).\n    - Numbers and other symbols remain unchanged.\n\n    Arguments:\n    - input: A string representing the password to be transformed. The password length does not exceed 100 characters.\n\n    Returns:\n    - A new string representing the transformed password.\n\n    Examples:\n    >>> transform_password(\"YUANzi1987\")\n    'zvbo941987'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"YUANzi1987\") == \"zvbo941987\"\n    assert candidate(\"ABcdE\") == \"bc23f\"\n    assert candidate(\"Zebra123!\") == \"a3272123!\"\n\ndef test_check():\n    check(transform_password)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef transform_password(input: str) -> str:\n    \"\"\"\n    Transforms a given password according to a specific algorithm.\n\n    The algorithm works as follows:\n    - Lowercase letters are transformed to numbers based on the telephone keypad mapping (e.g., abc -> 2, def -> 3, ...).\n    - Uppercase letters are first converted to lowercase and then shifted to the next letter in the alphabet (e.g., A -> b, Z -> a).\n    - Numbers and other symbols remain unchanged.\n\n    Arguments:\n    - input: A string representing the password to be transformed. The password length does not exceed 100 characters.\n\n    Returns:\n    - A new string representing the transformed password.\n\n    Examples:\n    >>> transform_password(\"YUANzi1987\")\n    'zvbo941987'\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:40:12.038511+00:00",
+  "raw_response": "```python\ndef transform_password(input: str) -> str:\n    import string\n    \n    # Telephone keypad mapping for lowercase letters\n    keypad = {\n        'abc': '2', 'def': '3', 'ghi': '4', 'jkl': '5', 'mno': '6',\n        'pqrs': '7', 'tuv': '8', 'wxyz': '9'\n    }\n    \n    # Helper function to transform lowercase letters\n    def transform_lowercase(c):\n        for letters, number in keypad.items():\n            if c in letters:\n                return number\n        return c\n    \n    # Helper function to transform uppercase letters\n    def transform_uppercase(c):\n        if c == 'Z':\n            return 'a'\n        else:\n            return chr(ord(c) + 1)\n    \n    # Transform the password\n    transformed = []\n    for char in input:\n        if char in string.ascii_lowercase:\n            transformed.append(transform_lowercase(char))\n        elif char in string.ascii_uppercase:\n            transformed.append(transform_uppercase(char))\n        else:\n            transformed.append(char)\n    \n    return ''.join(transformed)\n```",
+  "input_tokens": 224,
+  "output_tokens": 234,
+  "peak_allocated_gpu_mib": 29287.14501953125,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 8.145,
+  "code": "def transform_password(input: str) -> str:\n    import string\n    \n    # Telephone keypad mapping for lowercase letters\n    keypad = {\n        'abc': '2', 'def': '3', 'ghi': '4', 'jkl': '5', 'mno': '6',\n        'pqrs': '7', 'tuv': '8', 'wxyz': '9'\n    }\n    \n    # Helper function to transform lowercase letters\n    def transform_lowercase(c):\n        for letters, number in keypad.items():\n            if c in letters:\n                return number\n        return c\n    \n    # Helper function to transform uppercase letters\n    def transform_uppercase(c):\n        if c == 'Z':\n            return 'a'\n        else:\n            return chr(ord(c) + 1)\n    \n    # Transform the password\n    transformed = []\n    for char in input:\n        if char in string.ascii_lowercase:\n            transformed.append(transform_lowercase(char))\n        elif char in string.ascii_uppercase:\n            transformed.append(transform_uppercase(char))\n        else:\n            transformed.append(char)\n    \n    return ''.join(transformed)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

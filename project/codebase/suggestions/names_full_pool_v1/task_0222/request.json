@@ -1,0 +1,9 @@
+{
+  "task_id": 222,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef sum_of_xor_subarrays(A: list[int], n: int) -> int:\n    \"\"\"\n    Given a list A of integers, the task is to calculate the sum of the XOR\n    of all subarrays. A subarray is defined by a pair of indices (L, R) such\n    that 1 <= L <= R <= n, where n is the size of the list. The XOR sum of\n    a subarray is the result of XORing all elements from L to R. The final\n    result is the sum of the XOR sums for all possible subarrays.\n\n    Example cases:\n        >>> sum_of_xor_subarrays([1, 2, 3, 4, 5], 5)\n        39\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\n\ndef sum_of_xor_subarrays(A: List[int], n: int) -> int:\n    total_sum = 0\n    for i in range(n):\n        current_xor = 0\n        for j in range(i, n):\n            current_xor ^= A[j]\n            total_sum += current_xor\n    return total_sum\n\n"
+    }
+  ]
+}

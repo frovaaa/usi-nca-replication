@@ -1,0 +1,29 @@
+{
+  "task_id": 63,
+  "original_mceval_id": "Erlang/23",
+  "prompt": "def remove_duplicates_list(lst: list) -> list:\n    \"\"\"Remove all duplicate elements from a list.\n    >>> remove_duplicates_list([1, 2, 3, 2, 4, 5, 1])\n    [1, 2, 3, 4, 5]\n    >>> remove_duplicates_list([\"apple\", \"banana\", \"apple\", \"cherry\"])\n    ['apple', 'banana', 'cherry']\n    \"\"\"",
+  "tests": "def check(remove_duplicates_list):\n    assert remove_duplicates_list([1, 2, 3, 2, 4, 5, 1]) == [1, 2, 3, 4, 5]\n    assert remove_duplicates_list([\"apple\", \"banana\", \"apple\", \"cherry\"]) == [\"apple\", \"banana\", \"cherry\"]\n    assert remove_duplicates_list([]) == []\n\ndef test_check():\n    check(remove_duplicates_list)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef remove_duplicates_list(lst: list) -> list:\n    \"\"\"Remove all duplicate elements from a list.\n    >>> remove_duplicates_list([1, 2, 3, 2, 4, 5, 1])\n    [1, 2, 3, 4, 5]\n    >>> remove_duplicates_list([\"apple\", \"banana\", \"apple\", \"cherry\"])\n    ['apple', 'banana', 'cherry']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:47.432368+00:00",
+  "raw_response": "```python\ndef remove_duplicates_list(lst: list) -> list:\n    \"\"\"Remove all duplicate elements from a list.\n    >>> remove_duplicates_list([1, 2, 3, 2, 4, 5, 1])\n    [1, 2, 3, 4, 5]\n    >>> remove_duplicates_list([\"apple\", \"banana\", \"apple\", \"cherry\"])\n    ['apple', 'banana', 'cherry']\n    \"\"\"\n    return list(dict.fromkeys(lst))\n```",
+  "input_tokens": 141,
+  "output_tokens": 107,
+  "peak_allocated_gpu_mib": 29255.5517578125,
+  "peak_reserved_gpu_mib": 29440.0,
+  "generation_seconds": 3.784,
+  "code": "def remove_duplicates_list(lst: list) -> list:\n    \"\"\"Remove all duplicate elements from a list.\n    >>> remove_duplicates_list([1, 2, 3, 2, 4, 5, 1])\n    [1, 2, 3, 4, 5]\n    >>> remove_duplicates_list([\"apple\", \"banana\", \"apple\", \"cherry\"])\n    ['apple', 'banana', 'cherry']\n    \"\"\"\n    return list(dict.fromkeys(lst))\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

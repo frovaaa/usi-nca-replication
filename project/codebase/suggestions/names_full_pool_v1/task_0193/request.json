@@ -1,0 +1,9 @@
+{
+  "task_id": 193,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef roman_to_int(roman: str) -> int:\n    \"\"\"\n    Converts a Roman numeral to an integer.\n\n    Examples:\n    >>> roman_to_int(\"III\")\n    3\n    >>> roman_to_int(\"IV\")\n    4\n    >>> roman_to_int(\"IX\")\n    9\n    >>> roman_to_int(\"LVIII\")\n    58\n    >>> roman_to_int(\"MCMXCIV\")\n    1994\n    \"\"\"\n\nIMPLEMENTATION:\ndef roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < prev_value:\n            total -= value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": 105,
+  "source_sha256": "5439735f55d00ebc30600b2659bdfb8dd52f1ab7b0e08336b37c71c8363527ff",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "d7705a9833c86c2480f4a7920535d3073b9d9f1d61feeef36f7f83618f8119a8",
+  "specification": "def calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"",
+  "code": "def calculate_energy(s: str) -> int:\n    max_energy = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            max_energy = max(max_energy, current_energy)\n            current_energy = 1\n\n    return max(max_energy, current_energy)\n",
+  "tests": "def check(candidate):\n    # Test cases\n    assert candidate(\"aabbccdd\") == 2  # Contains two characters 'aa', 'bb', 'cc', 'dd'\n    assert candidate(\"horizon\") == 1   # All characters are unique\n    assert candidate(\"success\") == 2   # Contains three characters 'ccc'\n\ndef test_check():\n    check(calculate_energy)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

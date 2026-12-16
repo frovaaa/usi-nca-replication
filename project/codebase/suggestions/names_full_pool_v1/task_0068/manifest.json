@@ -1,0 +1,10 @@
+{
+  "task_id": 68,
+  "source_sha256": "d138078b63286d20672076a173698cd2178c5b64ab1d5ee969771de3855bbec5",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "e95253996614c3b174f5441f287b3f0ee5d825f40e1e53c5ea7fca0e8d5ace99",
+  "specification": "def final_position(commands: str, time: int) -> tuple[int, int]:\n    \"\"\"\n    Calculates the final position of a robot after executing a given command string for a specified duration.\n    The command string consists of characters 'E', 'S', 'W', 'N', representing movements east, south, west, and north, respectively.\n    The robot repeats the command string from the beginning if it reaches the end before the time is up.\n\n    Examples:\n    >>> final_position(\"ENWS\", 5)\n    (1, 0)\n    (Moves: E -> N -> W -> S -> E)\n    \"\"\"",
+  "code": "def final_position(commands: str, time: int) -> tuple[int, int]:\n    x, y = 0, 0\n    directions = {'E': (1, 0), 'S': (0, -1), 'W': (-1, 0), 'N': (0, 1)}\n    for i in range(time):\n        command = commands[i % len(commands)]\n        dx, dy = directions[command]\n        x += dx\n        y += dy\n    return x, y\n",
+  "tests": "def check(candidate):\n    assert candidate(\"ENWS\", 5) == (1, 0), \"Test Case 1 failed\"\n    assert candidate(\"NNSS\", 3) == (0, 1), \"Test Case 2 failed\"\n    assert candidate(\"SWNE\", 4) == (0, 0), \"Test Case 3 failed\"\n    assert candidate(\"EESSWWNN\", 8) == (0, 0), \"Test Case 4 failed\"\n    assert candidate(\"W\", 10) == (-10, 0), \"Test Case 5 failed\"\n    assert candidate(\"NESW\", 2) == (1, 1), \"Test Case 6 failed\"\n    assert candidate(\"SSSEEE\", 6) == (3, -3), \"Test Case 7 failed\"\n\ndef test_check():\n    check(final_position)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

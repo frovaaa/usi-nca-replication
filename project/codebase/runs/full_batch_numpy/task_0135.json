@@ -1,0 +1,29 @@
+{
+  "task_id": 135,
+  "original_mceval_id": "Pascal/3",
+  "prompt": "import math\n\ndef calculate_function_value(x: int) -> str:\n    \"\"\"\n    Calculates the value of the function for a given input.\n\n    Args:\n        x (int): Input value for the function.\n\n    Returns:\n        A string with either the calculated function value rounded to 5 decimal places,\n        or a notice that the input is not in the defined domain (\"Not define\").\n\n    Function Definitions:\n      - For 0 <= x < 10: y = math.cos(x + 3.0)\n      - For 10 <= x < 20: y = (math.cos(x + 7.5)) ** 2\n      - For 20 <= x < 30: y = (math.cos(x + 4.0)) ** 4\n\n    >>> calculate_function_value(40)\n    'Not define'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(40) == 'Not define'\n    # Additional test cases based on provided function definitions\n    assert candidate(5) == '-0.14550'\n    assert candidate(15) == '0.76266'\n    assert candidate(25) == '0.31314'\n    assert candidate(-1) == 'Not define'\n\ndef test_check():\n    check(calculate_function_value)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport math\n\ndef calculate_function_value(x: int) -> str:\n    \"\"\"\n    Calculates the value of the function for a given input.\n\n    Args:\n        x (int): Input value for the function.\n\n    Returns:\n        A string with either the calculated function value rounded to 5 decimal places,\n        or a notice that the input is not in the defined domain (\"Not define\").\n\n    Function Definitions:\n      - For 0 <= x < 10: y = math.cos(x + 3.0)\n      - For 10 <= x < 20: y = (math.cos(x + 7.5)) ** 2\n      - For 20 <= x < 30: y = (math.cos(x + 4.0)) ** 4\n\n    >>> calculate_function_value(40)\n    'Not define'\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:34:23.858718+00:00",
+  "raw_response": "```python\nimport math\n\ndef calculate_function_value(x: int) -> str:\n    \"\"\"\n    Calculates the value of the function for a given input.\n\n    Args:\n        x (int): Input value for the function.\n\n    Returns:\n        A string with either the calculated function value rounded to 5 decimal places,\n        or a notice that the input is not in the defined domain (\"Not define\").\n\n    Function Definitions:\n      - For 0 <= x < 10: y = math.cos(x + 3.0)\n      - For 10 <= x < 20: y = (math.cos(x + 7.5)) ** 2\n      - For 20 <= x < 30: y = (math.cos(x + 4.0)) ** 4\n\n    >>> calculate_function_value(40)\n    'Not define'\n    \"\"\"\n    if 0 <= x < 10:\n        y = math.cos(x + 3.0)\n    elif 10 <= x < 20:\n        y = (math.cos(x + 7.5)) ** 2\n    elif 20 <= x < 30:\n        y = (math.cos(x + 4.0)) ** 4\n    else:\n        return 'Not define'\n    \n    return f'{y:.5f}'\n```",
+  "input_tokens": 226,
+  "output_tokens": 284,
+  "peak_allocated_gpu_mib": 29287.91259765625,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 9.817,
+  "code": "import math\n\ndef calculate_function_value(x: int) -> str:\n    \"\"\"\n    Calculates the value of the function for a given input.\n\n    Args:\n        x (int): Input value for the function.\n\n    Returns:\n        A string with either the calculated function value rounded to 5 decimal places,\n        or a notice that the input is not in the defined domain (\"Not define\").\n\n    Function Definitions:\n      - For 0 <= x < 10: y = math.cos(x + 3.0)\n      - For 10 <= x < 20: y = (math.cos(x + 7.5)) ** 2\n      - For 20 <= x < 30: y = (math.cos(x + 4.0)) ** 4\n\n    >>> calculate_function_value(40)\n    'Not define'\n    \"\"\"\n    if 0 <= x < 10:\n        y = math.cos(x + 3.0)\n    elif 10 <= x < 20:\n        y = (math.cos(x + 7.5)) ** 2\n    elif 20 <= x < 30:\n        y = (math.cos(x + 4.0)) ** 4\n    else:\n        return 'Not define'\n    \n    return f'{y:.5f}'\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 170,
+  "original_mceval_id": "Racket/31",
+  "prompt": "def count_hehe(matrix: list[list[str]]) -> int:\n    \"\"\"Counts the number of occurrences of the string \"hehe\" in a given 2D matrix of characters.\n    The string \"hehe\" can appear horizontally, vertically, or diagonally in any direction.\n\n    Args:\n        matrix (list of lists): A 2D matrix represented as a list of lists, each sublist representing a row of characters.\n\n    Returns:\n        int: The number of times \"hehe\" appears in the matrix.\n\n    Examples:\n    >>> count_hehe([[\"h\", \"e\", \"h\", \"e\", \"h\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"h\", \"e\", \"h\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"h\", \"e\", \"h\"]])\n    10\n    >>> count_hehe([[\"h\", \"e\", \"l\", \"l\", \"o\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"l\", \"l\", \"o\"]])\n    1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([\n        [\"h\", \"e\", \"h\", \"e\", \"h\"],\n        [\"e\", \"h\", \"e\", \"h\", \"e\"],\n        [\"h\", \"e\", \"h\", \"e\", \"h\"],\n        [\"e\", \"h\", \"e\", \"h\", \"e\"],\n        [\"h\", \"e\", \"h\", \"e\", \"h\"]\n    ]) == 20\n    assert candidate([\n        [\"h\", \"e\", \"l\", \"l\", \"o\"],\n        [\"e\", \"h\", \"e\", \"h\", \"e\"],\n        [\"h\", \"e\", \"l\", \"l\", \"o\"]\n    ]) == 2\n\ndef test_check():\n    check(count_hehe)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_hehe(matrix: list[list[str]]) -> int:\n    \"\"\"Counts the number of occurrences of the string \"hehe\" in a given 2D matrix of characters.\n    The string \"hehe\" can appear horizontally, vertically, or diagonally in any direction.\n\n    Args:\n        matrix (list of lists): A 2D matrix represented as a list of lists, each sublist representing a row of characters.\n\n    Returns:\n        int: The number of times \"hehe\" appears in the matrix.\n\n    Examples:\n    >>> count_hehe([[\"h\", \"e\", \"h\", \"e\", \"h\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"h\", \"e\", \"h\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"h\", \"e\", \"h\"]])\n    10\n    >>> count_hehe([[\"h\", \"e\", \"l\", \"l\", \"o\"], [\"e\", \"h\", \"e\", \"h\", \"e\"], [\"h\", \"e\", \"l\", \"l\", \"o\"]])\n    1\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:38:26.424603+00:00",
+  "raw_response": "```python\ndef count_hehe(matrix: list[list[str]]) -> int:\n    def check_direction(x, y, dx, dy):\n        return all(matrix[x + i * dx][y + i * dy] == 'h' for i in range(4))\n\n    count = 0\n    rows, cols = len(matrix), len(matrix[0])\n\n    for i in range(rows):\n        for j in range(cols):\n            if matrix[i][j] == 'h':\n                if check_direction(i, j, 1, 0):  # Horizontal\n                    count += 1\n                if check_direction(i, j, 0, 1):  # Vertical\n                    count += 1\n                if check_direction(i, j, 1, 1):  # Diagonal (top-left to bottom-right)\n                    count += 1\n                if check_direction(i, j, 1, -1):  # Diagonal (top-right to bottom-left)\n                    count += 1\n\n    return count\n```",
+  "input_tokens": 301,
+  "output_tokens": 215,
+  "peak_allocated_gpu_mib": 29317.447265625,
+  "peak_reserved_gpu_mib": 29532.0,
+  "generation_seconds": 7.613,
+  "code": "def count_hehe(matrix: list[list[str]]) -> int:\n    def check_direction(x, y, dx, dy):\n        return all(matrix[x + i * dx][y + i * dy] == 'h' for i in range(4))\n\n    count = 0\n    rows, cols = len(matrix), len(matrix[0])\n\n    for i in range(rows):\n        for j in range(cols):\n            if matrix[i][j] == 'h':\n                if check_direction(i, j, 1, 0):  # Horizontal\n                    count += 1\n                if check_direction(i, j, 0, 1):  # Vertical\n                    count += 1\n                if check_direction(i, j, 1, 1):  # Diagonal (top-left to bottom-right)\n                    count += 1\n                if check_direction(i, j, 1, -1):  # Diagonal (top-right to bottom-left)\n                    count += 1\n\n    return count\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 18, in <module>\n  File \"supplied_tests.py\", line 16, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 15, in count_hehe\n  File \"candidate.py\", line 3, in check_direction\n  File \"candidate.py\", line 3, in <genexpr>\nIndexError: list index out of range\n",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"IndexError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in <module>\\n  File \\\"supplied_tests.py\\\", line 16, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 15, in count_hehe\\n  File \\\"candidate.py\\\", line 3, in check_direction\\n  File \\\"candidate.py\\\", line 3, in <genexpr>\\nIndexError: list index out of range\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

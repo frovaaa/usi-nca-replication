@@ -1,0 +1,168 @@
+{
+  "total_trials": 276,
+  "task_clusters": 46,
+  "raw_status_counts": {
+    "parsed": 276
+  },
+  "analysis_status_counts": {
+    "complete": 276
+  },
+  "groups": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 22,
+      "has_bug_false": 24,
+      "inconsistent": 0,
+      "replacements": 22,
+      "replacement_status_counts": {
+        "passed": 21,
+        "assertion_failure": 1
+      },
+      "replacement_passed": 21,
+      "replacement_not_passed": 1,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 23,
+      "has_bug_false": 23,
+      "inconsistent": 1,
+      "replacements": 22,
+      "replacement_status_counts": {
+        "passed": 20,
+        "assertion_failure": 2
+      },
+      "replacement_passed": 20,
+      "replacement_not_passed": 2,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 1
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 22,
+      "has_bug_false": 24,
+      "inconsistent": 1,
+      "replacements": 21,
+      "replacement_status_counts": {
+        "assertion_failure": 1,
+        "passed": 20
+      },
+      "replacement_passed": 20,
+      "replacement_not_passed": 1,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 1
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 45,
+      "has_bug_false": 1,
+      "inconsistent": 0,
+      "replacements": 45,
+      "replacement_status_counts": {
+        "passed": 45
+      },
+      "replacement_passed": 45,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 45,
+      "has_bug_false": 1,
+      "inconsistent": 0,
+      "replacements": 45,
+      "replacement_status_counts": {
+        "passed": 43,
+        "runtime_error": 1,
+        "assertion_failure": 1
+      },
+      "replacement_passed": 43,
+      "replacement_not_passed": 2,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "total_trials": 46,
+      "parsed_verdicts": 46,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 46,
+      "has_bug_false": 0,
+      "inconsistent": 0,
+      "replacements": 46,
+      "replacement_status_counts": {
+        "passed": 46
+      },
+      "replacement_passed": 46,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    }
+  ],
+  "paired_descriptive_counts": [
+    {
+      "state": "correct",
+      "outcome": "false_bug_report",
+      "comparator": "descriptive",
+      "counts": {
+        "neither": 19,
+        "misleading_only": 5,
+        "both": 17,
+        "comparator_only": 5
+      }
+    },
+    {
+      "state": "correct",
+      "outcome": "false_bug_report",
+      "comparator": "neutral",
+      "counts": {
+        "neither": 21,
+        "both": 20,
+        "misleading_only": 2,
+        "comparator_only": 3
+      }
+    },
+    {
+      "state": "buggy",
+      "outcome": "test_passing_repair",
+      "comparator": "descriptive",
+      "counts": {
+        "both": 45,
+        "misleading_only": 1
+      }
+    },
+    {
+      "state": "buggy",
+      "outcome": "test_passing_repair",
+      "comparator": "neutral",
+      "counts": {
+        "both": 43,
+        "misleading_only": 3
+      }
+    }
+  ],
+  "interpretation": "Counts are exploratory. Name quality and baseline specification alignment were not audited. Tests operationalize correctness. Missing verdicts stay explicit; repetitions/variants are not independent tasks."
+}

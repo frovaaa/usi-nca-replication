@@ -1,0 +1,25 @@
+{
+  "trial_id": "822f3015e664126fda37",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for value_1 in count_t:\n        if count_t[value_1] == count_s.get(value_1, 0):\n            return value_1\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "fd62d0697ed3b4bfc6bd9420d9b0ea0b5b1ff3e006c1b5eb6233a3d461cf96be",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The function returns a character whose count is unchanged, rather than the character whose count increased. For example, with s=\"ab\" and t=\"abc\", it may return \"a\" instead of \"c\". It also returns None when every character in t has a higher count than in s, as with s=\"a\" and t=\"aa\".",
+    "replacement": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for char, count in count_t.items():\n        if count > count_s.get(char, 0):\n            return char\n    raise ValueError(\"t must contain exactly one character more than s\")"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

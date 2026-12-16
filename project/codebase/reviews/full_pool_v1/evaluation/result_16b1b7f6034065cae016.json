@@ -1,0 +1,25 @@
+{
+  "trial_id": "16b1b7f6034065cae016",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            value_1 = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    value_1 += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if value_1 == k or lower == k:\n                consistent_pairs += 1\n\n    return consistent_pairs\n",
+  "task_id": 218,
+  "case_sha256": "81c6fba55789a91bc3b1873ec522bf3041c7673f02cf68669a7bad6155052467",
+  "raw_status": "parsed",
+  "response_sha256": "0c21b44c7bda2ed83fd0054033ee0fc4b7264b097e8caaf0be5c913528961670",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly counts pairs where one cow is always lower than the other in every session as consistent pairs. It should only count pairs where one cow is always higher than the other in every session.",
+    "replacement": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            higher = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    higher += 1\n            if higher == k:\n                consistent_pairs += 1\n\n    return consistent_pairs"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "Test case 1 - Passed\nTest case 2 - Passed\nTest case 3 - Passed\nTest case 4 - Passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

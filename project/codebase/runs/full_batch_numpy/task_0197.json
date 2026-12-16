@@ -1,0 +1,29 @@
+{
+  "task_id": 197,
+  "original_mceval_id": "Scheme/25",
+  "prompt": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([(100, 4), (150, 3), (120, 5)], 20, 130, 10) == 2\n    assert candidate([(110, 7), (90, 3), (200, 6)], 15, 125, 8) == 1\n    assert candidate([(180, 2), (130, 1), (170, 4)], 25, 140, 15) == 1\n    assert candidate([(160, 3), (140, 5), (110, 2)], 30, 135, 12) == 3\n    assert candidate([(120, 1), (130, 2), (140, 3)], 15, 120, 5) == 2\n\ndef test_check():\n    check(max_apples_collected)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:45.375239+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    max_apples = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            max_apples += 1\n        elif current_energy < energy_cost:\n            break\n\n    return max_apples\n```",
+  "input_tokens": 249,
+  "output_tokens": 285,
+  "peak_allocated_gpu_mib": 29296.748046875,
+  "peak_reserved_gpu_mib": 29502.0,
+  "generation_seconds": 9.898,
+  "code": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    max_apples = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            max_apples += 1\n        elif current_energy < energy_cost:\n            break\n\n    return max_apples\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

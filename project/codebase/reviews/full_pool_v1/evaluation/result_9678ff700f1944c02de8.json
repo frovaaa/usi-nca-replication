@@ -1,0 +1,25 @@
+{
+  "trial_id": "9678ff700f1944c02de8",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_targets_after_key = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            counts_of_targets_after_key[nums[i + 1]] += 1\n    return counts_of_targets_after_key.most_common(1)[0][0] if counts_of_targets_after_key else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "26bd4630503014c4bb4c168683809b79a95d09d4195f27e63939d21d2ba8248f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly counts the frequency of numbers that appear immediately after the key, but it does not check if the current number is the key before considering the next number. This leads to incorrect counts for numbers that are not the key.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_targets_after_key = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            counts_of_targets_after_key[nums[i + 1]] += 1\n    return counts_of_targets_after_key.most_common(1)[0][0] if counts_of_targets_after_key else None"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

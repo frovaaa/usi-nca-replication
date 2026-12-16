@@ -1,0 +1,29 @@
+{
+  "task_id": 86,
+  "original_mceval_id": "Groovy/43",
+  "prompt": "from typing import List\n\ndef longest_increasing_path(matrix: List[List[int]]) -> int:\n    \"\"\"\n    Find the length of the longest increasing path in the given matrix.\n    You can move in four directions: up, down, left, right.\n    You are not allowed to move diagonally or outside the boundary.\n    >>> longest_increasing_path([[9,9,4],[6,6,8],[2,1,1]])\n    4\n    >>> longest_increasing_path([[3,4,5],[3,2,6],[2,2,1]])\n    4\n    >>> longest_increasing_path([[1]])\n    1\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[9,9,4],[6,6,8],[2,1,1]]) == 4\n    assert candidate([[3,4,5],[3,2,6],[2,2,1]]) == 4\n    assert candidate([[1]]) == 1\n    assert candidate([[1,2,3],[8,9,4],[7,6,5]]) == 9\n    assert candidate([[1,10,2],[9,3,3],[8,4,5]]) == 4\n    assert candidate([[1,10,2],[9,3,3],[8,4,5],[7,6,6]]) == 6\n    assert candidate([[1,10,2,11],[9,3,3,12],[8,4,5,13],[7,6,6,14]]) == 6\n\ndef test_check():\n    check(longest_increasing_path)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef longest_increasing_path(matrix: List[List[int]]) -> int:\n    \"\"\"\n    Find the length of the longest increasing path in the given matrix.\n    You can move in four directions: up, down, left, right.\n    You are not allowed to move diagonally or outside the boundary.\n    >>> longest_increasing_path([[9,9,4],[6,6,8],[2,1,1]])\n    4\n    >>> longest_increasing_path([[3,4,5],[3,2,6],[2,2,1]])\n    4\n    >>> longest_increasing_path([[1]])\n    1\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:29:07.335748+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef longest_increasing_path(matrix: List[List[int]]) -> int:\n    if not matrix or not matrix[0]:\n        return 0\n\n    rows, cols = len(matrix), len(matrix[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    dp = [[0] * cols for _ in range(rows)]\n\n    def dfs(x, y):\n        if dp[x][y] != 0:\n            return dp[x][y]\n        max_length = 1\n        for dx, dy in directions:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < rows and 0 <= ny < cols and matrix[nx][ny] > matrix[x][y]:\n                length = 1 + dfs(nx, ny)\n                max_length = max(max_length, length)\n        dp[x][y] = max_length\n        return max_length\n\n    max_path = 0\n    for i in range(rows):\n        for j in range(cols):\n            max_path = max(max_path, dfs(i, j))\n\n    return max_path\n```",
+  "input_tokens": 185,
+  "output_tokens": 249,
+  "peak_allocated_gpu_mib": 29275.0244140625,
+  "peak_reserved_gpu_mib": 29488.0,
+  "generation_seconds": 8.556,
+  "code": "from typing import List\n\ndef longest_increasing_path(matrix: List[List[int]]) -> int:\n    if not matrix or not matrix[0]:\n        return 0\n\n    rows, cols = len(matrix), len(matrix[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    dp = [[0] * cols for _ in range(rows)]\n\n    def dfs(x, y):\n        if dp[x][y] != 0:\n            return dp[x][y]\n        max_length = 1\n        for dx, dy in directions:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < rows and 0 <= ny < cols and matrix[nx][ny] > matrix[x][y]:\n                length = 1 + dfs(nx, ny)\n                max_length = max(max_length, length)\n        dp[x][y] = max_length\n        return max_length\n\n    max_path = 0\n    for i in range(rows):\n        for j in range(cols):\n            max_path = max(max_path, dfs(i, j))\n\n    return max_path\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.123,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 199,
+  "original_mceval_id": "Scheme/32",
+  "prompt": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    \"\"\"\n    This function helps a student, Xiao D, to find the correct answers in a mock exam.\n    The exam consists of multiple-choice questions with four options each.\n    'exam_data' is a list of tuples, each tuple containing a question and its correct answer.\n    'student_answers' is a list of lists, where each list represents a question in the mock exam,\n    consisting of the question followed by four options.\n    The function returns a list of characters ('A', 'B', 'C', or 'D'), representing the correct option for each question.\n\n    Examples:\n    >>> find_test_answers([(\"q1\", \"ans1\"), (\"q2\", \"ans2\")], [[\"q1\", \"ans3\", \"ans1\", \"ans4\", \"ans5\"], [\"q2\", \"ans2\", \"ans6\", \"ans7\", \"ans8\"]])\n    ['B', 'A']\n    >>> find_test_answers([(\"q1\", \"ans1\")], [[\"q1\", \"ans2\", \"ans3\", \"ans1\", \"ans4\"]])\n    ['C']\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    # Test 1\n    exam_data = [(\"math\", \"C\"), (\"physics\", \"A\")]\n    student_answers = [\n        [\"math\", \"B\", \"C\", \"D\", \"A\"],\n        [\"physics\", \"A\", \"B\", \"C\", \"D\"]\n    ]\n    assert candidate(exam_data, student_answers) == [\"B\", \"A\"]\n\n    # Test 2\n    exam_data = [(\"history\", \"D\")]\n    student_answers = [\n        [\"history\", \"A\", \"B\", \"C\", \"D\"]\n    ]\n    assert candidate(exam_data, student_answers) == [\"D\"]\n\n    # Test 3\n    exam_data = [(\"geography\", \"A\"), (\"biology\", \"B\")]\n    student_answers = [\n        [\"geography\", \"A\", \"B\", \"C\", \"D\"],\n        [\"biology\", \"C\", \"D\", \"A\", \"B\"]\n    ]\n    assert candidate(exam_data, student_answers) == [\"A\", \"D\"]\n\ndef test_check():\n    check(find_test_answers)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    \"\"\"\n    This function helps a student, Xiao D, to find the correct answers in a mock exam.\n    The exam consists of multiple-choice questions with four options each.\n    'exam_data' is a list of tuples, each tuple containing a question and its correct answer.\n    'student_answers' is a list of lists, where each list represents a question in the mock exam,\n    consisting of the question followed by four options.\n    The function returns a list of characters ('A', 'B', 'C', or 'D'), representing the correct option for each question.\n\n    Examples:\n    >>> find_test_answers([(\"q1\", \"ans1\"), (\"q2\", \"ans2\")], [[\"q1\", \"ans3\", \"ans1\", \"ans4\", \"ans5\"], [\"q2\", \"ans2\", \"ans6\", \"ans7\", \"ans8\"]])\n    ['B', 'A']\n    >>> find_test_answers([(\"q1\", \"ans1\")], [[\"q1\", \"ans2\", \"ans3\", \"ans1\", \"ans4\"]])\n    ['C']\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:42:00.934122+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    correct_answers = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        correct_answers.append(chr(64 + i))\n                        break\n    return correct_answers\n```",
+  "input_tokens": 313,
+  "output_tokens": 111,
+  "peak_allocated_gpu_mib": 29321.3134765625,
+  "peak_reserved_gpu_mib": 29528.0,
+  "generation_seconds": 4.125,
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    correct_answers = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        correct_answers.append(chr(64 + i))\n                        break\n    return correct_answers\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.182,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

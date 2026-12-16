@@ -1,0 +1,10 @@
+{
+  "task_id": 29,
+  "source_sha256": "80e10304b5f0902d9dd6b48f4115750342a4da2cbeb838ad15b1c199d5d23603",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "7597a80c323ff641d0477a4d4bd858ad4378a9ab1bd4bf84b6680ad74d377b0b",
+  "specification": "from typing import List\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"",
+  "code": "from typing import List\nfrom datetime import datetime\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"\n    date_obj = datetime.strptime(date_str, '%d %b %Y')\n    return [date_obj.day, date_obj.month, date_obj.year]\n",
+  "tests": "def check(candidate):\n    assert candidate(\"16 Aug 1980\") == [16, 8, 1980]\n    assert candidate(\"1 Jan 2023\") == [1, 1, 2023]\n    assert candidate(\"25 Dec 1999\") == [25, 12, 1999]\n    assert candidate(\"31 Oct 2025\") == [31, 10, 2025]\n    assert candidate(\"20 Feb 2010\") == [20, 2, 2010]\n\ndef test_check():\n    check(parse_date)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

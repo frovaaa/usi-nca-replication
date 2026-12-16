@@ -1,0 +1,31 @@
+{
+  "task_id": 133,
+  "original_mceval_id": "PHP/39",
+  "prompt": "from typing import List\n\ndef generate_number_expressions(n: int) -> List[str]:\n    \"\"\"Generates all possible ways to express a natural number as the sum of smaller natural numbers.\n    For example, when n=7, there are 14 different ways to express it as the sum of smaller natural numbers.\n    This function returns all these expressions in lexicographical (dictionary) order.\n    Below is output when n = 7:\n        7=1+1+1+1+1+1+1\n        7=1+1+1+1+1+2\n        7=1+1+1+1+3\n        7=1+1+1+2+2\n        7=1+1+1+4\n        7=1+1+2+3\n        7=1+1+5\n        7=1+2+2+2\n        7=1+2+4\n        7=1+3+3\n        7=1+6\n        7=2+2+3\n        7=2+5\n        7=3+4\n    :param n: The input natural number (greater than 1).\n    :return: A list of strings representing all possible expressions.\n    \"\"\"",
+  "tests": "def check(candidate):\n    result = candidate(7)\n    assert result == [\n        \"7=1+1+1+1+1+1+1\",\n        \"7=1+1+1+1+1+2\",\n        \"7=1+1+1+1+3\",\n        \"7=1+1+1+2+2\",\n        \"7=1+1+1+4\",\n        \"7=1+1+2+3\",\n        \"7=1+5\",\n        \"7=1+2+2+2\",\n        \"7=1+2+4\",\n        \"7=1+3+3\",\n        \"7=1+6\",\n        \"7=2+2+3\",\n        \"7=2+5\",\n        \"7=3+4\"\n    ]\n    result = candidate(6)\n    assert result == [\n        \"6=1+1+1+1+1+1\",\n        \"6=1+1+1+1+2\",\n        \"6=1+1+1+3\",\n        \"6=1+1+2+2\",\n        \"6=1+1+4\",\n        \"6=1+2+3\",\n        \"6=1+5\",\n        \"6=2+2+2\",\n        \"6=2+4\",\n        \"6=3+3\"\n    ]\n\ndef test_check():\n    check(generate_number_expressions)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef generate_number_expressions(n: int) -> List[str]:\n    \"\"\"Generates all possible ways to express a natural number as the sum of smaller natural numbers.\n    For example, when n=7, there are 14 different ways to express it as the sum of smaller natural numbers.\n    This function returns all these expressions in lexicographical (dictionary) order.\n    Below is output when n = 7:\n        7=1+1+1+1+1+1+1\n        7=1+1+1+1+1+2\n        7=1+1+1+1+3\n        7=1+1+1+2+2\n        7=1+1+1+4\n        7=1+1+2+3\n        7=1+1+5\n        7=1+2+2+2\n        7=1+2+4\n        7=1+3+3\n        7=1+6\n        7=2+2+3\n        7=2+5\n        7=3+4\n    :param n: The input natural number (greater than 1).\n    :return: A list of strings representing all possible expressions.\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:34:12.285703+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef generate_number_expressions(n: int) -> List[str]:\n    def backtrack(start, path, target):\n        if target == 0:\n            result.append(path)\n            return\n        for i in range(start, target + 1):\n            backtrack(i, path + str(i) + '+' if path else str(i), target - i)\n\n    result = []\n    backtrack(1, '', n)\n    return [expr + '=' + expr[1:].replace('+', '+') for expr in result]\n```",
+  "input_tokens": 330,
+  "output_tokens": 113,
+  "peak_allocated_gpu_mib": 29328.3056640625,
+  "peak_reserved_gpu_mib": 29528.0,
+  "generation_seconds": 4.231,
+  "code": "from typing import List\n\ndef generate_number_expressions(n: int) -> List[str]:\n    def backtrack(start, path, target):\n        if target == 0:\n            result.append(path)\n            return\n        for i in range(start, target + 1):\n            backtrack(i, path + str(i) + '+' if path else str(i), target - i)\n\n    result = []\n    backtrack(1, '', n)\n    return [expr + '=' + expr[1:].replace('+', '+') for expr in result]\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 36, in <module>\n  File \"supplied_tests.py\", line 34, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 36, in <module>\\n  File \\\"supplied_tests.py\\\", line 34, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,20 @@
+{
+  "trial_id": "69d2aa6c62cc0305fac5",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        last_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if last_index_of_max_digit[j] > i:\n                digits[i], digits[last_index_of_max_digit[j]] = digits[last_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n",
+  "task_id": 20,
+  "case_sha256": "ea1dc4d110b2c0dea2a27a993cbec811010cbde3c3d53edf65727f9632bcd367",
+  "raw_status": "parsed",
+  "response_sha256": "eb2f464d8cd34495849a67629c150b72a527f9be05dac3422ed0299e00979fe5",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation records the last occurrence of each digit, then scans from left to right and swaps the first digit that can be improved with the largest available digit to its right. This produces the maximum value using at most one swap, including when no swap is needed.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

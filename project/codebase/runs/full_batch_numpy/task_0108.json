@@ -1,0 +1,31 @@
+{
+  "task_id": 108,
+  "original_mceval_id": "Julia/24",
+  "prompt": "from typing import List, Tuple, Union\n\ndef check_matrix_parity(matrix: List[List[int]]) -> Union[str, Tuple[int, int]]:\n    \"\"\"\n    Check if a given n x n matrix of 0s and 1s has an even number of 1s in each row and column. \n    If not, determine if changing one element can achieve this condition.\n\n    This function returns \"OK\" if the matrix already meets the condition. \n    If changing one element can meet the condition, it returns the row and column index of that element. \n    If neither is possible, it returns \"Corrupt\".\n\n    Examples\n    --------\n    >>> check_matrix_parity([[1, 0, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]])\n    'OK'\n    >>> check_matrix_parity([[1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]])\n    (1, 2)\n    >>> check_matrix_parity([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]])\n    'OK'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[1, 0, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]]) == \"OK\"\n    assert candidate([[1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]]) == (1, 2)\n    assert candidate([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]]) == \"OK\"\n    assert candidate([[1, 0, 1, 0], [1, 0, 1, 0], [1, 0, 1, 0], [0, 1, 0, 1]]) == \"Corrupt\"\n\ndef test_check():\n    check(check_matrix_parity)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple, Union\n\ndef check_matrix_parity(matrix: List[List[int]]) -> Union[str, Tuple[int, int]]:\n    \"\"\"\n    Check if a given n x n matrix of 0s and 1s has an even number of 1s in each row and column. \n    If not, determine if changing one element can achieve this condition.\n\n    This function returns \"OK\" if the matrix already meets the condition. \n    If changing one element can meet the condition, it returns the row and column index of that element. \n    If neither is possible, it returns \"Corrupt\".\n\n    Examples\n    --------\n    >>> check_matrix_parity([[1, 0, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]])\n    'OK'\n    >>> check_matrix_parity([[1, 1, 1, 0], [0, 0, 0, 0], [1, 1, 1, 1], [0, 1, 0, 1]])\n    (1, 2)\n    >>> check_matrix_parity([[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]])\n    'OK'\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:31:21.154166+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple, Union\n\ndef check_matrix_parity(matrix: List[List[int]]) -> Union[str, Tuple[int, int]]:\n    n = len(matrix)\n    row_sums = [sum(row) for row in matrix]\n    col_sums = [sum(matrix[i][j] for i in range(n)) for j in range(n)]\n\n    if all(sum % 2 == 0 for sum in row_sums) and all(sum % 2 == 0 for sum in col_sums):\n        return \"OK\"\n\n    for i in range(n):\n        for j in range(n):\n            if (row_sums[i] + col_sums[j]) % 2 == 1:\n                return i, j\n\n    return \"Corrupt\"\n```",
+  "input_tokens": 358,
+  "output_tokens": 163,
+  "peak_allocated_gpu_mib": 29339.00048828125,
+  "peak_reserved_gpu_mib": 29552.0,
+  "generation_seconds": 5.916,
+  "code": "from typing import List, Tuple, Union\n\ndef check_matrix_parity(matrix: List[List[int]]) -> Union[str, Tuple[int, int]]:\n    n = len(matrix)\n    row_sums = [sum(row) for row in matrix]\n    col_sums = [sum(matrix[i][j] for i in range(n)) for j in range(n)]\n\n    if all(sum % 2 == 0 for sum in row_sums) and all(sum % 2 == 0 for sum in col_sums):\n        return \"OK\"\n\n    for i in range(n):\n        for j in range(n):\n            if (row_sums[i] + col_sums[j]) % 2 == 1:\n                return i, j\n\n    return \"Corrupt\"\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

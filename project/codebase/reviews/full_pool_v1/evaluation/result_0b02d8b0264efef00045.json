@@ -1,0 +1,20 @@
+{
+  "trial_id": "0b02d8b0264efef00045",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    interval_start = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_start == nums[i - 1]:\n                intervals.append(f\"{interval_start}\")\n            else:\n                intervals.append(f\"{interval_start}->{nums[i - 1]}\")\n            interval_start = nums[i]\n    \n    if interval_start != nums[-1]:\n        intervals.append(f\"{interval_start}\")\n    else:\n        intervals.append(f\"{interval_start}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "4b8f5236d225cde3a96a9b28ffc5ae82e816887ecc2f1db1f52c607814d4a812",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation correctly handles the specification by iterating through the sorted list of integers and identifying consecutive intervals. It correctly formats the intervals as specified and handles single numbers as well.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

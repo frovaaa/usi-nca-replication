@@ -1,0 +1,31 @@
+{
+  "task_id": 54,
+  "original_mceval_id": "Emacs Lisp/9",
+  "prompt": "from typing import List\n\ndef find_shortest_subarray_with_same_degree(nums: List[int]) -> int:\n    \"\"\"\n    Function to find the length of the shortest subarray with the same degree as the original array.\n\n    Args:\n        nums: List of non-negative integers.\n\n    Returns:\n        The length of the shortest subarray with the same degree.\n\n    Example:\n        >>> find_shortest_subarray_with_same_degree([1, 2, 2, 3, 1])\n        2\n        (The degree is 2, and the shortest subarray with degree 2 is [2, 2])\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([1, 2, 2, 3, 1]) == 2\n    assert candidate([1, 2, 2, 3, 1, 4, 2]) == 6\n    assert candidate([1, 2, 3, 4, 5]) == 1\n    assert candidate([2, 1, 1, 2, 1, 3, 3, 3, 1, 3]) == 5\n    assert candidate([1]) == 1\n\ndef test_check():\n    check(find_shortest_subarray_with_same_degree)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_shortest_subarray_with_same_degree(nums: List[int]) -> int:\n    \"\"\"\n    Function to find the length of the shortest subarray with the same degree as the original array.\n\n    Args:\n        nums: List of non-negative integers.\n\n    Returns:\n        The length of the shortest subarray with the same degree.\n\n    Example:\n        >>> find_shortest_subarray_with_same_degree([1, 2, 2, 3, 1])\n        2\n        (The degree is 2, and the shortest subarray with degree 2 is [2, 2])\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:25:52.693981+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_shortest_subarray_with_same_degree(nums: List[int]) -> int:\n    from collections import defaultdict\n\n    degree = 0\n    num_count = defaultdict(int)\n    num_index = {}\n\n    for i, num in enumerate(nums):\n        num_count[num] += 1\n        if num_count[num] > degree:\n            degree = num_count[num]\n        if num not in num_index:\n            num_index[num] = i\n\n    min_length = float('inf')\n    for num, count in num_count.items():\n        if count == degree:\n            min_length = min(min_length, i - num_index[num] + 1)\n\n    return min_length\n```",
+  "input_tokens": 177,
+  "output_tokens": 148,
+  "peak_allocated_gpu_mib": 29270.05126953125,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 5.14,
+  "code": "from typing import List\n\ndef find_shortest_subarray_with_same_degree(nums: List[int]) -> int:\n    from collections import defaultdict\n\n    degree = 0\n    num_count = defaultdict(int)\n    num_index = {}\n\n    for i, num in enumerate(nums):\n        num_count[num] += 1\n        if num_count[num] > degree:\n            degree = num_count[num]\n        if num not in num_index:\n            num_index[num] = i\n\n    min_length = float('inf')\n    for num, count in num_count.items():\n        if count == degree:\n            min_length = min(min_length, i - num_index[num] + 1)\n\n    return min_length\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

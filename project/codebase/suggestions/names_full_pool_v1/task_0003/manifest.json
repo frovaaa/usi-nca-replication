@@ -1,0 +1,10 @@
+{
+  "task_id": 3,
+  "source_sha256": "f3a9f9477d1cff1c641c46ccbc643202e68615ec65125da3b2932049e4c41917",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "0e17baa58a17f966e384ddcdd2ad59105342e28869d448a5d0757548705622ec",
+  "specification": "import re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    \"\"\"\n    Finds the first longest and the first shortest word in a given sentence.\n    A word is defined as a continuous sequence of letters (A-Z, a-z),\n    and words are separated by spaces and commas. Quotation marks and other\n    punctuation are not part of the words.\n\n    Examples:\n    >>> find_longest_and_shortest_word(\"The quick, brown fox jumps over a lazy dog\")\n    (\"quick\", \"a\")\n\n    >>> find_longest_and_shortest_word(\"Hello world, this is an example sentence\")\n    (\"sentence\", \"is\")\n    \"\"\"",
+  "code": "import re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    words = re.findall(r'\\b[a-zA-Z]+\\b', sentence)\n    longest_word = max(words, key=len)\n    shortest_word = min(words, key=len)\n    return longest_word, shortest_word\n",
+  "tests": "def check(candidate):\n    assert candidate(\"Fast cars, smooth drives\") == (\"smooth\", \"Fast\")\n    assert candidate(\"Sunshine brings happiness\") == (\"happiness\", \"brings\")\n    assert candidate(\"A\") == (\"A\", \"A\")  # Edge case: Only one word\n    assert candidate(\"Every cloud has a silver lining\") == (\"silver\", \"a\")\n\ndef test_check():\n    check(find_longest_and_shortest_word)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

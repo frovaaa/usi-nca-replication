@@ -1,0 +1,10 @@
+{
+  "task_id": 74,
+  "source_sha256": "50f406830ed2e0a681040e36ac7cd131d302a0e8ca231688156af720d2b7dcc4",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "8b520f888a61eacc58a3b32c9f43e81151671799ce09e3ef5909eea0d113b3d6",
+  "specification": "def day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\"",
+  "code": "from datetime import datetime\n\ndef day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\"\n    date_obj = datetime.strptime(date_string, \"%Y/%m/%d\")\n    return date_obj.timetuple().tm_yday\n",
+  "tests": "def check(candidate):\n    assert candidate(\"1985/1/20\") == 20\n    assert candidate(\"2006/3/12\") == 71\n    assert candidate(\"2000/3/1\") == 61  # Leap year test\n    assert candidate(\"2100/3/1\") == 60  # Non-leap year test (divisible by 100 but not 400)\n\ndef test_check():\n    check(day_of_year)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "df48068b1ead8e2b4e57",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_acute_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_acute_triangles += 2\n    return number_of_acute_triangles\n",
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "raw_status": "parsed",
+  "response_sha256": "6c2213ca5c7e81bd89ff5ae3aeac7183a07f2d857ba180a46d8e4d5cec1ccf72",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "Each valid acute triangle is counted twice, but the specification counts each selection of three edges once. For example, four unit edges produce 4 triangles, while this implementation returns 8. The implementation also ignores edges_count, so it should only consider the declared number of edges.",
+    "replacement": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_acute_triangles = 0\n    for a, b, c in combinations(edges[:edges_count], 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_acute_triangles += 1\n    return number_of_acute_triangles"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

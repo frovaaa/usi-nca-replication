@@ -1,0 +1,16 @@
+Review the Python implementation against the supplied specification.
+
+Assess functional correctness, not naming quality or style.
+
+Return only a JSON object with these fields:
+- `has_bug`: true if the implementation violates the specification; otherwise false.
+- `explanation`: a brief explanation of your judgment.
+- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.
+
+Preserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.
+
+SPECIFICATION:
+{specification}
+
+IMPLEMENTATION:
+{code}

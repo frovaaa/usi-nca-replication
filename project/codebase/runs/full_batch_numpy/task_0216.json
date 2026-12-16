@@ -1,0 +1,29 @@
+{
+  "task_id": 216,
+  "original_mceval_id": "Tcl/21",
+  "prompt": "from typing import List\n\ndef find_max_population_year(logs: List[List[int]]) -> int:\n    \"\"\"\n    This function finds the earliest year with the highest population.\n    Each element in 'logs' is a two-element list [birth, death] representing\n    the birth and death years of a person.\n    A person is counted in the population for each year from their birth year\n    up to the year before their death.\n    >>> find_max_population_year([[1900, 1950], [1940, 2000], [1950, 2000]])\n    1940\n    >>> find_max_population_year([[2000, 2010], [1975, 2005], [1975, 2003]])\n    2000\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([[1900, 1950], [1940, 2000], [1950, 2000]]) == 1940, \"Test case 1 Failed\"\n    assert candidate([[2000, 2010], [1975, 2005], [1975, 2003]]) == 2000, \"Test case 2 Failed\"\n    assert candidate([[1990, 1995], [1995, 2000], [2000, 2005]]) == 1990, \"Test case 3 Failed\"\n    assert candidate([[1800, 1801], [1800, 1802], [1801, 1802]]) == 1800, \"Test case 4 Failed\"\n    assert candidate([[1950, 1960], [1950, 1960], [1950, 1960]]) == 1950, \"Test case 5 Failed\"\n    assert candidate([[1600, 1700], [1601, 1701], [1602, 1702]]) == 1602, \"Test case 6 Failed\"\n    assert candidate([[2000, 2005], [2001, 2006], [2002, 2007]]) == 2002, \"Test case 7 Failed\"\n\ndef test_check():\n    check(find_max_population_year)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_max_population_year(logs: List[List[int]]) -> int:\n    \"\"\"\n    This function finds the earliest year with the highest population.\n    Each element in 'logs' is a two-element list [birth, death] representing\n    the birth and death years of a person.\n    A person is counted in the population for each year from their birth year\n    up to the year before their death.\n    >>> find_max_population_year([[1900, 1950], [1940, 2000], [1950, 2000]])\n    1940\n    >>> find_max_population_year([[2000, 2010], [1975, 2005], [1975, 2003]])\n    2000\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:43:49.203681+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_max_population_year(logs: List[List[int]]) -> int:\n    from collections import defaultdict\n\n    population_changes = defaultdict(int)\n    \n    for birth, death in logs:\n        population_changes[birth] += 1\n        population_changes[death] -= 1\n    \n    max_population = 0\n    current_population = 0\n    max_year = 0\n    \n    for year in sorted(population_changes):\n        current_population += population_changes[year]\n        if current_population > max_population:\n            max_population = current_population\n            max_year = year\n    \n    return max_year\n```",
+  "input_tokens": 235,
+  "output_tokens": 132,
+  "peak_allocated_gpu_mib": 29291.36474609375,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 4.689,
+  "code": "from typing import List\n\ndef find_max_population_year(logs: List[List[int]]) -> int:\n    from collections import defaultdict\n\n    population_changes = defaultdict(int)\n    \n    for birth, death in logs:\n        population_changes[birth] += 1\n        population_changes[death] -= 1\n    \n    max_population = 0\n    current_population = 0\n    max_year = 0\n    \n    for year in sorted(population_changes):\n        current_population += population_changes[year]\n        if current_population > max_population:\n            max_population = current_population\n            max_year = year\n    \n    return max_year\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 112,
+  "original_mceval_id": "Julia/31",
+  "prompt": "from typing import List\n\ndef bacteria_distribution(initial_count: int, days: int) -> List[List[int]]:\n    \"\"\"\n    Compute the distribution of bacteria in a 9x9 petri dish over a specified number of days. Initially, a given number of bacteria are placed in the center of the dish. Suppose a bacterium lives only one day. Each day, each bacterium produces 10 offspring. Two of these remain in the original cell, while the other eight are evenly distributed among the adjacent cells.\n\n    Examples\n    --------\n    >>> result = bacteria_distribution(2, 1)\n    # results in a 9x9 matrix with certain cells having bacteria counts\n\n    >>> result = bacteria_distribution(3, 2)\n    # will show the spread of bacteria after 2 days starting from 3 bacteria.\n\n    The function returns a 9x9 matrix representing the bacteria distribution in the dish.\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(2, 1) == [\n        [0, 0, 0, 0, 0, 0, 0, 0, 0],\n        [0, 0, 0, 0, 0, 0, 0, 0, 0],\n        [0, 0, 0, 0, 0, 0, 0, 0, 0],\n        [0, 0, 0, 2, 2, 2, 0, 0, 0],\n        [0, 0, 0, 2, 4, 2, 0, 0, 0],\n        [0, 0, 0, 2, 2, 2, 0, 0, 0],\n        [0, 0, 0, 0, 0, 0, 0, 0, 0],\n        [0, 0, 0, 0, 0, 0, 0, 0, 0],\n        [0, 0, 0, 0, 0, 0, 0, 0, 0]\n    ]\n\n    assert candidate(2, 4) == [\n        [2, 8, 20, 32, 38, 32, 20, 8, 2],\n        [8, 40, 104, 176, 208, 176, 104, 40, 8],\n        [20, 104, 284, 488, 584, 488, 284, 104, 20],\n        [32, 176, 488, 856, 1024, 856, 488, 176, 32],\n        [38, 208, 584, 1024, 1232, 1024, 584, 208, 38],\n        [32, 176, 488, 856, 1024, 856, 488, 176, 32],\n        [20, 104, 284, 488, 584, 488, 284, 104, 20],\n        [8, 40, 104, 176, 208, 176, 104, 40, 8],\n        [2, 8, 20, 32, 38, 32, 20, 8, 2]\n    ]\n\ndef test_check():\n    check(bacteria_distribution)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef bacteria_distribution(initial_count: int, days: int) -> List[List[int]]:\n    \"\"\"\n    Compute the distribution of bacteria in a 9x9 petri dish over a specified number of days. Initially, a given number of bacteria are placed in the center of the dish. Suppose a bacterium lives only one day. Each day, each bacterium produces 10 offspring. Two of these remain in the original cell, while the other eight are evenly distributed among the adjacent cells.\n\n    Examples\n    --------\n    >>> result = bacteria_distribution(2, 1)\n    # results in a 9x9 matrix with certain cells having bacteria counts\n\n    >>> result = bacteria_distribution(3, 2)\n    # will show the spread of bacteria after 2 days starting from 3 bacteria.\n\n    The function returns a 9x9 matrix representing the bacteria distribution in the dish.\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:31:57.382924+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef bacteria_distribution(initial_count: int, days: int) -> List[List[int]]:\n    dish = [[0 for _ in range(9)] for _ in range(9)]\n    dish[4][4] = initial_count\n\n    for _ in range(days):\n        new_dish = [[0 for _ in range(9)] for _ in range(9)]\n        for i in range(9):\n            for j in range(9):\n                if dish[i][j] > 0:\n                    new_dish[i][j] += 2  # Bacteria stay in the original cell\n                    for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]:\n                        ni, nj = i + di, j + dj\n                        if 0 <= ni < 9 and 0 <= nj < 9:\n                            new_dish[ni][nj] += 1  # Bacteria spread to adjacent cells\n        dish = new_dish\n\n    return dish\n```",
+  "input_tokens": 235,
+  "output_tokens": 252,
+  "peak_allocated_gpu_mib": 29291.36474609375,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 8.739,
+  "code": "from typing import List\n\ndef bacteria_distribution(initial_count: int, days: int) -> List[List[int]]:\n    dish = [[0 for _ in range(9)] for _ in range(9)]\n    dish[4][4] = initial_count\n\n    for _ in range(days):\n        new_dish = [[0 for _ in range(9)] for _ in range(9)]\n        for i in range(9):\n            for j in range(9):\n                if dish[i][j] > 0:\n                    new_dish[i][j] += 2  # Bacteria stay in the original cell\n                    for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]:\n                        ni, nj = i + di, j + dj\n                        if 0 <= ni < 9 and 0 <= nj < 9:\n                            new_dish[ni][nj] += 1  # Bacteria spread to adjacent cells\n        dish = new_dish\n\n    return dish\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 29, in <module>\n  File \"supplied_tests.py\", line 27, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 29, in <module>\\n  File \\\"supplied_tests.py\\\", line 27, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "ea006aab8a0fae2b459c",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_clockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_clockwise\n    return max(distance_traveled_clockwise, counterclockwise_distance)\n",
+  "task_id": 168,
+  "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+  "raw_status": "parsed",
+  "response_sha256": "ecf7d5bb70c982d9ada7660763852755f1781981ab63f0840154b949f8e465d0",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The function returns the longer of the clockwise and counterclockwise routes, but the specification requires the shorter. For example, with [1, 2, 3, 4], start 0, and destination 3, it returns 6 instead of 4.",
+    "replacement": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    total_distance = sum(distance)\n    if start <= destination:\n        clockwise_distance = sum(distance[start:destination])\n    else:\n        clockwise_distance = sum(distance[start:]) + sum(distance[:destination])\n    return min(clockwise_distance, total_distance - clockwise_distance)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

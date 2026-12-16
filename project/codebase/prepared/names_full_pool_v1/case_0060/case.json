@@ -1,0 +1,42 @@
+{
+  "task_id": 214,
+  "specification": "from typing import List, Tuple\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates the minimum absolute difference between the total sourness and total bitterness of a combination of ingredients. The total sourness is the product of the sourness of each ingredient used, and the total bitterness is the sum of the bitterness of each ingredient used. At least one ingredient must be used.\n\n    Parameters:\n    ingredients: A list of tuples, where each tuple contains the sourness and bitterness of an ingredient.\n\n    Returns:\n    The minimum absolute difference between total sourness and total bitterness.\n\n    Example:\n    >>> minimum_taste_difference([(3, 10)])\n    7\n\n    >>> minimum_taste_difference([(3, 8), (5, 8)])\n    1\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([(3, 10)]) == 7\n    assert candidate([(3, 8), (5, 8)]) == 1\n    assert candidate([(1, 2), (2, 3), (3, 4)]) == 1\n    assert candidate([(2, 4), (3, 6)]) == 2\n    assert candidate([(1, 3), (2, 5), (4, 1)]) == 0\n\ndef test_check():\n    check(minimum_taste_difference)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "swap_min_max",
+    "original": "min(min_diff, abs(sourness - bitterness))",
+    "replacement": "max(min_diff, abs(sourness - bitterness))"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = min(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    value_1 = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            value_1 = min(value_1, abs(sourness - bitterness))\n    return value_1\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    largest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            largest_taste_difference = min(largest_taste_difference, abs(sourness - bitterness))\n    return largest_taste_difference\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = max(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    value_1 = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            value_1 = max(value_1, abs(sourness - bitterness))\n    return value_1\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    largest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            largest_taste_difference = max(largest_taste_difference, abs(sourness - bitterness))\n    return largest_taste_difference\n"
+    }
+  ]
+}

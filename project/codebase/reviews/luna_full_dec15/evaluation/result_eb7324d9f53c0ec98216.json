@@ -1,0 +1,20 @@
+{
+  "trial_id": "eb7324d9f53c0ec98216",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "1b04cf00aeaae3b0affcddc6e3f5238f04a651ed76b7b35304e02f4eaf7b4ca7",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation generates every ordered selection of one or more tiles, then counts distinct resulting strings. This correctly handles repeated letters and matches the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

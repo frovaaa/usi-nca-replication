@@ -1,0 +1,20 @@
+{
+  "trial_id": "c61d60569f28df0c003d",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    total_sum = num1_value + num2_value\n    \n    if total_sum == 0:\n        return '0'\n    \n    result = ''\n    while total_sum > 0:\n        result = digits[total_sum % base] + result\n        total_sum //= base\n    \n    return result\n",
+  "task_id": 141,
+  "case_sha256": "443bead0edabee2e6785f7bfa211f3200edd64ca9000c1da85982398f688eef2",
+  "raw_status": "parsed",
+  "response_sha256": "af308db73c92fc042f7466755594232af6f1189ed9b04f7f8f0541b22de1268d",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

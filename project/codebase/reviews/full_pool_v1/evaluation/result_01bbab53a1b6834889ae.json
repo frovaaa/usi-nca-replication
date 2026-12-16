@@ -1,0 +1,20 @@
+{
+  "trial_id": "01bbab53a1b6834889ae",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef sum_of_xor_subarrays(A: List[int], n: int) -> int:\n    total_sum = 0\n    for i in range(n):\n        subarray_xor = 0\n        for j in range(i, n):\n            subarray_xor ^= A[j]\n            total_sum += subarray_xor\n    return total_sum\n",
+  "task_id": 222,
+  "case_sha256": "7ea47fe636957445a2cc328d6d4b6c8d189dc8afb90cf7978b2c2eb4204d4cc9",
+  "raw_status": "parsed",
+  "response_sha256": "71147345036083ea47efd8dadaeba38414aeae975b4619f043f314e29c3a1151",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation correctly calculates the sum of the XOR of all subarrays.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

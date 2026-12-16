@@ -1,0 +1,25 @@
+{
+  "trial_id": "fcf78730cee2ec01ff51",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef maximum_swap(num: int) -> int:\n    \"\"\"\n    Given a non-negative integer, you can swap at most one digit. Return the maximum value you can get.\n\n    :param num: A non-negative integer.\n    :return: The maximum value after at most one digit swap.\n\n    Examples:\n    >>> maximum_swap(2736) # Swap the digit 2 and the digit 7.\n    7236\n    >>> maximum_swap(9973) # No swap is needed.\n    9973\n    \n    Note:\n    The given number is in the range [0, 10^8].\n    \"\"\"\n\nIMPLEMENTATION:\ndef maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    first_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        first_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if first_index_of_max_digit[j] > i:\n                digits[i], digits[first_index_of_max_digit[j]] = digits[first_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n\n"
+    }
+  ],
+  "status": "parsed",
+  "timestamp_utc": "2026-11-20T02:47:42.581788+00:00",
+  "raw_response": "```json\n{\n  \"has_bug\": false,\n  \"explanation\": \"The implementation is functionally correct.\",\n  \"replacement\": null\n}\n```",
+  "input_tokens": 394,
+  "output_tokens": 33,
+  "peak_allocated_gpu_mib": 29354.91845703125,
+  "peak_reserved_gpu_mib": 29570.0,
+  "generation_seconds": 1.582,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 194,
+  "original_mceval_id": "Scheme/6",
+  "prompt": "def length_of_last_word(s: str) -> int:\n    \"\"\"\n    Returns the length of the last word in a string 's'.\n    A word is defined as a maximum substring consisting only of letters and not containing any space characters.\n    Examples:\n    >>> length_of_last_word(\"Hello World\")\n    5\n    >>> length_of_last_word(\" fly me to the moon \")\n    4\n    >>> length_of_last_word(\"luffy is still joyboy\")\n    6\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"Hello World\") == 5\n    assert candidate(\" fly me to the moon \") == 4\n    assert candidate(\"luffy is still joyboy\") == 6\n    assert candidate(\"single\") == 6\n    assert candidate(\" \") == 0\n    assert candidate(\"\") == 0\n\ndef test_check():\n    check(length_of_last_word)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef length_of_last_word(s: str) -> int:\n    \"\"\"\n    Returns the length of the last word in a string 's'.\n    A word is defined as a maximum substring consisting only of letters and not containing any space characters.\n    Examples:\n    >>> length_of_last_word(\"Hello World\")\n    5\n    >>> length_of_last_word(\" fly me to the moon \")\n    4\n    >>> length_of_last_word(\"luffy is still joyboy\")\n    6\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:16.703526+00:00",
+  "raw_response": "```python\ndef length_of_last_word(s: str) -> int:\n    s = s.strip()\n    words = s.split()\n    return len(words[-1]) if words else 0\n```",
+  "input_tokens": 149,
+  "output_tokens": 42,
+  "peak_allocated_gpu_mib": 29258.3984375,
+  "peak_reserved_gpu_mib": 29434.0,
+  "generation_seconds": 1.614,
+  "code": "def length_of_last_word(s: str) -> int:\n    s = s.strip()\n    words = s.split()\n    return len(words[-1]) if words else 0\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": 222,
+  "source_sha256": "e7aecc7596e05706b7056ccde913b886dcdf5f5c783f48cbc2e7589620ae5a8b",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "abe485d3538a9b1906b03e565d85a3c16f0e94e4d9af14e589096c7102dedc3a",
+  "specification": "def sum_of_xor_subarrays(A: list[int], n: int) -> int:\n    \"\"\"\n    Given a list A of integers, the task is to calculate the sum of the XOR\n    of all subarrays. A subarray is defined by a pair of indices (L, R) such\n    that 1 <= L <= R <= n, where n is the size of the list. The XOR sum of\n    a subarray is the result of XORing all elements from L to R. The final\n    result is the sum of the XOR sums for all possible subarrays.\n\n    Example cases:\n        >>> sum_of_xor_subarrays([1, 2, 3, 4, 5], 5)\n        39\n    \"\"\"",
+  "code": "from typing import List\n\ndef sum_of_xor_subarrays(A: List[int], n: int) -> int:\n    total_sum = 0\n    for i in range(n):\n        current_xor = 0\n        for j in range(i, n):\n            current_xor ^= A[j]\n            total_sum += current_xor\n    return total_sum\n",
+  "tests": "def check(candidate):\n    assert candidate([1, 2, 3, 4, 5], 5) == 39\n    assert candidate([1, 1, 1], 3) == 4\n    assert candidate([2, 3, 1], 3) == 9\n    assert candidate([4, 5, 7, 9], 4) == 74\n    assert candidate([0, 0, 0, 0], 4) == 0\n    assert candidate([8, 8, 8, 8, 8], 5) == 72\n    assert candidate([3, 6, 9, 12, 15], 5) == 125\n    assert candidate([10, 20, 30, 40, 50], 5) == 390\n    assert candidate([16, 16, 16, 16, 16, 16], 6) == 192\n    assert candidate([1, 3, 5, 7, 9, 11, 13], 7) == 192\n    assert candidate([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10) == 218\n\ndef test_check():\n    check(sum_of_xor_subarrays)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

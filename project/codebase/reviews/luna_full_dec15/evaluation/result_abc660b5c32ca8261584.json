@@ -1,0 +1,20 @@
+{
+  "trial_id": "abc660b5c32ca8261584",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef find_concatenated_substrings(s: str, words: List[str]) -> List[int]:\n    if not s or not words:\n        return []\n\n    word_length = len(words[0])\n    num_words = len(words)\n    total_length = word_length * num_words\n    word_count = Counter(words)\n    result = []\n\n    for i in range(len(s) - total_length + 1):\n        current_word_count = Counter()\n        for j in range(num_words):\n            word_index = i + j * word_length\n            word = s[word_index:word_index + word_length]\n            if word in word_count:\n                current_word_count[word] += 1\n                if current_word_count[word] > word_count[word]:\n                    break\n            else:\n                break\n        if current_word_count == word_count:\n            result.append(i)\n\n    return result\n",
+  "task_id": 144,
+  "case_sha256": "a0e16100ac1eb9673ade4da8583de46ee7d235d3455c3028e850b58a942190e3",
+  "raw_status": "parsed",
+  "response_sha256": "b16b0dffc3edfd4108f528b362fa714f02b775c2141cc49dc11bc4d9748ccf91",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "For nonempty words of equal length, the implementation checks each possible starting index, counts each fixed-length chunk, and accepts exactly those substrings whose word frequencies match the input list. It also returns an empty list when the string or word list is empty.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

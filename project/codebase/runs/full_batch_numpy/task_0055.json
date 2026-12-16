@@ -1,0 +1,29 @@
+{
+  "task_id": 55,
+  "original_mceval_id": "Emacs Lisp/13",
+  "prompt": "from typing import List\n\ndef flood_fill(image: List[List[int]], sr: int, sc: int, new_color: int) -> List[List[int]]:\n    \"\"\"\n    Function to perform flood fill on an image.\n\n    Args:\n        image: A 2D list of integers representing the image.\n        sr: Starting row index.\n        sc: Starting column index.\n        new_color: The new color to apply.\n\n    Returns:\n        The image after performing the flood fill.\n\n    Example:\n        >>> flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2)\n        [[2, 2, 2], [2, 2, 0], [2, 0, 1]]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2) == [[2, 2, 2], [2, 2, 0], [2, 0, 1]]\n    assert candidate([[0, 0, 0], [0, 0, 0]], 0, 0, 2) == [[2, 2, 2], [2, 2, 2]]\n    assert candidate([[0, 1, 2], [1, 1, 1], [0, 0, 0]], 1, 1, 3) == [[0, 3, 2], [3, 3, 3], [0, 0, 0]]\n\ndef test_check():\n    check(flood_fill)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef flood_fill(image: List[List[int]], sr: int, sc: int, new_color: int) -> List[List[int]]:\n    \"\"\"\n    Function to perform flood fill on an image.\n\n    Args:\n        image: A 2D list of integers representing the image.\n        sr: Starting row index.\n        sc: Starting column index.\n        new_color: The new color to apply.\n\n    Returns:\n        The image after performing the flood fill.\n\n    Example:\n        >>> flood_fill([[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2)\n        [[2, 2, 2], [2, 2, 0], [2, 0, 1]]\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:25:57.838320+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef flood_fill(image: List[List[int]], sr: int, sc: int, new_color: int) -> List[List[int]]:\n    rows, cols = len(image), len(image[0])\n    original_color = image[sr][sc]\n\n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or image[r][c] != original_color or image[r][c] == new_color:\n            return\n        image[r][c] = new_color\n        dfs(r + 1, c)\n        dfs(r - 1, c)\n        dfs(r, c + 1)\n        dfs(r, c - 1)\n\n    if original_color != new_color:\n        dfs(sr, sc)\n\n    return image\n```",
+  "input_tokens": 217,
+  "output_tokens": 172,
+  "peak_allocated_gpu_mib": 29285.48193359375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 6.043,
+  "code": "from typing import List\n\ndef flood_fill(image: List[List[int]], sr: int, sc: int, new_color: int) -> List[List[int]]:\n    rows, cols = len(image), len(image[0])\n    original_color = image[sr][sc]\n\n    def dfs(r, c):\n        if r < 0 or r >= rows or c < 0 or c >= cols or image[r][c] != original_color or image[r][c] == new_color:\n            return\n        image[r][c] = new_color\n        dfs(r + 1, c)\n        dfs(r - 1, c)\n        dfs(r, c + 1)\n        dfs(r, c - 1)\n\n    if original_color != new_color:\n        dfs(sr, sc)\n\n    return image\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

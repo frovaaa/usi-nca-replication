@@ -1,0 +1,20 @@
+{
+  "trial_id": "9c33fe859817e0a2f1f9",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    value_1 = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                value_1 += 1\n    return value_1\n",
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "raw_status": "parsed",
+  "response_sha256": "60644aef8789343cdfd3c68ce6f0817914d08c04ee8d35151e25949bf3b07c1e",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation correctly counts the number of acute-angled triangles that can be formed by selecting any 3 edges out of a given set of edges.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

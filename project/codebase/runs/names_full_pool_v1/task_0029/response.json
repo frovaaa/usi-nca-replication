@@ -1,0 +1,35 @@
+{
+  "task_id": 29,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nfrom typing import List\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom datetime import datetime\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"\n    date_obj = datetime.strptime(date_str, '%d %b %Y')\n    return [date_obj.day, date_obj.month, date_obj.year]\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:17:34.104181+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "7597a80c323ff641d0477a4d4bd858ad4378a9ab1bd4bf84b6680ad74d377b0b",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\nnull\n```",
+  "input_tokens": 322,
+  "output_tokens": 7,
+  "generation_seconds": 0.638,
+  "suggestion": null,
+  "json_fence_removed": true
+}

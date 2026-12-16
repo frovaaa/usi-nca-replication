@@ -1,0 +1,31 @@
+{
+  "task_id": 14,
+  "original_mceval_id": "C/41",
+  "prompt": "def count_balanced_subsequences(n: int, m: int, k: int) -> int:\n    \"\"\"\n    Given three integers n, m, and k, find the number of sequences consisting of n '(' and m ')', such that the longest balanced subsequence is of length 2 * k. The result should be calculated modulo 1,000,000,007 (10^9 + 7).\n\n    For example:\n        >>> count_balanced_subsequences(2, 2, 2)\n        2\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(2, 2, 2) == 2\n    assert candidate(3, 2, 3) == 0\n    assert candidate(3, 2, 1) == 4\n    assert candidate(4, 3, 2) == 14\n    assert candidate(5, 5, 2) == 35\n    assert candidate(6, 1, 1) == 6\n    assert candidate(1, 6, 1) == 6\n    assert candidate(7, 2, 2) == 27\n    assert candidate(8, 3, 3) == 110\n    assert candidate(10, 10, 5) == 10659\n    assert candidate(20, 20, 10) == 574221648\n    assert candidate(2000, 2000, 1000) == 854104531\n    assert candidate(2000, 1999, 1000) == 334874485\n    assert candidate(2000, 2000, 1999) == 259428024\n\ndef test_check():\n    check(count_balanced_subsequences)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_balanced_subsequences(n: int, m: int, k: int) -> int:\n    \"\"\"\n    Given three integers n, m, and k, find the number of sequences consisting of n '(' and m ')', such that the longest balanced subsequence is of length 2 * k. The result should be calculated modulo 1,000,000,007 (10^9 + 7).\n\n    For example:\n        >>> count_balanced_subsequences(2, 2, 2)\n        2\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:21:33.737936+00:00",
+  "raw_response": "```python\nfrom math import comb\n\nMOD = 1_000_000_007\n\ndef count_balanced_subsequences(n: int, m: int, k: int) -> int:\n    if k == 0:\n        return 1 if n == 0 and m == 0 else 0\n    if n < k or m < k:\n        return 0\n    \n    # Calculate the number of ways to choose k '(' from n and k ')' from m\n    ways_to_choose = comb(n, k) * comb(m, k) % MOD\n    \n    # Calculate the number of ways to arrange the remaining n-k '(' and m-k ')'\n    remaining_ways = comb(n - k, n - 2 * k) * comb(m - k, m - 2 * k) % MOD\n    \n    return (ways_to_choose * remaining_ways) % MOD\n```",
+  "input_tokens": 164,
+  "output_tokens": 192,
+  "peak_allocated_gpu_mib": 29265.34912109375,
+  "peak_reserved_gpu_mib": 29466.0,
+  "generation_seconds": 6.606,
+  "code": "from math import comb\n\nMOD = 1_000_000_007\n\ndef count_balanced_subsequences(n: int, m: int, k: int) -> int:\n    if k == 0:\n        return 1 if n == 0 and m == 0 else 0\n    if n < k or m < k:\n        return 0\n    \n    # Calculate the number of ways to choose k '(' from n and k ')' from m\n    ways_to_choose = comb(n, k) * comb(m, k) % MOD\n    \n    # Calculate the number of ways to arrange the remaining n-k '(' and m-k ')'\n    remaining_ways = comb(n - k, n - 2 * k) * comb(m - k, m - 2 * k) % MOD\n    \n    return (ways_to_choose * remaining_ways) % MOD\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 20, in <module>\n  File \"supplied_tests.py\", line 18, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 15, in count_balanced_subsequences\nValueError: k must be a non-negative integer\n",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"ValueError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 20, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 15, in count_balanced_subsequences\\nValueError: k must be a non-negative integer\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

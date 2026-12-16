@@ -1,0 +1,29 @@
+{
+  "task_id": 189,
+  "original_mceval_id": "Rust/42",
+  "prompt": "from typing import List\n\ndef max_prime_factor_in_list(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the number with the largest prime factor in a given list of numbers.\n\n    The function iterates through each number in the list and calculates its largest prime factor. \n    It then compares these factors to find the number with the largest prime factor.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The number from the list that has the largest prime factor.\n\n    Examples:\n    >>> max_prime_factor_in_list([36, 38, 40, 42])\n    38\n    >>> max_prime_factor_in_list([10, 15, 21, 22])\n    22\n    >>> max_prime_factor_in_list([7, 11, 13, 19])\n    19\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([36, 38, 40, 42]) == 38\n    assert candidate([10, 15, 21, 22]) == 22\n    assert candidate([7, 11, 13, 19]) == 19\n    assert candidate([2, 3, 5, 7]) == 7\n\ndef test_check():\n    check(max_prime_factor_in_list)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef max_prime_factor_in_list(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the number with the largest prime factor in a given list of numbers.\n\n    The function iterates through each number in the list and calculates its largest prime factor. \n    It then compares these factors to find the number with the largest prime factor.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The number from the list that has the largest prime factor.\n\n    Examples:\n    >>> max_prime_factor_in_list([36, 38, 40, 42])\n    38\n    >>> max_prime_factor_in_list([10, 15, 21, 22])\n    22\n    >>> max_prime_factor_in_list([7, 11, 13, 19])\n    19\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:31.913532+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef max_prime_factor_in_list(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the number with the largest prime factor in a given list of numbers.\n\n    The function iterates through each number in the list and calculates its largest prime factor. \n    It then compares these factors to find the number with the largest prime factor.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The number from the list that has the largest prime factor.\n\n    Examples:\n    >>> max_prime_factor_in_list([36, 38, 40, 42])\n    38\n    >>> max_prime_factor_in_list([10, 15, 21, 22])\n    22\n    >>> max_prime_factor_in_list([7, 11, 13, 19])\n    19\n    \"\"\"\n    def largest_prime_factor(n: int) -> int:\n        largest_factor = -1\n        while n % 2 == 0:\n            largest_factor = 2\n            n //= 2\n        factor = 3\n        while factor * factor <= n:\n            while n % factor == 0:\n                largest_factor = factor\n                n //= factor\n            factor += 2\n        if n > 2:\n            largest_factor = n\n        return largest_factor\n\n    max_factor = 0\n    max_number = 0\n    for number in numbers:\n        current_factor = largest_prime_factor(number)\n        if current_factor > max_factor:\n            max_factor = current_factor\n            max_number = number\n    return max_number\n```",
+  "input_tokens": 236,
+  "output_tokens": 349,
+  "peak_allocated_gpu_mib": 29294.58447265625,
+  "peak_reserved_gpu_mib": 29502.0,
+  "generation_seconds": 12.054,
+  "code": "from typing import List\n\ndef max_prime_factor_in_list(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the number with the largest prime factor in a given list of numbers.\n\n    The function iterates through each number in the list and calculates its largest prime factor. \n    It then compares these factors to find the number with the largest prime factor.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The number from the list that has the largest prime factor.\n\n    Examples:\n    >>> max_prime_factor_in_list([36, 38, 40, 42])\n    38\n    >>> max_prime_factor_in_list([10, 15, 21, 22])\n    22\n    >>> max_prime_factor_in_list([7, 11, 13, 19])\n    19\n    \"\"\"\n    def largest_prime_factor(n: int) -> int:\n        largest_factor = -1\n        while n % 2 == 0:\n            largest_factor = 2\n            n //= 2\n        factor = 3\n        while factor * factor <= n:\n            while n % factor == 0:\n                largest_factor = factor\n                n //= factor\n            factor += 2\n        if n > 2:\n            largest_factor = n\n        return largest_factor\n\n    max_factor = 0\n    max_number = 0\n    for number in numbers:\n        current_factor = largest_prime_factor(number)\n        if current_factor > max_factor:\n            max_factor = current_factor\n            max_number = number\n    return max_number\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": 12,
+  "source_sha256": "a292bc284d24fcb77259aadfe0b5d00eddb4cbb2996d04c21c171e82671b6562",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "cbe5991e0d78f2fda5d92acffe61eabe4383a939e8cd59c7d801fe22af07a837",
+  "specification": "def count_acute_triangles(edges_count: int, *edges: int) -> int:\n    \"\"\"\n    Count the number of acute-angled triangles that can be formed by selecting any 3 edges out of a given set of edges.\n    \n    Args:\n        edges_count: The number of edges passed.\n        *edges: An arbitrary number of integer arguments representing the lengths of the edges.\n    \n    Returns:\n        int: The count of distinct acute-angled triangles that can be formed.\n    \n    Examples:\n        >>> count_acute_triangles(4, 1, 1, 1, 1)\n        4\n    \"\"\"",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    acute_count = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                acute_count += 1\n    return acute_count\n",
+  "tests": "def check(candidate):\n    assert candidate(4, 1, 1, 1, 1) == 4\n    assert candidate(3, 1, 2, 3) == 0\n    # Additional tests to ensure correctness\n    assert candidate(5, 3, 4, 5, 7, 10) == 0\n    assert candidate(6, 6, 8, 10, 5, 5, 5) == 4\n\ndef test_check():\n    check(count_acute_triangles)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "7ca015e37fc5b327c8da",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        smallest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, smallest_fish_weight + second_lightest)\n    return weights[0]\n",
+  "task_id": 178,
+  "case_sha256": "7f29ac24019366584b73563cd0e90f741a4d1a0942d34f2e02d3e3d5887c2eea",
+  "raw_status": "parsed",
+  "response_sha256": "5e861642c44f907e4cc80eeddfe0438f70e35a09e08c4849e0790e97057dcdb3",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation assumes there are at least two fish for every round. If fewer than two remain, heappop raises IndexError instead of returning the lightest weight. It also modifies the caller's weights list via heapify. The specification describes the final lightest fish and does not require mutating the input; a copy should be used, and rounds with fewer than two fish cannot combine further.",
+    "replacement": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    fish = list(weights)\n    if not fish:\n        raise ValueError(\"weights must contain at least one fish\")\n    heapq.heapify(fish)\n    for _ in range(m):\n        if len(fish) < 2:\n            break\n        smallest_fish_weight = heapq.heappop(fish)\n        second_lightest = heapq.heappop(fish)\n        heapq.heappush(fish, smallest_fish_weight + second_lightest)\n    return fish[0]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "All tests passed!\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

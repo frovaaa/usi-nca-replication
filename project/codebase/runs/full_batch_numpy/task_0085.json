@@ -1,0 +1,31 @@
+{
+  "task_id": 85,
+  "original_mceval_id": "Groovy/31",
+  "prompt": "from typing import List\n\ndef traverse_diagonally(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Traverse a given matrix in a diagonal order and return the elements in a list.\n    >>> traverse_diagonally([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n    [1, 2, 4, 7, 5, 3, 6, 8, 9]\n    >>> traverse_diagonally([[1, 2], [3, 4]])\n    [1, 2, 3, 4]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [1, 2, 4, 7, 5, 3, 6, 8, 9]\n    assert candidate([[1, 2], [3, 4]]) == [1, 2, 3, 4]\n    assert candidate([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]) == [1, 2, 5, 9, 6, 3, 4, 7, 10, 11, 8, 12]\n    assert candidate([[1, 2, 3, 4, 5]]) == [1, 2, 3, 4, 5]\n    assert candidate([[1], [2], [3], [4], [5]]) == [1, 2, 3, 4, 5]\n\ndef test_check():\n    check(traverse_diagonally)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef traverse_diagonally(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Traverse a given matrix in a diagonal order and return the elements in a list.\n    >>> traverse_diagonally([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\n    [1, 2, 4, 7, 5, 3, 6, 8, 9]\n    >>> traverse_diagonally([[1, 2], [3, 4]])\n    [1, 2, 3, 4]\n    \"\"\"\n"
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:29:02.096287+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef traverse_diagonally(matrix: List[List[int]]) -> List[int]:\n    if not matrix or not matrix[0]:\n        return []\n    \n    rows, cols = len(matrix), len(matrix[0])\n    result = []\n    \n    for d in range(rows + cols - 1):\n        if d % 2 == 0:\n            for i in range(min(d, rows - 1), -1, -1):\n                result.append(matrix[i][d - i])\n        else:\n            for i in range(max(0, d - cols + 1), min(rows, d + 1)):\n                result.append(matrix[i][d - i])\n    \n    return result\n```",
+  "input_tokens": 180,
+  "output_tokens": 150,
+  "peak_allocated_gpu_mib": 29274.2509765625,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 5.234,
+  "code": "from typing import List\n\ndef traverse_diagonally(matrix: List[List[int]]) -> List[int]:\n    if not matrix or not matrix[0]:\n        return []\n    \n    rows, cols = len(matrix), len(matrix[0])\n    result = []\n    \n    for d in range(rows + cols - 1):\n        if d % 2 == 0:\n            for i in range(min(d, rows - 1), -1, -1):\n                result.append(matrix[i][d - i])\n        else:\n            for i in range(max(0, d - cols + 1), min(rows, d + 1)):\n                result.append(matrix[i][d - i])\n    \n    return result\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 13, in traverse_diagonally\nIndexError: list index out of range\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"IndexError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 13, in traverse_diagonally\\nIndexError: list index out of range\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

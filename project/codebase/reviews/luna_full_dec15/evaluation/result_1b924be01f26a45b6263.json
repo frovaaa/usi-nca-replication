@@ -1,0 +1,25 @@
+{
+  "trial_id": "1b924be01f26a45b6263",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            number_of_times_first_cow_wins = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    number_of_times_first_cow_wins += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if number_of_times_first_cow_wins == k or lower == k:\n                consistent_pairs += 2\n\n    return consistent_pairs\n",
+  "task_id": 218,
+  "case_sha256": "81c6fba55789a91bc3b1873ec522bf3041c7673f02cf68669a7bad6155052467",
+  "raw_status": "parsed",
+  "response_sha256": "8eeb2f4959959c81f04321f27e4fafd15e55de3d2603ed5de48cb4ffa1d042ef",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation counts each consistent pair twice by adding 2, but the specification counts pairs, so each qualifying pair should contribute 1. For the example, it returns 4 instead of 2.",
+    "replacement": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            first_always_higher = True\n            second_always_higher = True\n            for session in range(k):\n                if rankings[session][i] >= rankings[session][j]:\n                    first_always_higher = False\n                if rankings[session][i] <= rankings[session][j]:\n                    second_always_higher = False\n            if first_always_higher or second_always_higher:\n                consistent_pairs += 1\n\n    return consistent_pairs"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "Test case 1 - Passed\nTest case 2 - Passed\nTest case 3 - Passed\nTest case 4 - Passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

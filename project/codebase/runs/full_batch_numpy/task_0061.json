@@ -1,0 +1,29 @@
+{
+  "task_id": 61,
+  "original_mceval_id": "Erlang/20",
+  "prompt": "def get_prime(n: int) -> int:\n    \"\"\"\n    This function calculates the number of prime numbers from 1 up to a given number n (excluding n).\n    A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\n    The function takes an integer n and returns the number of prime numbers from 1 to n.\n\n    Examples:\n    >>> get_prime(10)\n    4\n    >>> get_prime(20)\n    8\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(2) == 0\n    assert candidate(3) == 1\n    assert candidate(10) == 4\n    assert candidate(20) == 8\n\ndef test_check():\n    check(get_prime)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef get_prime(n: int) -> int:\n    \"\"\"\n    This function calculates the number of prime numbers from 1 up to a given number n (excluding n).\n    A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself.\n    The function takes an integer n and returns the number of prime numbers from 1 to n.\n\n    Examples:\n    >>> get_prime(10)\n    4\n    >>> get_prime(20)\n    8\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:36.571889+00:00",
+  "raw_response": "```python\ndef get_prime(n: int) -> int:\n    def is_prime(num):\n        if num <= 1:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    return sum(is_prime(i) for i in range(2, n))\n```",
+  "input_tokens": 155,
+  "output_tokens": 84,
+  "peak_allocated_gpu_mib": 29262.9677734375,
+  "peak_reserved_gpu_mib": 29440.0,
+  "generation_seconds": 3.018,
+  "code": "def get_prime(n: int) -> int:\n    def is_prime(num):\n        if num <= 1:\n            return False\n        for i in range(2, int(num**0.5) + 1):\n            if num % i == 0:\n                return False\n        return True\n\n    return sum(is_prime(i) for i in range(2, n))\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.181,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

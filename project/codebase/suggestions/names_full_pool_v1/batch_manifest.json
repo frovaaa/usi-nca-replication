@@ -1,0 +1,26 @@
+{
+  "pool_size": 129,
+  "prepared_requests": 67,
+  "skips": {
+    "No eligible local variables": 7,
+    "Nested scopes, local imports or dynamic bindings unsupported": 50,
+    "Initial support requires one function and imports/docstrings only": 5
+  },
+  "known_oracle_issues": [
+    {
+      "task_id": 42,
+      "experimental_use": "exclude unless specification/test contradiction resolved",
+      "screening": {
+        "task_id": 42,
+        "status": "skipped",
+        "reason": "Nested scopes, local imports or dynamic bindings unsupported"
+      }
+    }
+  ],
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "collector_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+  "builder_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "repeated_preparation_policy": "Fresh full-pool preparation under one current policy, including prior development tasks. Preserve older runs; no independent-review-sample claim.",
+  "run_status": "prepared_not_run"
+}

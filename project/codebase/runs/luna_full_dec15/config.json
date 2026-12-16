@@ -1,0 +1,15 @@
+{
+  "request_sha256": "336b0af3b1b6ab2687e9a6af21235539e934e90a623d3d62a405724a0adaa5c1",
+  "script_sha256": "99039de3b356fef4f52c741ac54753cf50ca075fd681fccddec96c08d86fd4e5",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "max_output_tokens": 1024,
+  "service_tier": "default",
+  "retry_count": 0,
+  "budget_usd": 1,
+  "budget_reservation_usd": 0.060888960000000006,
+  "pilot_collector_sha256": "291b2914be5b9de9890148b2323446fe9d866c7fbf9335b5996d4b13ea9f92bc",
+  "pilot_request_sha256": "4fbb4b2620a7cdf2c39249feffc911e5af49ff1e479006c63f97e45b74c1f988",
+  "reuse_count": 36,
+  "incremental_budget_reservation_usd": 0.4059264
+}

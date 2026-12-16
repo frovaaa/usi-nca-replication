@@ -1,0 +1,31 @@
+{
+  "task_id": 114,
+  "original_mceval_id": "Julia/33",
+  "prompt": "from typing import List\n\ndef fill_snake_matrix(n: int) -> List[List[int]]:\n    \"\"\"\n    Generate a snake-filled array of size n x n.\n\n    Given a positive integer n, create an n x n matrix and fill it in a snake-like pattern.\n    Starting from the top-left corner, populate the array with integers from 1 to n^2 in a zigzag manner.\n    - Fill the odd-numbered diagonals (left-bottom to right-top) from left to right.\n    - Fill the even-numbered diagonals (right-top to left-bottom) from top to bottom.\n\n    Example:\n    >>> fill_snake_matrix(4)\n    [[ 1,  2,  6,  7],\n     [ 3,  5,  8, 13],\n     [ 4,  9, 12, 14],\n     [10, 11, 15, 16]]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(4) == [\n        [1, 2, 6, 7],\n        [3, 5, 8, 13],\n        [4, 9, 12, 14],\n        [10, 11, 15, 16]\n    ]\n    assert candidate(3) == [\n        [1, 2, 6],\n        [3, 5, 7],\n        [4, 8, 9]\n    ]\n    assert candidate(1) == [\n        [1]\n    ]\n\ndef test_check():\n    check(fill_snake_matrix)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef fill_snake_matrix(n: int) -> List[List[int]]:\n    \"\"\"\n    Generate a snake-filled array of size n x n.\n\n    Given a positive integer n, create an n x n matrix and fill it in a snake-like pattern.\n    Starting from the top-left corner, populate the array with integers from 1 to n^2 in a zigzag manner.\n    - Fill the odd-numbered diagonals (left-bottom to right-top) from left to right.\n    - Fill the even-numbered diagonals (right-top to left-bottom) from top to bottom.\n\n    Example:\n    >>> fill_snake_matrix(4)\n    [[ 1,  2,  6,  7],\n     [ 3,  5,  8, 13],\n     [ 4,  9, 12, 14],\n     [10, 11, 15, 16]]\n    \"\"\"\n"
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:32:12.156532+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef fill_snake_matrix(n: int) -> List[List[int]]:\n    matrix = [[0] * n for _ in range(n)]\n    num = 1\n    for d in range(2 * n - 1):\n        if d % 2 == 0:\n            row, col = d, 0\n            while row >= 0 and col < n:\n                matrix[row][col] = num\n                num += 1\n                row -= 1\n                col += 1\n        else:\n            row, col = 0, d\n            while row < n and col >= 0:\n                matrix[row][col] = num\n                num += 1\n                row += 1\n                col -= 1\n    return matrix\n```",
+  "input_tokens": 252,
+  "output_tokens": 170,
+  "peak_allocated_gpu_mib": 29297.8876953125,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 5.971,
+  "code": "from typing import List\n\ndef fill_snake_matrix(n: int) -> List[List[int]]:\n    matrix = [[0] * n for _ in range(n)]\n    num = 1\n    for d in range(2 * n - 1):\n        if d % 2 == 0:\n            row, col = d, 0\n            while row >= 0 and col < n:\n                matrix[row][col] = num\n                num += 1\n                row -= 1\n                col += 1\n        else:\n            row, col = 0, d\n            while row < n and col >= 0:\n                matrix[row][col] = num\n                num += 1\n                row += 1\n                col -= 1\n    return matrix\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "IndexError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 20, in <module>\n  File \"supplied_tests.py\", line 18, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 10, in fill_snake_matrix\nIndexError: list index out of range\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"IndexError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 20, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 10, in fill_snake_matrix\\nIndexError: list index out of range\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

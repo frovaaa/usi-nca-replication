@@ -1,0 +1,31 @@
+{
+  "task_id": 77,
+  "original_mceval_id": "Fortran/40",
+  "prompt": "def calculate(expression: str) -> str:\n    \"\"\"\n    This function performs basic arithmetic operations - addition, subtraction, multiplication, division, and modulo - on two integers.\n    It takes a single string argument representing the arithmetic expression, which must be in the format: \"operand1 operator operand2\".\n    Valid operators are '+', '-', '*', '/', and '%'. The operands should be integers.\n\n    Arguments:\n    - expression: A string containing the arithmetic expression.\n\n    Returns:\n    - The result of the arithmetic operation as a string. If the operator is invalid or division by zero occurs, it returns \"Error\".\n\n    Examples:\n    >>> calculate(\"3+5\")\n    '8'\n    >>> calculate(\"10%3\")\n    '1'\n    >>> calculate(\"10/0\")\n    'Error'\n    >>> calculate(\"10a3\")\n    'Error'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"3+5\") == \"8\"\n    assert candidate(\"10-3\") == \"7\"\n    assert candidate(\"10%3\") == \"1\"\n    assert candidate(\"10/0\") == \"Error\"\n    assert candidate(\"5*2\") == \"10\"\n    assert candidate(\"10-3\") == \"7\"\n    assert candidate(\"10a3\") == \"Error\"\n    assert candidate(\"9/3\") == \"3\"\n    assert candidate(\"123+456\") == \"579\"\n    assert candidate(\"789-32\") == \"757\"\n    assert candidate(\"27*8\") == \"216\"\n    assert candidate(\"144/12\") == \"12\"\n\ndef test_check():\n    check(calculate)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate(expression: str) -> str:\n    \"\"\"\n    This function performs basic arithmetic operations - addition, subtraction, multiplication, division, and modulo - on two integers.\n    It takes a single string argument representing the arithmetic expression, which must be in the format: \"operand1 operator operand2\".\n    Valid operators are '+', '-', '*', '/', and '%'. The operands should be integers.\n\n    Arguments:\n    - expression: A string containing the arithmetic expression.\n\n    Returns:\n    - The result of the arithmetic operation as a string. If the operator is invalid or division by zero occurs, it returns \"Error\".\n\n    Examples:\n    >>> calculate(\"3+5\")\n    '8'\n    >>> calculate(\"10%3\")\n    '1'\n    >>> calculate(\"10/0\")\n    'Error'\n    >>> calculate(\"10a3\")\n    'Error'\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:28:13.634644+00:00",
+  "raw_response": "```python\ndef calculate(expression: str) -> str:\n    try:\n        operand1, operator, operand2 = expression.split()\n        operand1, operand2 = int(operand1), int(operand2)\n        if operator == '+':\n            return str(operand1 + operand2)\n        elif operator == '-':\n            return str(operand1 - operand2)\n        elif operator == '*':\n            return str(operand1 * operand2)\n        elif operator == '/':\n            if operand2 == 0:\n                return 'Error'\n            return str(operand1 / operand2)\n        elif operator == '%':\n            if operand2 == 0:\n                return 'Error'\n            return str(operand1 % operand2)\n        else:\n            return 'Error'\n    except (ValueError, ZeroDivisionError):\n        return 'Error'\n```",
+  "input_tokens": 226,
+  "output_tokens": 175,
+  "peak_allocated_gpu_mib": 29287.91259765625,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 6.123,
+  "code": "def calculate(expression: str) -> str:\n    try:\n        operand1, operator, operand2 = expression.split()\n        operand1, operand2 = int(operand1), int(operand2)\n        if operator == '+':\n            return str(operand1 + operand2)\n        elif operator == '-':\n            return str(operand1 - operand2)\n        elif operator == '*':\n            return str(operand1 * operand2)\n        elif operator == '/':\n            if operand2 == 0:\n                return 'Error'\n            return str(operand1 / operand2)\n        elif operator == '%':\n            if operand2 == 0:\n                return 'Error'\n            return str(operand1 % operand2)\n        else:\n            return 'Error'\n    except (ValueError, ZeroDivisionError):\n        return 'Error'\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 18, in <module>\n  File \"supplied_tests.py\", line 16, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in <module>\\n  File \\\"supplied_tests.py\\\", line 16, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

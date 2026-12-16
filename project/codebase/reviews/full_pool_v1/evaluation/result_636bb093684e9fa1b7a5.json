@@ -1,0 +1,25 @@
+{
+  "trial_id": "636bb093684e9fa1b7a5",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n    \n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n    \n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n    \n    remaining_sum = num1_value + num2_value\n    \n    if remaining_sum != 0:\n        return '0'\n    \n    result = ''\n    while remaining_sum > 0:\n        result = digits[remaining_sum % base] + result\n        remaining_sum //= base\n    \n    return result\n",
+  "task_id": 141,
+  "case_sha256": "443bead0edabee2e6785f7bfa211f3200edd64ca9000c1da85982398f688eef2",
+  "raw_status": "parsed",
+  "response_sha256": "a9fbad882d06d128aa9103ae7dd1832f585e60ab0f74c7dcd6f79f41ac93feae",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation returns '0' when the sum of num1 and num2 is not zero, which is incorrect. It should return the sum in the specified base.",
+    "replacement": "import string\n\ndef base_addition(base: int, num1: str, num2: str) -> str:\n    digits = string.digits + string.ascii_uppercase\n    num1_value = 0\n    num2_value = 0\n\n    for digit in num1:\n        num1_value = num1_value * base + digits.index(digit)\n\n    for digit in num2:\n        num2_value = num2_value * base + digits.index(digit)\n\n    remaining_sum = num1_value + num2_value\n\n    if remaining_sum == 0:\n        return '0'\n\n    result = ''\n    while remaining_sum > 0:\n        result = digits[remaining_sum % base] + result\n        remaining_sum //= base\n\n    return result"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.174,
+    "stdout": "All tests passed!\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

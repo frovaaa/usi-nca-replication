@@ -1,0 +1,10 @@
+{
+  "task_id": 122,
+  "source_sha256": "a94cb3e3e88d75017027b0dd2a9d702ca04fd088fe6f68a43bb8a2ced9401199",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "b64d017c9f241993710f3a1ce8d90a9218ba69635bc321830d882a3af1da5ad6",
+  "specification": "from datetime import date\n\ndef days_between_dates(start_year: int, start_month: int, start_day: int, end_year: int, end_month: int, end_day: int) -> int:\n    \"\"\"\n    Calculates the number of days between two given dates.\n    The dates are provided as year, month, and day.\n    Accounts for leap years in the calculation.\n\n    Example:\n    >>> days_between_dates(2008, 1, 1, 2009, 1, 1)\n    366\n    >>> days_between_dates(2010, 1, 1, 2010, 1, 3)\n    2\n    \"\"\"\n",
+  "code": "from datetime import date\n\ndef days_between_dates(start_year: int, start_month: int, start_day: int, end_year: int, end_month: int, end_day: int) -> int:\n    \"\"\"\n    Calculates the number of days between two given dates.\n    The dates are provided as year, month, and day.\n    Accounts for leap years in the calculation.\n\n    Example:\n    >>> days_between_dates(2008, 1, 1, 2009, 1, 1)\n    366\n    >>> days_between_dates(2010, 1, 1, 2010, 1, 3)\n    2\n    \"\"\"\n    start_date = date(start_year, start_month, start_day)\n    end_date = date(end_year, end_month, end_day)\n    return (end_date - start_date).days\n",
+  "tests": "def check(candidate):\n    assert candidate(2008, 1, 1, 2009, 1, 1) == 366\n    assert candidate(2010, 1, 1, 2010, 1, 3) == 2\n    assert candidate(2020, 5, 15, 2020, 5, 20) == 5\n    assert candidate(2019, 12, 31, 2020, 1, 1) == 1\n\ndef test_check():\n    check(days_between_dates)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

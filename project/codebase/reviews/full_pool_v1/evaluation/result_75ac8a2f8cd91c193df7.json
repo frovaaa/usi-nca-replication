@@ -1,0 +1,25 @@
+{
+  "trial_id": "75ac8a2f8cd91c193df7",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n",
+  "task_id": 211,
+  "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+  "raw_status": "parsed",
+  "response_sha256": "780ffc67cfbfeff72f020c5ce7dec80bca36667d9855d8ad925d59c1c52aa5b8",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly handle the arithmetic progression and the logic for finding the missing number is flawed.",
+    "replacement": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    diff = (numbers[2] - numbers[0]) // 2\n    if numbers[1] - numbers[0] == diff:\n        return numbers[0] - diff\n    elif numbers[2] - numbers[1] == diff:\n        return numbers[2] + diff\n    else:\n        return numbers[1] + diff"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.173,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

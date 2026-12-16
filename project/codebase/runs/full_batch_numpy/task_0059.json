@@ -1,0 +1,29 @@
+{
+  "task_id": 59,
+  "original_mceval_id": "Emacs Lisp/36",
+  "prompt": "import itertools\nfrom typing import List\n\ndef mars_finger_permutation(n: int, m: int, current_permutation: List[int]) -> List[int]:\n    \"\"\"\n    This function calculates the new arrangement of a Martian's fingers, \n    given the current permutation, the number of fingers, and a small integer to add. \n    Martians use a unique counting method with their fingers, where each permutation \n    of fingers represents a different number. The function finds the permutation that\n    represents the number obtained by adding the given small integer to the number \n    represented by the current permutation.\n\n    Example:\n    >>> mars_finger_permutation(5, 3, [1, 2, 3, 4, 5])\n    [1, 2, 4, 5, 3]\n    >>> mars_finger_permutation(3, 2, [1, 2, 3])\n    [1, 3, 2]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(5, 3, [1, 2, 3, 4, 5]) == [1, 2, 4, 5, 3]\n    assert candidate(3, 2, [1, 2, 3]) == [2, 1, 3]\n    assert candidate(4, 5, [1, 2, 3, 4]) == [1, 4, 3, 2]\n    assert candidate(6, 10, [1, 2, 3, 4, 5, 6]) == [1, 2, 4, 6, 3, 5]\n\ndef test_check():\n    check(mars_finger_permutation)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport itertools\nfrom typing import List\n\ndef mars_finger_permutation(n: int, m: int, current_permutation: List[int]) -> List[int]:\n    \"\"\"\n    This function calculates the new arrangement of a Martian's fingers, \n    given the current permutation, the number of fingers, and a small integer to add. \n    Martians use a unique counting method with their fingers, where each permutation \n    of fingers represents a different number. The function finds the permutation that\n    represents the number obtained by adding the given small integer to the number \n    represented by the current permutation.\n\n    Example:\n    >>> mars_finger_permutation(5, 3, [1, 2, 3, 4, 5])\n    [1, 2, 4, 5, 3]\n    >>> mars_finger_permutation(3, 2, [1, 2, 3])\n    [1, 3, 2]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:19.573657+00:00",
+  "raw_response": "```python\nimport itertools\nfrom typing import List\n\ndef mars_finger_permutation(n: int, m: int, current_permutation: List[int]) -> List[int]:\n    \"\"\"\n    This function calculates the new arrangement of a Martian's fingers, \n    given the current permutation, the number of fingers, and a small integer to add. \n    Martians use a unique counting method with their fingers, where each permutation \n    of fingers represents a different number. The function finds the permutation that\n    represents the number obtained by adding the given small integer to the number \n    represented by the current permutation.\n\n    Example:\n    >>> mars_finger_permutation(5, 3, [1, 2, 3, 4, 5])\n    [1, 2, 4, 5, 3]\n    >>> mars_finger_permutation(3, 2, [1, 2, 3])\n    [1, 3, 2]\n    \"\"\"\n    # Generate all possible permutations of the given number of fingers\n    all_permutations = list(itertools.permutations(range(1, n + 1)))\n    \n    # Convert the current permutation to a tuple for comparison\n    current_permutation_tuple = tuple(current_permutation)\n    \n    # Find the index of the current permutation in the list of all permutations\n    current_index = all_permutations.index(current_permutation_tuple)\n    \n    # Calculate the new index by adding the given small integer\n    new_index = (current_index + m) % len(all_permutations)\n    \n    # Return the new permutation as a list\n    return list(all_permutations[new_index])\n```",
+  "input_tokens": 249,
+  "output_tokens": 343,
+  "peak_allocated_gpu_mib": 29296.748046875,
+  "peak_reserved_gpu_mib": 29502.0,
+  "generation_seconds": 11.866,
+  "code": "import itertools\nfrom typing import List\n\ndef mars_finger_permutation(n: int, m: int, current_permutation: List[int]) -> List[int]:\n    \"\"\"\n    This function calculates the new arrangement of a Martian's fingers, \n    given the current permutation, the number of fingers, and a small integer to add. \n    Martians use a unique counting method with their fingers, where each permutation \n    of fingers represents a different number. The function finds the permutation that\n    represents the number obtained by adding the given small integer to the number \n    represented by the current permutation.\n\n    Example:\n    >>> mars_finger_permutation(5, 3, [1, 2, 3, 4, 5])\n    [1, 2, 4, 5, 3]\n    >>> mars_finger_permutation(3, 2, [1, 2, 3])\n    [1, 3, 2]\n    \"\"\"\n    # Generate all possible permutations of the given number of fingers\n    all_permutations = list(itertools.permutations(range(1, n + 1)))\n    \n    # Convert the current permutation to a tuple for comparison\n    current_permutation_tuple = tuple(current_permutation)\n    \n    # Find the index of the current permutation in the list of all permutations\n    current_index = all_permutations.index(current_permutation_tuple)\n    \n    # Calculate the new index by adding the given small integer\n    new_index = (current_index + m) % len(all_permutations)\n    \n    # Return the new permutation as a list\n    return list(all_permutations[new_index])\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

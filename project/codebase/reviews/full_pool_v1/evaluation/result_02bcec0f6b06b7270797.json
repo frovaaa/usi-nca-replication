@@ -1,0 +1,20 @@
+{
+  "trial_id": "02bcec0f6b06b7270797",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    value_1 = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            value_1 = max(value_1, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return value_1\n",
+  "task_id": 19,
+  "case_sha256": "06341e203370fee5aa863c2a5e63e5af8dba58ad12a5ba209b68615e49103aa0",
+  "raw_status": "parsed",
+  "response_sha256": "4659f4a1299ebad18f98b6e1aa47d5ddde6436e660327cf46e0d56c9d6359071",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

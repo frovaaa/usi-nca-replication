@@ -1,0 +1,27 @@
+{
+  "trial_id": "d7a0dfa5c2d368b18c2e",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) == len(originalMessage):\n        return 'Failed'\n\n    value_1 = {}\n    for enc_char, orig_char in zip(encryptedMessage, originalMessage):\n        if enc_char in value_1:\n            if value_1[enc_char] != orig_char:\n                return 'Failed'\n        else:\n            value_1[enc_char] = orig_char\n\n    if len(value_1) != 26:\n        return 'Failed'\n\n    translated_message = ''\n    for char in toTranslate:\n        if char in value_1:\n            translated_message += value_1[char]\n        else:\n            return 'Failed'\n\n    return translated_message\n",
+  "task_id": 40,
+  "case_sha256": "ab2d8ae5dc7fabbdcfd645cd7cf83909bd7c97072cf4c34458c16629c7b96bc1",
+  "raw_status": "parsed",
+  "response_sha256": "a6d792ee1272885a672331f320e3a4a6c95b11fd19be54bb7e937cb04d08c897",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation checks the wrong condition at the start: equal-length messages are valid, and unequal lengths are contradictory. It also builds the mapping from cipher letters to original letters without checking that distinct original letters map to distinct cipher letters. The mapping must cover all 26 original letters and be one-to-one.",
+    "replacement": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    mapping = {}\n    used_cipher_letters = set()\n\n    for cipher_char, original_char in zip(encryptedMessage, originalMessage):\n        if original_char in mapping:\n            if mapping[original_char] != cipher_char:\n                return 'Failed'\n        else:\n            if cipher_char in used_cipher_letters:\n                return 'Failed'\n            mapping[original_char] = cipher_char\n            used_cipher_letters.add(cipher_char)\n\n    if len(mapping) != 26:\n        return 'Failed'\n\n    return ''.join(mapping[cipher_char] for cipher_char in toTranslate)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.121,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

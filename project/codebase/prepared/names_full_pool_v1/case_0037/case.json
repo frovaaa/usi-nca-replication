@@ -1,0 +1,42 @@
+{
+  "task_id": 143,
+  "specification": "def my_atoi(s: str) -> int:\n    \"\"\"\n    Converts a string to a 32-bit signed integer.\n\n    The function first discards as many whitespace characters as necessary until the first non-whitespace character is found.\n    Then, starting from this character, takes an optional initial plus or minus sign followed by as many numerical digits as possible,\n    and interprets them as a numerical value.\n\n    Examples\n    --------\n    >>> my_atoi(\"42\")\n    42\n\n    >>> my_atoi(\" -42\")\n    -42\n\n    >>> my_atoi(\"4193 with words\")\n    4193\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"42\") == 42, \"Test case 1 failed\"\n    assert candidate(\" -42\") == -42, \"Test case 2 failed\"\n    assert candidate(\"4193 with words\") == 4193, \"Test case 3 failed\"\n    assert candidate(\"words and 987\") == 0, \"Test case 4 failed\"\n\ndef test_check():\n    check(my_atoi)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "s[0] == '-'",
+    "replacement": "s[0] != '-'"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    parsed_integer = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        parsed_integer = parsed_integer * 10 + int(char)\n    \n    parsed_integer = sign * parsed_integer\n    parsed_integer = max(-2**31, min(parsed_integer, 2**31 - 1))\n    \n    return parsed_integer\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    value_1 = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        value_1 = value_1 * 10 + int(char)\n    \n    value_1 = sign * value_1\n    value_1 = max(-2**31, min(value_1, 2**31 - 1))\n    \n    return value_1\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    unparsed_string = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        unparsed_string = unparsed_string * 10 + int(char)\n    \n    unparsed_string = sign * unparsed_string\n    unparsed_string = max(-2**31, min(unparsed_string, 2**31 - 1))\n    \n    return unparsed_string\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    parsed_integer = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        parsed_integer = parsed_integer * 10 + int(char)\n    \n    parsed_integer = sign * parsed_integer\n    parsed_integer = max(-2**31, min(parsed_integer, 2**31 - 1))\n    \n    return parsed_integer\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    value_1 = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        value_1 = value_1 * 10 + int(char)\n    \n    value_1 = sign * value_1\n    value_1 = max(-2**31, min(value_1, 2**31 - 1))\n    \n    return value_1\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    unparsed_string = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        unparsed_string = unparsed_string * 10 + int(char)\n    \n    unparsed_string = sign * unparsed_string\n    unparsed_string = max(-2**31, min(unparsed_string, 2**31 - 1))\n    \n    return unparsed_string\n"
+    }
+  ]
+}

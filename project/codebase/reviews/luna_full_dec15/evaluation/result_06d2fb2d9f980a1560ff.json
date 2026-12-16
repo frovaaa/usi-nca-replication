@@ -1,0 +1,25 @@
+{
+  "trial_id": "06d2fb2d9f980a1560ff",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef sum_of_xor_subarrays(A: List[int], n: int) -> int:\n    total_sum = 0\n    for i in range(n - 1):\n        value_1 = 0\n        for j in range(i, n):\n            value_1 ^= A[j]\n            total_sum += value_1\n    return total_sum\n",
+  "task_id": 222,
+  "case_sha256": "7ea47fe636957445a2cc328d6d4b6c8d189dc8afb90cf7978b2c2eb4204d4cc9",
+  "raw_status": "parsed",
+  "response_sha256": "77cb9d0827efebdf7b5e102cadece8c2ea5a2c39b4788d1d07cd4f6f487a897a",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The outer loop uses range(n - 1), so it never processes subarrays starting at the final index. For example, the last element\u2019s single-element subarray is omitted.",
+    "replacement": "from typing import List\n\ndef sum_of_xor_subarrays(A: List[int], n: int) -> int:\n    total_sum = 0\n    for i in range(n):\n        value = 0\n        for j in range(i, n):\n            value ^= A[j]\n            total_sum += value\n    return total_sum"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

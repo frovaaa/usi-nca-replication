@@ -1,0 +1,10 @@
+{
+  "task_id": 214,
+  "source_sha256": "89c6fbfb3de7b4601eaecdb1626d54a9f05c1e4e78ec234637fb933a98466a3d",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "f15fdf219dce1e90c810f1867e1e2bca34e6708e332c8460847d4e60004eb608",
+  "specification": "from typing import List, Tuple\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates the minimum absolute difference between the total sourness and total bitterness of a combination of ingredients. The total sourness is the product of the sourness of each ingredient used, and the total bitterness is the sum of the bitterness of each ingredient used. At least one ingredient must be used.\n\n    Parameters:\n    ingredients: A list of tuples, where each tuple contains the sourness and bitterness of an ingredient.\n\n    Returns:\n    The minimum absolute difference between total sourness and total bitterness.\n\n    Example:\n    >>> minimum_taste_difference([(3, 10)])\n    7\n\n    >>> minimum_taste_difference([(3, 8), (5, 8)])\n    1\n    \"\"\"\n",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    min_diff = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            min_diff = min(min_diff, abs(sourness - bitterness))\n    return min_diff\n",
+  "tests": "def check(candidate):\n    assert candidate([(3, 10)]) == 7\n    assert candidate([(3, 8), (5, 8)]) == 1\n    assert candidate([(1, 2), (2, 3), (3, 4)]) == 1\n    assert candidate([(2, 4), (3, 6)]) == 2\n    assert candidate([(1, 3), (2, 5), (4, 1)]) == 0\n\ndef test_check():\n    check(minimum_taste_difference)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

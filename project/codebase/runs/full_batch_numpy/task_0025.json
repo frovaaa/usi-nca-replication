@@ -1,0 +1,29 @@
+{
+  "task_id": 25,
+  "original_mceval_id": "CoffeeScript/24",
+  "prompt": "def longest_substring_length(s: str, k: int) -> int:\n    \"\"\"\n    Given a string s and an integer k, find the length of the longest substring that contains at most k distinct characters.\n\n    :param s: A string.\n    :param k: The maximum number of distinct characters allowed in the substring.\n    :return: The length of the longest substring.\n\n    Example 1:\n    >>> longest_substring_length(\"eceba\", 2)\n    3\n    # Explanation: The longest substring with at most 2 distinct characters is \"ece\" with a length of 3.\n\n    Example 2:\n    >>> longest_substring_length(\"aa\", 1)\n    2\n    # Explanation: The longest substring with at most 1 distinct character is \"aa\" with a length of 2.\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"abcabcbb\", 2) == 4, \"Test Case 1 Failed\"\n    assert candidate(\"abaccc\", 2) == 4, \"Test Case 2 Failed\"\n    assert candidate(\"aabbcc\", 3) == 6, \"Test Case 3 Failed\"\n\ndef test_check():\n    check(longest_substring_length)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef longest_substring_length(s: str, k: int) -> int:\n    \"\"\"\n    Given a string s and an integer k, find the length of the longest substring that contains at most k distinct characters.\n\n    :param s: A string.\n    :param k: The maximum number of distinct characters allowed in the substring.\n    :return: The length of the longest substring.\n\n    Example 1:\n    >>> longest_substring_length(\"eceba\", 2)\n    3\n    # Explanation: The longest substring with at most 2 distinct characters is \"ece\" with a length of 3.\n\n    Example 2:\n    >>> longest_substring_length(\"aa\", 1)\n    2\n    # Explanation: The longest substring with at most 1 distinct character is \"aa\" with a length of 2.\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:35.874763+00:00",
+  "raw_response": "```python\nfrom collections import defaultdict\n\ndef longest_substring_length(s: str, k: int) -> int:\n    char_count = defaultdict(int)\n    left = 0\n    max_length = 0\n\n    for right in range(len(s)):\n        char_count[s[right]] += 1\n\n        while len(char_count) > k:\n            char_count[s[left]] -= 1\n            if char_count[s[left]] == 0:\n                del char_count[s[left]]\n            left += 1\n\n        max_length = max(max_length, right - left + 1)\n\n    return max_length\n```",
+  "input_tokens": 220,
+  "output_tokens": 127,
+  "peak_allocated_gpu_mib": 29285.916015625,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 4.527,
+  "code": "from collections import defaultdict\n\ndef longest_substring_length(s: str, k: int) -> int:\n    char_count = defaultdict(int)\n    left = 0\n    max_length = 0\n\n    for right in range(len(s)):\n        char_count[s[right]] += 1\n\n        while len(char_count) > k:\n            char_count[s[left]] -= 1\n            if char_count[s[left]] == 0:\n                del char_count[s[left]]\n            left += 1\n\n        max_length = max(max_length, right - left + 1)\n\n    return max_length\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

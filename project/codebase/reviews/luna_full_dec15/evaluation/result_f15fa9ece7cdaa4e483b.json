@@ -1,0 +1,25 @@
+{
+  "trial_id": "f15fa9ece7cdaa4e483b",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_exposed_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height >= 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_exposed_surface_area += 2\n                # Add the side surface area for the four sides\n                total_exposed_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_exposed_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_exposed_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_exposed_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_exposed_surface_area -= min(height, grid[i][j+1])\n\n    return total_exposed_surface_area\n",
+  "task_id": 147,
+  "case_sha256": "af89d4165f1932e6e303790864472129a54d9fb0627ab0065a26f40e071c4a45",
+  "raw_status": "parsed",
+  "response_sha256": "30cbfa169c955eb8317ab885c6a6b72570299a64cd3cbeb69ddbfa234a136d4d",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation counts top and bottom faces for every cell, including cells with height 0, so empty grid positions incorrectly contribute 2 units each. It also subtracts only one side of each shared wall; each overlap must be subtracted twice because it hides a face on both neighboring buildings.",
+    "replacement": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height <= 0:\n                continue\n\n            # Top and bottom faces, plus the four exposed side faces.\n            total_surface_area += 2 + 4 * height\n\n            # Each shared wall hides a face on both buildings. Count each\n            # neighboring pair once and subtract twice its overlap.\n            if i > 0:\n                total_surface_area -= 2 * min(height, grid[i - 1][j])\n            if j > 0:\n                total_surface_area -= 2 * min(height, grid[i][j - 1])\n\n    return total_surface_area"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "b82cac4703878483a1cd",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef find_concatenated_substrings(s: str, words: List[str]) -> List[int]:\n    if not s or not words:\n        return []\n\n    word_length = len(words[0])\n    num_words = len(words)\n    total_length = word_length * num_words\n    word_count = Counter(words)\n    result = []\n\n    for i in range(len(s) - total_length + 1):\n        remaining_word_count = Counter()\n        for j in range(num_words):\n            word_index = i + j * word_length\n            word = s[word_index:word_index + word_length]\n            if word in word_count:\n                remaining_word_count[word] += 1\n                if remaining_word_count[word] > word_count[word]:\n                    break\n            else:\n                break\n        if remaining_word_count != word_count:\n            result.append(i)\n\n    return result\n",
+  "task_id": 144,
+  "case_sha256": "a0e16100ac1eb9673ade4da8583de46ee7d235d3455c3028e850b58a942190e3",
+  "raw_status": "parsed",
+  "response_sha256": "cf43bccc148e2814833d7d5b2eb9bef90f009f4b2e2b16135e2a715029a6f085",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation has a logical error in the inner loop where it checks if the remaining word count matches the word count. If it does not match, it breaks out of the loop and appends the index to the result. This is incorrect because it should continue to the next index if the current one does not match, not break out of the loop.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef find_concatenated_substrings(s: str, words: List[str]) -> List[int]:\n    if not s or not words:\n        return []\n\n    word_length = len(words[0])\n    num_words = len(words)\n    total_length = word_length * num_words\n    word_count = Counter(words)\n    result = []\n\n    for i in range(len(s) - total_length + 1):\n        remaining_word_count = Counter()\n        for j in range(num_words):\n            word_index = i + j * word_length\n            word = s[word_index:word_index + word_length]\n            if word in word_count:\n                remaining_word_count[word] += 1\n                if remaining_word_count[word] > word_count[word]:\n                    break\n            else:\n                break\n        else:\n            result.append(i)\n\n    return result"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.175,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

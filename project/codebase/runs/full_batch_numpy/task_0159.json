@@ -1,0 +1,31 @@
+{
+  "task_id": 159,
+  "original_mceval_id": "R/16",
+  "prompt": "from typing import List\n\ndef maximize_shortest_hop(L: int, N: int, M: int, distances: List[int]) -> int:\n    \"\"\"\n    This function `maximize_shortest_hop` is designed to determine the maximum possible minimum distance for a series of hops across a river, given a set of stones and the option to remove some of them. The river has stones placed at various distances from the start, and the goal is to ensure that the smallest hop distance between any two stones (including start and end) is as large as possible after removing up to M stones.\n\n    Args:\n        L: The total length of the river (an integer).\n        N: The number of stones in the river (an integer).\n        M: The maximum number of stones that can be removed (an integer).\n        distances: A list of integers representing the distances of each stone from the start.\n\n    Returns:\n        An integer representing the longest possible minimum distance between any two stones after removing up to M stones.\n\n    Examples:\n        >>> maximize_shortest_hop(25, 5, 2, [2, 11, 14, 17, 21])\n        4\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(25, 5, 2, [2, 11, 14, 17, 21]) == 4\n    assert candidate(100, 10, 3, [5, 15, 20, 30, 40, 50, 60, 70, 80, 90]) == 10\n    assert candidate(50, 4, 1, [10, 20, 30, 40]) == 10\n    assert candidate(30, 3, 1, [5, 15, 25]) == 5\n    assert candidate(200, 8, 3, [20, 40, 60, 80, 120, 140, 160, 180]) == 20\n\ndef test_check():\n    check(maximize_shortest_hop)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef maximize_shortest_hop(L: int, N: int, M: int, distances: List[int]) -> int:\n    \"\"\"\n    This function `maximize_shortest_hop` is designed to determine the maximum possible minimum distance for a series of hops across a river, given a set of stones and the option to remove some of them. The river has stones placed at various distances from the start, and the goal is to ensure that the smallest hop distance between any two stones (including start and end) is as large as possible after removing up to M stones.\n\n    Args:\n        L: The total length of the river (an integer).\n        N: The number of stones in the river (an integer).\n        M: The maximum number of stones that can be removed (an integer).\n        distances: A list of integers representing the distances of each stone from the start.\n\n    Returns:\n        An integer representing the longest possible minimum distance between any two stones after removing up to M stones.\n\n    Examples:\n        >>> maximize_shortest_hop(25, 5, 2, [2, 11, 14, 17, 21])\n        4\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:37:09.738649+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef maximize_shortest_hop(L: int, N: int, M: int, distances: List[int]) -> int:\n    def can_reach_max_distance(max_dist: int) -> bool:\n        count = 0\n        last_position = 0\n        for i in range(N):\n            if distances[i] - last_position < max_dist:\n                count += 1\n                if count > M:\n                    return False\n            last_position = distances[i]\n        return True\n\n    distances.sort()\n    left, right = 0, L\n    while left < right:\n        mid = (left + right + 1) // 2\n        if can_reach_max_distance(mid):\n            left = mid\n        else:\n            right = mid - 1\n    return left\n```",
+  "input_tokens": 296,
+  "output_tokens": 173,
+  "peak_allocated_gpu_mib": 29316.61083984375,
+  "peak_reserved_gpu_mib": 29530.0,
+  "generation_seconds": 6.182,
+  "code": "from typing import List\n\ndef maximize_shortest_hop(L: int, N: int, M: int, distances: List[int]) -> int:\n    def can_reach_max_distance(max_dist: int) -> bool:\n        count = 0\n        last_position = 0\n        for i in range(N):\n            if distances[i] - last_position < max_dist:\n                count += 1\n                if count > M:\n                    return False\n            last_position = distances[i]\n        return True\n\n    distances.sort()\n    left, right = 0, L\n    while left < right:\n        mid = (left + right + 1) // 2\n        if can_reach_max_distance(mid):\n            left = mid\n        else:\n            right = mid - 1\n    return left\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

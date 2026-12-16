@@ -1,0 +1,39 @@
+{
+  "task_id": 200,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef check_integer_preferences(x: int) -> list[int]:\n    \"\"\"\n    Determines the preferences of four individuals (A, B, C, D) for a given integer 'x'.\n    Each individual has different criteria for liking an integer:\n    - A likes integers that are both even and in the range 5 to 12 (inclusive).\n    - B likes integers that are either even or in the range 5 to 12 (inclusive).\n    - C likes integers that satisfy exactly one of the above two properties.\n    - D likes integers that satisfy neither property.\n    The function returns a list of four elements, each either 0 or 1, representing whether each individual likes the integer 'x'.\n\n    Examples:\n    >>> check_integer_preferences(10)\n    [1, 1, 0, 0]\n    >>> check_integer_preferences(3)\n    [0, 0, 0, 1]\n    >>> check_integer_preferences(13)\n    [0, 0, 0, 1]\n    \"\"\"\n\n\nIMPLEMENTATION:\ndef check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    A = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(A), int(B), int(C), int(D)]\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:18:33.261629+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "0fdef2d93101c16807b8b696363c31613eb33909d89bab70989cc845f98f5536",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"A\", \"descriptive\": \"individual_A_preference\", \"misleading\": \"individual_D_preference\"}\n```",
+  "input_tokens": 445,
+  "output_tokens": 29,
+  "generation_seconds": 1.464,
+  "suggestion": {
+    "original": "A",
+    "descriptive": "individual_A_preference",
+    "misleading": "individual_D_preference"
+  },
+  "json_fence_removed": true
+}

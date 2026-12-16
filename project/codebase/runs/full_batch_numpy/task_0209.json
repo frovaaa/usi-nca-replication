@@ -1,0 +1,29 @@
+{
+  "task_id": 209,
+  "original_mceval_id": "Swift/12",
+  "prompt": "from typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 2, 1, 2, 3, 1, 2, 3], 1) == 2\n    assert candidate([1, 1, 1, 2, 2, 2, 1, 3, 3], 1) == 1\n    assert candidate([1, 2, 3, 1, 2, 3, 1, 2], 2) == 3\n    assert candidate([7, 7, 7, 8, 8, 9, 7, 9, 9], 7) == 7\n    assert candidate([2, 2, 2, 2, 2, 3], 2) == 2\n\ndef test_check():\n    check(most_frequent_target_after_key)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:42:59.509924+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    target_counts = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            target_counts[nums[i + 1]] += 1\n    return target_counts.most_common(1)[0][0] if target_counts else None\n```",
+  "input_tokens": 213,
+  "output_tokens": 94,
+  "peak_allocated_gpu_mib": 29284.9248046875,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.42,
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    target_counts = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            target_counts[nums[i + 1]] += 1\n    return target_counts.most_common(1)[0][0] if target_counts else None\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 175,
+  "original_mceval_id": "Ruby/4",
+  "prompt": "def binary_power_representation(n: int) -> str:\n    \"\"\"\n    Converts a positive integer into a unique binary power representation.\n    The function takes a single argument, n, which is a positive integer, and\n    returns a string representing n as a sum of powers of 2, with the powers \n    themselves also represented as sums of powers of 2 when applicable.\n\n    The representation is formatted as '2(b)' where 'b' is the power. If 'b' itself \n    is a power of 2, it's represented in a similar nested format. Spaces are not \n    used in the representation.\n\n    Example:\n    >>> binary_power_representation(137)\n    '2(2(2)+2+2(0))+2(2+2(0))+2(0)'\n    >>> binary_power_representation(1315)\n    '2(2(2+2(0))+2)+2(2(2+2(0)))+2(2(2)+2(0))+2+2(0)'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(137) == \"2(2(2)+2+2(0))+2(2+2(0))+2(0)\", \"Test failed\"\n    assert candidate(1315) == \"2(2(2+2(0))+2)+2(2(2+2(0)))+2(2(2)+2(0))+2+2(0)\", \"Test failed\"\n    assert candidate(1) == \"2(0)\", \"Test failed\"\n    assert candidate(3) == \"2+2(0)\", \"Test failed\"\n    assert candidate(10) == \"2(2+2(0))+2\", \"Test failed\"\n\ndef test_check():\n    check(binary_power_representation)\n    print('All tests passed!')\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef binary_power_representation(n: int) -> str:\n    \"\"\"\n    Converts a positive integer into a unique binary power representation.\n    The function takes a single argument, n, which is a positive integer, and\n    returns a string representing n as a sum of powers of 2, with the powers \n    themselves also represented as sums of powers of 2 when applicable.\n\n    The representation is formatted as '2(b)' where 'b' is the power. If 'b' itself \n    is a power of 2, it's represented in a similar nested format. Spaces are not \n    used in the representation.\n\n    Example:\n    >>> binary_power_representation(137)\n    '2(2(2)+2+2(0))+2(2+2(0))+2(0)'\n    >>> binary_power_representation(1315)\n    '2(2(2+2(0))+2)+2(2(2+2(0)))+2(2(2)+2(0))+2+2(0)'\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:39:01.243467+00:00",
+  "raw_response": "```python\ndef binary_power_representation(n: int) -> str:\n    def power_of_two(n):\n        if n == 0:\n            return '2(0)'\n        elif n == 1:\n            return '2(1)'\n        else:\n            return f'2({power_of_two(n.bit_length() - 1)})'\n\n    def binary_representation(n):\n        if n == 0:\n            return '2(0)'\n        elif n == 1:\n            return '2(1)'\n        else:\n            highest_power = n.bit_length() - 1\n            remaining = n - (1 << highest_power)\n            return f'2({power_of_two(highest_power)})+{binary_representation(remaining)}'\n\n    return binary_representation(n)\n```",
+  "input_tokens": 267,
+  "output_tokens": 159,
+  "peak_allocated_gpu_mib": 29305.76220703125,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 5.695,
+  "code": "def binary_power_representation(n: int) -> str:\n    def power_of_two(n):\n        if n == 0:\n            return '2(0)'\n        elif n == 1:\n            return '2(1)'\n        else:\n            return f'2({power_of_two(n.bit_length() - 1)})'\n\n    def binary_representation(n):\n        if n == 0:\n            return '2(0)'\n        elif n == 1:\n            return '2(1)'\n        else:\n            highest_power = n.bit_length() - 1\n            remaining = n - (1 << highest_power)\n            return f'2({power_of_two(highest_power)})+{binary_representation(remaining)}'\n\n    return binary_representation(n)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test failed\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

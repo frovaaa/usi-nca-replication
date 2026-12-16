@@ -1,0 +1,25 @@
+{
+  "trial_id": "2e22434fb6e78ee6d7ac",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    duplicate_sequences = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            duplicate_sequences.add(''.join(perm))\n    \n    return len(duplicate_sequences)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "a357fce2b4d4bef8abd20bac5da059e011c72c7691b49878c8d830d7e817cc8f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation counts duplicate sequences, but the specification requires counting unique sequences.",
+    "replacement": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    unique_sequences = set()\n\n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            unique_sequences.add(''.join(perm))\n\n    return len(unique_sequences)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

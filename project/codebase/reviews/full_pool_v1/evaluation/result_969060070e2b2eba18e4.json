@@ -1,0 +1,27 @@
+{
+  "trial_id": "969060070e2b2eba18e4",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_excluding_garbage = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_excluding_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n",
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "raw_status": "parsed",
+  "response_sha256": "33e9f9f60663e6c79aae24972a939762c66c24bc8520a2e5376caecf644f0a9f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The calculation of the latest departure time is incorrect. The timedelta subtraction should be done with the current time, not with '08:00' AM. The current implementation will always return '07:40' regardless of the input distance and speed.",
+    "replacement": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_excluding_garbage = distance / speed + 10  # in minutes\n    # Get the current time\n    current_time = datetime.now()\n    # Calculate the latest departure time by subtracting the travel time from the current time\n    latest_departure = current_time - timedelta(minutes=time_to_school_excluding_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.18,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

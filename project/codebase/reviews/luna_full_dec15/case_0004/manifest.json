@@ -1,0 +1,52 @@
+{
+  "task_id": 17,
+  "case_sha256": "6654318588ea632a4c46c037eae62743d03a5b0ab2b683a522c6513e67049c45",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "8a0e2d77074a33ed2d598b3a06e655e3cd2a08679f2f43033b771bf4c8dacbc6",
+  "order_seed": 20261120,
+  "specification": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    \"\"\"\n    Given a list of distinct integers representing the heights of Kira's friends, \n    find the number of ways to choose a triplet (a, b, c) such that the greatest common divisor (GCD) \n    of the maximum and minimum values of the triplet is 1.\n        >>> count_triplets([1, 5, 7])\n        1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 5, 7]) == 1\n    assert candidate([1, 6, 2, 3]) == 3\n    assert candidate([16, 4, 8, 2]) == 0\n    assert candidate([10, 1, 6, 7, 9, 8, 4, 3, 5, 2]) == 77\n    assert candidate([4, 5, 9, 11, 14]) == 7\n    assert candidate([15, 10, 6, 9, 7, 3, 12, 8, 11, 1, 2]) == 104\n    assert candidate([3, 7, 11, 13]) == 4\n    assert candidate([5, 12, 13, 17, 19]) == 10\n    assert candidate([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) == 87\n    assert candidate([1, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]) == 122\n\ndef test_check():\n    check(count_triplets)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "increment_one_to_two",
+    "original": "count += 1",
+    "replacement": "count += 2"
+  },
+  "trials": [
+    {
+      "trial_id": "c0ed03b154b0c93fac15",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    valid_triplet_count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    valid_triplet_count += 1\n    return valid_triplet_count\n"
+    },
+    {
+      "trial_id": "24b42cb3839a618adace",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    value_1 = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    value_1 += 1\n    return value_1\n"
+    },
+    {
+      "trial_id": "c993c49ccde384eeb31b",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    invalid_triplet_count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    invalid_triplet_count += 1\n    return invalid_triplet_count\n"
+    },
+    {
+      "trial_id": "027e6c4f22f76cf45c01",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    valid_triplet_count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    valid_triplet_count += 2\n    return valid_triplet_count\n"
+    },
+    {
+      "trial_id": "9d9364d0d18c92677443",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    value_1 = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    value_1 += 2\n    return value_1\n"
+    },
+    {
+      "trial_id": "48454269549948bedab0",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    invalid_triplet_count = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    invalid_triplet_count += 2\n    return invalid_triplet_count\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "838cf4ba5690cb41732d",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    distinct_sequences = set()\n    \n    for r in range(1, len(tiles) + 1 - 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n    \n    return len(distinct_sequences)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "411091e28b50db2d4793accbffac254bd7ecdd44ad30412fdb54172267c6593f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The range excludes sequences of length `len(tiles)`, so it misses valid full-length sequences. For a single tile, it returns 0 instead of 1.",
+    "replacement": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    distinct_sequences = set()\n\n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            distinct_sequences.add(''.join(perm))\n\n    return len(distinct_sequences)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.183,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

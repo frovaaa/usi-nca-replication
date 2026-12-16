@@ -1,0 +1,10 @@
+{
+  "task_id": 65,
+  "source_sha256": "67891b3defc163bde610f1bf5125d6cbe6b56c732f5de0ddd853c2ec45ee78e3",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "358b5dff4425d7d09256ed52886e1a3934762e3bbacbb0c2bd08b24ece841154",
+  "specification": "from typing import List\n\ndef create_target_array(nums: List[int], index: List[int]) -> List[int]:\n    \"\"\"\n    Creates a target list based on lists `nums` and `index`. Elements from `nums` are inserted into the target list at positions specified by `index`.\n    >>> create_target_array([0, 1, 2, 3, 4], [0, 1, 2, 2, 1])\n    [0, 4, 1, 3, 2]\n    >>> create_target_array([1, 2, 3, 4, 0], [0, 1, 2, 3, 0])\n    [0, 1, 2, 3, 4]\n    \"\"\"\n",
+  "code": "from typing import List\n\ndef create_target_array(nums: List[int], index: List[int]) -> List[int]:\n    target = []\n    for num, idx in zip(nums, index):\n        target.insert(idx, num)\n    return target\n",
+  "tests": "def check(candidate):\n    assert candidate([0, 1, 2, 3, 4], [0, 1, 2, 2, 1]) == [0, 4, 1, 3, 2], \"Test Case 1 failed\"\n    assert candidate([1, 2, 3, 4, 0], [0, 1, 2, 3, 0]) == [0, 1, 2, 3, 4], \"Test Case 2 failed\"\n    assert candidate([4, 3, 2, 1, 0], [0, 0, 0, 0, 0]) == [0, 1, 2, 3, 4], \"Test Case 3 failed\"\n\ndef test_check():\n    check(create_target_array)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

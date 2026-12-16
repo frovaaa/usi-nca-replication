@@ -1,0 +1,10 @@
+{
+  "task_id": 121,
+  "source_sha256": "333c429d25fbc3635a8d599501f22a16f6927e6fdc38572eedc31e39a75ac702",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "f5eb0f7e0356618a527a0a6f12bc4df9e17b7354b447a001c7ba41eda75274bc",
+  "specification": "from datetime import datetime, timedelta\n\ndef get_next_day_date(current_date: str) -> str:\n    \"\"\"\n    Calculates the date of the next day based on a given date in the format yyyy-mm-dd.\n    Assumes valid input dates ranging from 1600-01-01 to 2999-12-30.\n\n    Example:\n    >>> get_next_day_date(\"2010-07-05\")\n    '2010-07-06'\n    >>> get_next_day_date(\"2020-02-28\")\n    '2020-02-29' # For a leap year\n    >>> get_next_day_date(\"2020-12-31\")\n    '2021-01-01' # For end of the year\n    \"\"\"\n",
+  "code": "from datetime import datetime, timedelta\n\ndef get_next_day_date(current_date: str) -> str:\n    \"\"\"\n    Calculates the date of the next day based on a given date in the format yyyy-mm-dd.\n    Assumes valid input dates ranging from 1600-01-01 to 2999-12-30.\n\n    Example:\n    >>> get_next_day_date(\"2010-07-05\")\n    '2010-07-06'\n    >>> get_next_day_date(\"2020-02-28\")\n    '2020-02-29' # For a leap year\n    >>> get_next_day_date(\"2020-12-31\")\n    '2021-01-01' # For end of the year\n    \"\"\"\n    date_format = \"%Y-%m-%d\"\n    current_datetime = datetime.strptime(current_date, date_format)\n    next_day_datetime = current_datetime + timedelta(days=1)\n    return next_day_datetime.strftime(date_format)\n",
+  "tests": "def check(candidate):\n    assert candidate(\"2010-07-05\") == \"2010-07-06\"\n    assert candidate(\"2020-02-28\") == \"2020-02-29\"  # Leap year case\n    assert candidate(\"2020-12-31\") == \"2021-01-01\"  # End of the year case\n    assert candidate(\"2019-02-28\") == \"2019-03-01\"  # Non-leap year February case\n\ndef test_check():\n    check(get_next_day_date)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

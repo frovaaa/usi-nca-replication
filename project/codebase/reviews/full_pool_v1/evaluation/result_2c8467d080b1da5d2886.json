@@ -1,0 +1,25 @@
+{
+  "trial_id": "2c8467d080b1da5d2886",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_including_garbage = distance / speed - 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_including_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n",
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "raw_status": "parsed",
+  "response_sha256": "491a4e8b5e0fb84a74a71f372b343ac36e52baea712455f1ee82f70196479f44",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The calculation of the time to school including garbage sorting is incorrect. It subtracts 10 minutes from the travel time instead of adding it.",
+    "replacement": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_including_garbage = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_including_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.182,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

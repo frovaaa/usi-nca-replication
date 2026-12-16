@@ -1,0 +1,20 @@
+{
+  "trial_id": "80cee620cab116438cf5",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from collections import deque\nfrom typing import List, Tuple\n\ndef generate_numbers(n: int, rules: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Generate all unique numbers from the given number by applying transformation rules.\n\n    Each rule allows a single digit to be transformed into another. A breadth-first search\n    (BFS) is used to explore all possible transformations. The function returns the count\n    of unique numbers that can be generated from the original number, including the number itself.\n\n    Args:\n    - n (int): The original integer number to transform.\n    - rules (list of tuples): A list of transformation rules, where each rule is represented\n                              as a tuple (x, y) indicating that digit x can be transformed into y.\n\n    Returns:\n    - int: The total count of unique numbers that can be generated.\n\n    Examples:\n    >>> generate_numbers(234, [(2, 5), (3, 6)])\n    4\n    >>> generate_numbers(100, [(1, 9)])\n    2\n    \"\"\"\n    queue = deque([n])\n    visited = set([n])\n\n    while queue:\n        value_1 = queue.popleft()\n        current_str = str(value_1)\n\n        for i in range(len(current_str)):\n            digit = int(current_str[i])\n            for x, y in rules:\n                if digit != x:\n                    new_number = int(current_str[:i] + str(y) + current_str[i+1:])\n                    if new_number not in visited:\n                        visited.add(new_number)\n                        queue.append(new_number)\n\n    return len(visited)\n",
+  "task_id": 154,
+  "case_sha256": "d643f50d4ef4915cca7633afb6b5d753ca4cbfd49c9cc4ae28947d1381ebe2c6",
+  "raw_status": "parsed",
+  "response_sha256": "a8858a0d48389b1e3aca69037e925f59baa16adff4fbf87f5df94878fd7a0ab1",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 132,
+  "original_mceval_id": "PHP/38",
+  "prompt": "def count_distribution_methods(M: int, N: int) -> int:\n    \"\"\"\n    Question:\n    You have M identical apples that need to be placed into N identical plates. You are allowed\n    to have some plates empty. How many different ways are there to distribute the apples into the plates?\n    5,1,1 and 1,5,1 are the same division method.\n\n    Example:\n    >>> count_distribution_methods(7, 3)\n    8\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(7, 3) == 8\n    assert candidate(5, 2) == 3\n    assert candidate(10, 5) == 30\n\ndef test_check():\n    check(count_distribution_methods)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_distribution_methods(M: int, N: int) -> int:\n    \"\"\"\n    Question:\n    You have M identical apples that need to be placed into N identical plates. You are allowed\n    to have some plates empty. How many different ways are there to distribute the apples into the plates?\n    5,1,1 and 1,5,1 are the same division method.\n\n    Example:\n    >>> count_distribution_methods(7, 3)\n    8\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:34:10.501262+00:00",
+  "raw_response": "```python\nfrom math import comb\n\ndef count_distribution_methods(M: int, N: int) -> int:\n    return sum(comb(M + n - 1, n) for n in range(N + 1))\n```",
+  "input_tokens": 148,
+  "output_tokens": 47,
+  "peak_allocated_gpu_mib": 29258.015625,
+  "peak_reserved_gpu_mib": 29434.0,
+  "generation_seconds": 1.779,
+  "code": "from math import comb\n\ndef count_distribution_methods(M: int, N: int) -> int:\n    return sum(comb(M + n - 1, n) for n in range(N + 1))\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

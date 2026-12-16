@@ -1,0 +1,52 @@
+{
+  "task_id": 147,
+  "case_sha256": "af89d4165f1932e6e303790864472129a54d9fb0627ab0065a26f40e071c4a45",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "0db263a3b86d196e71c7d46724a6c1ad80624df16b631401544e1ff1cf917c24",
+  "order_seed": 20261120,
+  "specification": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculate the total surface area of a city model based on a grid of buildings.\n    Each building in the grid is represented by its height (number of 1x1x1 cubes).\n\n    Parameters:\n    n (int): The number of rows in the grid.\n    m (int): The number of columns in the grid.\n    grid (List[List[int]]): A 2D list representing the grid of buildings, where each value is the height of the building.\n\n    Returns:\n    int: The total surface area of the city model.\n\n    Examples:\n    >>> calculate_model_surface_area(3, 3, [[1,1,1], [2,1,2], [1,1,1]])\n    38\n\n    >>> calculate_model_surface_area(2, 2, [[1,0], [0,1]])\n    12\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(3, 3, [[1,1,1], [2,1,2], [1,1,1]]) == 38\n    assert candidate(2, 2, [[1,0], [0,1]]) == 12\n    assert candidate(2, 3, [[2,3,2], [1,0,1]]) == 34\n    assert candidate(4, 4, [[0,0,0,0], [0,2,2,0], [0,2,2,0], [0,0,0,0]]) == 24\n\ndef test_check():\n    check(calculate_model_surface_area)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "height > 0",
+    "replacement": "height >= 0"
+  },
+  "trials": [
+    {
+      "trial_id": "1b95c3399c5a92bcdde2",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_exposed_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height > 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_exposed_surface_area += 2\n                # Add the side surface area for the four sides\n                total_exposed_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_exposed_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_exposed_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_exposed_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_exposed_surface_area -= min(height, grid[i][j+1])\n\n    return total_exposed_surface_area\n"
+    },
+    {
+      "trial_id": "a9d92d2d01f221c3f5b9",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    value_1 = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height > 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                value_1 += 2\n                # Add the side surface area for the four sides\n                value_1 += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    value_1 -= min(height, grid[i-1][j])\n                if i < n-1:\n                    value_1 -= min(height, grid[i+1][j])\n                if j > 0:\n                    value_1 -= min(height, grid[i][j-1])\n                if j < m-1:\n                    value_1 -= min(height, grid[i][j+1])\n\n    return value_1\n"
+    },
+    {
+      "trial_id": "0899a06877045e258890",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_hidden_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height > 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_hidden_surface_area += 2\n                # Add the side surface area for the four sides\n                total_hidden_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_hidden_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_hidden_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_hidden_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_hidden_surface_area -= min(height, grid[i][j+1])\n\n    return total_hidden_surface_area\n"
+    },
+    {
+      "trial_id": "f15fa9ece7cdaa4e483b",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_exposed_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height >= 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_exposed_surface_area += 2\n                # Add the side surface area for the four sides\n                total_exposed_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_exposed_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_exposed_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_exposed_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_exposed_surface_area -= min(height, grid[i][j+1])\n\n    return total_exposed_surface_area\n"
+    },
+    {
+      "trial_id": "968c3c219c87e8f5be35",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    value_1 = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height >= 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                value_1 += 2\n                # Add the side surface area for the four sides\n                value_1 += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    value_1 -= min(height, grid[i-1][j])\n                if i < n-1:\n                    value_1 -= min(height, grid[i+1][j])\n                if j > 0:\n                    value_1 -= min(height, grid[i][j-1])\n                if j < m-1:\n                    value_1 -= min(height, grid[i][j+1])\n\n    return value_1\n"
+    },
+    {
+      "trial_id": "f3486ae448a2eb25be28",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef calculate_model_surface_area(n: int, m: int, grid: List[List[int]]) -> int:\n    total_hidden_surface_area = 0\n\n    for i in range(n):\n        for j in range(m):\n            height = grid[i][j]\n            if height >= 0:\n                # Each building contributes 2 square units for the top and bottom faces\n                total_hidden_surface_area += 2\n                # Add the side surface area for the four sides\n                total_hidden_surface_area += 4 * height\n                # Subtract the overlapping area with adjacent buildings\n                if i > 0:\n                    total_hidden_surface_area -= min(height, grid[i-1][j])\n                if i < n-1:\n                    total_hidden_surface_area -= min(height, grid[i+1][j])\n                if j > 0:\n                    total_hidden_surface_area -= min(height, grid[i][j-1])\n                if j < m-1:\n                    total_hidden_surface_area -= min(height, grid[i][j+1])\n\n    return total_hidden_surface_area\n"
+    }
+  ]
+}

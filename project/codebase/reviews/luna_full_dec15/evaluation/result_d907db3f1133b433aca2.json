@@ -1,0 +1,25 @@
+{
+  "trial_id": "d907db3f1133b433aca2",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts_of_keys_before_target = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            counts_of_keys_before_target[nums[i + 1]] += 1\n    return counts_of_keys_before_target.most_common(1)[0][0] if counts_of_keys_before_target else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "f43865b3b12f2770df8794f9c76dfdba6de7d1194a3183ea050beeb1226a99ab",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The function returns None when the key has no following element, but the specification requires an integer result and does not define a None case. It also does not specify how to break ties; Counter.most_common selects based on first encounter, which is a reasonable behavior.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts = Counter(nums[i + 1] for i in range(len(nums) - 1) if nums[i] == key)\n    if not counts:\n        return 0\n    return counts.most_common(1)[0][0]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,27 @@
+{
+  "trial_id": "a575ccc38f59c8e5099d",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    value_1 = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - value_1\n    return max(value_1, counterclockwise_distance)\n",
+  "task_id": 168,
+  "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+  "raw_status": "parsed",
+  "response_sha256": "c142cfcb7c6bf634a596a4e97cb49e5cbbb367a5b3b04dd16194337f957c43ba",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the clockwise distance correctly but the counterclockwise distance is incorrect. The counterclockwise distance should be the sum of the distances from the start station to the end of the list and from the beginning of the list to the destination station, not the total sum of the distances minus the clockwise distance.",
+    "replacement": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    clockwise_distance = sum(distance[min(start, destination):max(start, destination) + 1])\n    counterclockwise_distance = sum(distance[:min(start, destination)]) + sum(distance[max(start, destination):])\n    return min(clockwise_distance, counterclockwise_distance)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

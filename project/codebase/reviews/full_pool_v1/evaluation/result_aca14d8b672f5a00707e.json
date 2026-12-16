@@ -1,0 +1,20 @@
+{
+  "trial_id": "aca14d8b672f5a00707e",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for missing_letter in count_t:\n        if count_t[missing_letter] != count_s.get(missing_letter, 0):\n            return missing_letter\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "51cc2113848c554f1daaf1e87e79c822d52b9b67496ea54bc9bec1a670075bdf",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

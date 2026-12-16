@@ -1,0 +1,25 @@
+{
+  "trial_id": "999d331f8213bea89f2b",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "5f5c51498f6a86c5422973a1f8b34255ebab58fee86cdaaa9aae75bd820225d9",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "C is specified to like integers satisfying exactly one property, but the implementation XORs the conjunction and disjunction. That expression is true whenever either property is true, so C incorrectly likes values such as 10. C should be the XOR of `even` and `in_range`.",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    A = even and in_range\n    B = even or in_range\n    C = even ^ in_range\n    D = not (even or in_range)\n    return [int(A), int(B), int(C), int(D)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.175,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

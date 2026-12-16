@@ -1,0 +1,17 @@
+{
+  "status": "prepared_not_run",
+  "case_count": 46,
+  "review_requests": 276,
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "dtype": "float32",
+  "attention": "eager",
+  "do_sample": false,
+  "max_new_tokens": 1024,
+  "repetitions": 1,
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "collector_sha256": "d9ae44678b3e36c7e951d9b7d3a5a7c2cfdcc6a6f3fea06a6bc2d37a5da473bf",
+  "requests_sha256": "336b0af3b1b6ab2687e9a6af21235539e934e90a623d3d62a405724a0adaa5c1",
+  "semantic_sample_audit": "User chose to proceed with all 46 structural/test-passing cases without this audit.",
+  "pilot_results_reused": false
+}

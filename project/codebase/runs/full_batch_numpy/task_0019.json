@@ -1,0 +1,29 @@
+{
+  "task_id": 19,
+  "original_mceval_id": "CPP/17",
+  "prompt": "def find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(7) == 3\n    assert candidate(13) == 2\n    assert candidate(12345) == 3\n    assert candidate(0b11011101111) == 4\n    assert candidate(0xFFFFFFFF) == 32\n    assert candidate(0) == 0\n\ndef test_check():\n    check(find_longest_consecutive_ones_length)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:06.808416+00:00",
+  "raw_response": "```python\ndef find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    max_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            max_length = max(max_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return max_length\n```",
+  "input_tokens": 168,
+  "output_tokens": 193,
+  "peak_allocated_gpu_mib": 29266.39404296875,
+  "peak_reserved_gpu_mib": 29488.0,
+  "generation_seconds": 6.65,
+  "code": "def find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    max_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            max_length = max(max_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return max_length\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

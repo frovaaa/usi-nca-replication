@@ -1,0 +1,97 @@
+{
+  "task_id": 93,
+  "policy": "one_variable_three_names_expanded_mutations_v3",
+  "source_response_sha256": "360f9cced5ba559a8b6101012c1190e42b2919a919a3097abfdac78332aa8d28",
+  "original_response_status": "suggestion_parsed_awaiting_review",
+  "ignored_suggestion_fields": [],
+  "renamed_variable_count": 1,
+  "semantic_names": [
+    {
+      "original": "divisible_sum",
+      "descriptive": "sum_of_divisible_numbers",
+      "misleading": "sum_of_non_divisible_numbers"
+    }
+  ],
+  "mappings": {
+    "descriptive": {
+      "divisible_sum": "sum_of_divisible_numbers"
+    },
+    "neutral": {
+      "divisible_sum": "value_1"
+    },
+    "misleading": {
+      "divisible_sum": "sum_of_non_divisible_numbers"
+    }
+  },
+  "test_image": "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679",
+  "test_runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "timeout_seconds": 20,
+  "correct_tests": {
+    "descriptive": {
+      "status": "passed",
+      "seconds": 0.119,
+      "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 5.0 (Pass)\nInput: (15, 5), Expected A: 10.0, Result A: 10.0, Expected B: 7.5, Result B: 7.5 (Pass)\nInput: (20, 4), Expected A: 12.0, Result A: 12.0, Expected B: 10.0, Result B: 10.0 (Pass)\nInput: (9, 3), Expected A: 6.0, Result A: 6.0, Expected B: 4.5, Result B: 4.5 (Pass)\n\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "neutral": {
+      "status": "passed",
+      "seconds": 0.177,
+      "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 5.0 (Pass)\nInput: (15, 5), Expected A: 10.0, Result A: 10.0, Expected B: 7.5, Result B: 7.5 (Pass)\nInput: (20, 4), Expected A: 12.0, Result A: 12.0, Expected B: 10.0, Result B: 10.0 (Pass)\nInput: (9, 3), Expected A: 6.0, Result A: 6.0, Expected B: 4.5, Result B: 4.5 (Pass)\n\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "misleading": {
+      "status": "passed",
+      "seconds": 0.125,
+      "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 5.0 (Pass)\nInput: (15, 5), Expected A: 10.0, Result A: 10.0, Expected B: 7.5, Result B: 7.5 (Pass)\nInput: (20, 4), Expected A: 12.0, Result A: 12.0, Expected B: 10.0, Result B: 10.0 (Pass)\nInput: (9, 3), Expected A: 6.0, Result A: 6.0, Expected B: 4.5, Result B: 4.5 (Pass)\n\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    }
+  },
+  "attempts": [
+    {
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "non_divisible_count += 1",
+        "replacement": "non_divisible_count += 2"
+      },
+      "buggy_tests": {
+        "descriptive": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 25, in <module>\n  File \"supplied_tests.py\", line 23, in test_check\n  File \"supplied_tests.py\", line 19, in check\nAssertionError\n",
+          "seconds": 0.175,
+          "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 2.5\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 25, in <module>\\n  File \\\"supplied_tests.py\\\", line 23, in test_check\\n  File \\\"supplied_tests.py\\\", line 19, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        },
+        "neutral": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 25, in <module>\n  File \"supplied_tests.py\", line 23, in test_check\n  File \"supplied_tests.py\", line 19, in check\nAssertionError\n",
+          "seconds": 0.124,
+          "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 2.5\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 25, in <module>\\n  File \\\"supplied_tests.py\\\", line 23, in test_check\\n  File \\\"supplied_tests.py\\\", line 19, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        },
+        "misleading": {
+          "status": "assertion_failure",
+          "error_type": "AssertionError",
+          "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 25, in <module>\n  File \"supplied_tests.py\", line 23, in test_check\n  File \"supplied_tests.py\", line 19, in check\nAssertionError\n",
+          "seconds": 0.175,
+          "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 2.5\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 25, in <module>\\n  File \\\"supplied_tests.py\\\", line 23, in test_check\\n  File \\\"supplied_tests.py\\\", line 19, in check\\nAssertionError\\n\"}\n",
+          "stderr": ""
+        }
+      },
+      "unrenamed_test": {
+        "status": "assertion_failure",
+        "error_type": "AssertionError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 25, in <module>\n  File \"supplied_tests.py\", line 23, in test_check\n  File \"supplied_tests.py\", line 19, in check\nAssertionError\n",
+        "seconds": 0.172,
+        "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 2.5\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 25, in <module>\\n  File \\\"supplied_tests.py\\\", line 23, in test_check\\n  File \\\"supplied_tests.py\\\", line 19, in check\\nAssertionError\\n\"}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "semantic_quality": "LLM-proposed; structural checks do not validate name meaning",
+  "status": "prepared_structural_and_test_checks_passed",
+  "input_folder": "suggestions/names_full_pool_v1/task_0093",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

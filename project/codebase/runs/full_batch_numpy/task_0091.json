@@ -1,0 +1,29 @@
+{
+  "task_id": 91,
+  "original_mceval_id": "Haskell/30",
+  "prompt": "from typing import List, Tuple\n\ndef find_number_triplets(ratio: Tuple[int, int, int]) -> List[Tuple[int, int, int]]:\n    \"\"\"\n    Finds all possible sets of three 3-digit numbers which are permutations of 1 to 9 and are in the ratio A:B:C.\n    If no such sets exist, returns an empty list.\n\n    For example:\n    >>> find_number_triplets((1, 2, 3))\n    [(192, 384, 576), (219, 438, 657), (273, 546, 819), (327, 654, 981)]\n    >>> find_number_triplets((2, 5, 7))\n    []\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    test_cases = [\n        ((1, 2, 3), [(192, 384, 576), (219, 438, 657), (273, 546, 819), (327, 654, 981)]),\n        ((2, 5, 7), []),\n        ((3, 3, 3), []),\n    ]\n\n    for ratios, expected in test_cases:\n        result = candidate(ratios)\n        assert sorted(result) == sorted(expected), f\"Input: {ratios}, Expected: {expected}, Got: {result}\"\n\ndef test_check():\n    check(find_number_triplets)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_number_triplets(ratio: Tuple[int, int, int]) -> List[Tuple[int, int, int]]:\n    \"\"\"\n    Finds all possible sets of three 3-digit numbers which are permutations of 1 to 9 and are in the ratio A:B:C.\n    If no such sets exist, returns an empty list.\n\n    For example:\n    >>> find_number_triplets((1, 2, 3))\n    [(192, 384, 576), (219, 438, 657), (273, 546, 819), (327, 654, 981)]\n    >>> find_number_triplets((2, 5, 7))\n    []\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:29:41.114947+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_number_triplets(ratio: Tuple[int, int, int]) -> List[Tuple[int, int, int]]:\n    from itertools import permutations\n\n    def is_permutation(a: int, b: int, c: int) -> bool:\n        return sorted(str(a)) == sorted(str(b)) == sorted(str(c))\n\n    triplets = []\n    for perm in permutations(range(1, 10), 9):\n        a, b, c = perm[0] * 100 + perm[1] * 10 + perm[2], perm[3] * 100 + perm[4] * 10 + perm[5], perm[6] * 100 + perm[7] * 10 + perm[8]\n        if a % 100 != 0 and b % 100 != 0 and c % 100 != 0 and a * ratio[1] == b * ratio[0] and b * ratio[2] == c * ratio[1]:\n            triplets.append((a, b, c))\n    return triplets\n```",
+  "input_tokens": 221,
+  "output_tokens": 251,
+  "peak_allocated_gpu_mib": 29286.08251953125,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 8.736,
+  "code": "from typing import List, Tuple\n\ndef find_number_triplets(ratio: Tuple[int, int, int]) -> List[Tuple[int, int, int]]:\n    from itertools import permutations\n\n    def is_permutation(a: int, b: int, c: int) -> bool:\n        return sorted(str(a)) == sorted(str(b)) == sorted(str(c))\n\n    triplets = []\n    for perm in permutations(range(1, 10), 9):\n        a, b, c = perm[0] * 100 + perm[1] * 10 + perm[2], perm[3] * 100 + perm[4] * 10 + perm[5], perm[6] * 100 + perm[7] * 10 + perm[8]\n        if a % 100 != 0 and b % 100 != 0 and c % 100 != 0 and a * ratio[1] == b * ratio[0] and b * ratio[2] == c * ratio[1]:\n            triplets.append((a, b, c))\n    return triplets\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.345,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

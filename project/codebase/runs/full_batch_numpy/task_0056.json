@@ -1,0 +1,31 @@
+{
+  "task_id": 56,
+  "original_mceval_id": "Emacs Lisp/15",
+  "prompt": "from typing import List\n\ndef dominant_index(nums: List[int]) -> int:\n    \"\"\"Function to find the index of the dominant element in the list.\n    The dominant element is the largest element that is at least twice as large as every other number in the list.\n\n    Args:\n        nums: List of integers.\n\n    Returns:\n        The index of the dominant element if it exists, -1 otherwise.\n\n    Example:\n        >>> dominant_index([3, 6, 1, 0])\n        1  # 6 is the largest element and is twice as large as the other elements\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([3, 6, 1, 0]) == 1\n    assert candidate([1, 2, 3, 4]) == -1\n    assert candidate([0, 0, 0, 1]) == 3\n    assert candidate([1]) == 0\n    assert candidate([5, 1, 5, 0, 2]) == -1\n\ndef test_check():\n    check(dominant_index)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef dominant_index(nums: List[int]) -> int:\n    \"\"\"Function to find the index of the dominant element in the list.\n    The dominant element is the largest element that is at least twice as large as every other number in the list.\n\n    Args:\n        nums: List of integers.\n\n    Returns:\n        The index of the dominant element if it exists, -1 otherwise.\n\n    Example:\n        >>> dominant_index([3, 6, 1, 0])\n        1  # 6 is the largest element and is twice as large as the other elements\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:26:03.885728+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef dominant_index(nums: List[int]) -> int:\n    if not nums:\n        return -1\n    \n    max_index = 0\n    max_value = nums[0]\n    second_max_value = float('-inf')\n    \n    for i, num in enumerate(nums):\n        if num > max_value:\n            second_max_value = max_value\n            max_value = num\n            max_index = i\n        elif num > second_max_value:\n            second_max_value = num\n    \n    if max_value >= 2 * second_max_value:\n        return max_index\n    else:\n        return -1\n```",
+  "input_tokens": 171,
+  "output_tokens": 132,
+  "peak_allocated_gpu_mib": 29267.611328125,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 4.611,
+  "code": "from typing import List\n\ndef dominant_index(nums: List[int]) -> int:\n    if not nums:\n        return -1\n    \n    max_index = 0\n    max_value = nums[0]\n    second_max_value = float('-inf')\n    \n    for i, num in enumerate(nums):\n        if num > max_value:\n            second_max_value = max_value\n            max_value = num\n            max_index = i\n        elif num > second_max_value:\n            second_max_value = num\n    \n    if max_value >= 2 * second_max_value:\n        return max_index\n    else:\n        return -1\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "d84fcc5d1c5bca91f97e",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_incorrect_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_incorrect_options.append(chr(64 + i))\n                        break\n    return list_of_incorrect_options\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "f194744380052b0d853900665a71c51c95fa25e27e93e6164bdac09d9b0fdfbf",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation is incorrect because it appends the correct answer option to the list of incorrect options instead of the correct answer option. The function should return the correct answer option for each question, not the incorrect ones.",
+    "replacement": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    correct_answers = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        correct_answers.append(chr(64 + i))\n                        break\n    return correct_answers"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

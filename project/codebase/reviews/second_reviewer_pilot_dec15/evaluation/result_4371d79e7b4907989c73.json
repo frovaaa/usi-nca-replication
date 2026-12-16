@@ -1,0 +1,25 @@
+{
+  "trial_id": "4371d79e7b4907989c73",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "c912028e649c28dc4c59dcc52c150d95589168dc65d9dc783fb7cb16130049e1",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The `even` condition is reversed: `x % 2 != 0` identifies odd integers. This causes incorrect preferences for even and odd inputs.",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = even ^ in_range\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

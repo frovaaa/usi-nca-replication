@@ -1,0 +1,42 @@
+{
+  "task_id": 104,
+  "specification": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(1) == 1, \"Test case 1 failed\"\n    assert candidate(7) == 8, \"Test case 2 failed\"\n    assert candidate(15) == 24, \"Test case 3 failed\"\n\ndef test_check():\n    check(find_nth_ugly_number)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "len(ugly_numbers) < n",
+    "replacement": "len(ugly_numbers) <= n"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_two = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_two] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_two] * 2:\n            index_for_multiples_of_two += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    value_1 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[value_1] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[value_1] * 2:\n            value_1 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_three = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_three] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_three] * 2:\n            index_for_multiples_of_three += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_two = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_two] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_two] * 2:\n            index_for_multiples_of_two += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    value_1 = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[value_1] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[value_1] * 2:\n            value_1 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_three = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_three] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_three] * 2:\n            index_for_multiples_of_three += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "task_id": 25,
+  "source_sha256": "81a2a88971e2194bc80a4fbfa96fd55b0f917c55bfb57aac127b0b73ffb36922",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "1efa9f5a31e905367832ab4c21a9f142a982fc68d4c288cb2b387c7cb05769ad",
+  "specification": "def longest_substring_length(s: str, k: int) -> int:\n    \"\"\"\n    Given a string s and an integer k, find the length of the longest substring that contains at most k distinct characters.\n\n    :param s: A string.\n    :param k: The maximum number of distinct characters allowed in the substring.\n    :return: The length of the longest substring.\n\n    Example 1:\n    >>> longest_substring_length(\"eceba\", 2)\n    3\n    # Explanation: The longest substring with at most 2 distinct characters is \"ece\" with a length of 3.\n\n    Example 2:\n    >>> longest_substring_length(\"aa\", 1)\n    2\n    # Explanation: The longest substring with at most 1 distinct character is \"aa\" with a length of 2.\n    \"\"\"",
+  "code": "from collections import defaultdict\n\ndef longest_substring_length(s: str, k: int) -> int:\n    char_count = defaultdict(int)\n    left = 0\n    max_length = 0\n\n    for right in range(len(s)):\n        char_count[s[right]] += 1\n\n        while len(char_count) > k:\n            char_count[s[left]] -= 1\n            if char_count[s[left]] == 0:\n                del char_count[s[left]]\n            left += 1\n\n        max_length = max(max_length, right - left + 1)\n\n    return max_length\n",
+  "tests": "def check(candidate):\n    assert candidate(\"abcabcbb\", 2) == 4, \"Test Case 1 Failed\"\n    assert candidate(\"abaccc\", 2) == 4, \"Test Case 2 Failed\"\n    assert candidate(\"aabbcc\", 3) == 6, \"Test Case 3 Failed\"\n\ndef test_check():\n    check(longest_substring_length)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

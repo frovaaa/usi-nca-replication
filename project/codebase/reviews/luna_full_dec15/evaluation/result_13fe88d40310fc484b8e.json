@@ -1,0 +1,25 @@
+{
+  "trial_id": "13fe88d40310fc484b8e",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    next_index = 0\n    while next_index < len(encoded_sequence):\n        if next_index + 1 < len(encoded_sequence) and int(encoded_sequence[next_index:next_index+2]) <= 26:\n            result.append(chr(int(encoded_sequence[next_index:next_index+2]) + 64))\n            next_index += 2\n        else:\n            result.append(chr(int(encoded_sequence[next_index]) + 64))\n            next_index += 2\n    return ''.join(result)\n",
+  "task_id": 182,
+  "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+  "raw_status": "parsed",
+  "response_sha256": "e391b669c0391ef762288245646438401c858b37ebfb7e8579d3a2db052569f1",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation always takes a two-digit value when it is at most 26, even when that choice does not produce the lexicographically largest result. For example, \"123242526\" becomes \"LXYZ\" rather than the specified \"LCXYZ\". It also skips a digit after taking a single-digit value, so \"102\" is not decoded as \"JB\".",
+    "replacement": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    from functools import lru_cache\n\n    @lru_cache(None)\n    def best(index: int) -> str:\n        if index == len(encoded_sequence):\n            return \"\"\n\n        choices = []\n        one = int(encoded_sequence[index])\n        if 1 <= one <= 9:\n            choices.append(chr(one + 64) + best(index + 1))\n\n        if index + 1 < len(encoded_sequence):\n            two = int(encoded_sequence[index:index + 2])\n            if 10 <= two <= 26:\n                choices.append(chr(two + 64) + best(index + 2))\n\n        return max(choices) if choices else \"\"\n\n    return best(0)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

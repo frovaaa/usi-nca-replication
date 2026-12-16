@@ -1,0 +1,29 @@
+{
+  "task_id": 167,
+  "original_mceval_id": "Racket/7",
+  "prompt": "from typing import List\n\ndef sum_of_words_you_know(words: List[str], chars: str) -> int:\n    \"\"\"\n    Given a list of words 'words' and a string 'chars', representing a character set,\n    this function calculates the sum of the lengths of the words in 'words' that can be\n    formed using the letters in 'chars'. Each letter in 'chars' can only be used once\n    per word.\n\n    Examples:\n    >>> sum_of_words_you_know([\"cat\", \"bt\", \"hat\", \"tree\"], \"atach\")\n    6\n    >>> sum_of_words_you_know([\"hello\", \"world\", \"leetcode\"], \"welldonehoneyr\")\n    10\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([\"cat\", \"bt\", \"hat\", \"tree\"], \"atach\") == 6\n    assert candidate([\"hello\", \"world\", \"leetcode\"], \"welldonehoneyr\") == 10\n    assert candidate([\"apple\", \"orange\", \"banana\"], \"aabbcc\") == 0\n    assert candidate([\"abc\", \"de\", \"fgh\"], \"abcdefgh\") == 8\n    assert candidate([\"a\", \"b\", \"c\"], \"abc\") == 3\n\ndef test_check():\n    check(sum_of_words_you_know)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef sum_of_words_you_know(words: List[str], chars: str) -> int:\n    \"\"\"\n    Given a list of words 'words' and a string 'chars', representing a character set,\n    this function calculates the sum of the lengths of the words in 'words' that can be\n    formed using the letters in 'chars'. Each letter in 'chars' can only be used once\n    per word.\n\n    Examples:\n    >>> sum_of_words_you_know([\"cat\", \"bt\", \"hat\", \"tree\"], \"atach\")\n    6\n    >>> sum_of_words_you_know([\"hello\", \"world\", \"leetcode\"], \"welldonehoneyr\")\n    10\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:38:14.272838+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef sum_of_words_you_know(words: List[str], chars: str) -> int:\n    from collections import Counter\n    \n    def can_form(word: str, chars_count: Counter) -> bool:\n        word_count = Counter(word)\n        for char, count in word_count.items():\n            if chars_count[char] < count:\n                return False\n        return True\n    \n    chars_count = Counter(chars)\n    total_length = 0\n    \n    for word in words:\n        if can_form(word, chars_count):\n            total_length += len(word)\n    \n    return total_length\n```",
+  "input_tokens": 201,
+  "output_tokens": 127,
+  "peak_allocated_gpu_mib": 29278.82958984375,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 4.522,
+  "code": "from typing import List\n\ndef sum_of_words_you_know(words: List[str], chars: str) -> int:\n    from collections import Counter\n    \n    def can_form(word: str, chars_count: Counter) -> bool:\n        word_count = Counter(word)\n        for char, count in word_count.items():\n            if chars_count[char] < count:\n                return False\n        return True\n    \n    chars_count = Counter(chars)\n    total_length = 0\n    \n    for word in words:\n        if can_form(word, chars_count):\n            total_length += len(word)\n    \n    return total_length\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

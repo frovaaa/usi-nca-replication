@@ -1,0 +1,25 @@
+{
+  "trial_id": "228c2dd0db40460d1283",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    least_frequent_char_count = min(char_count.values())\n    return len(s) - least_frequent_char_count\n",
+  "task_id": 136,
+  "case_sha256": "adc661af705e54ba64b9c63d7368208a599fbbeae7d9b95ad2c9d39d6bd87753",
+  "raw_status": "parsed",
+  "response_sha256": "87380ea4a756d4f7dcf8bd790922d4771d8df99c339a33faa57888362c3e0ae9",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the minimum number of changes needed to make the string have the most frequent character, not the least frequent character. The specification asks for the minimum number of rounds to make all characters the same, which means changing all other characters to the most frequent one.",
+    "replacement": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    char_count = Counter(s)\n    most_frequent_char_count = max(char_count.values())\n    return len(s) - most_frequent_char_count"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.176,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

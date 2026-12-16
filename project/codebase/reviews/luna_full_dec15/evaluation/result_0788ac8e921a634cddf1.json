@@ -1,0 +1,25 @@
+{
+  "trial_id": "0788ac8e921a634cddf1",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def calculate_energy(s: str) -> int:\n    longest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_repeated_substring_length, current_energy)\n",
+  "task_id": 105,
+  "case_sha256": "73718fa39e55191941ff0394022277d34a58ae0c2f234963b819d6a73fe3c1cd",
+  "raw_status": "parsed",
+  "response_sha256": "12be32514462d262a13558fb8abe66d81bf50084d871f700bc31c19e9808ce19",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "For an empty string, the implementation returns 1, but there is no non-empty substring, so the energy should be 0.",
+    "replacement": "def calculate_energy(s: str) -> int:\n    if not s:\n        return 0\n\n    longest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_repeated_substring_length, current_energy)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.187,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

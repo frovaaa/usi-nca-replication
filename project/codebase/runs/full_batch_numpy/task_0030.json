@@ -1,0 +1,31 @@
+{
+  "task_id": 30,
+  "original_mceval_id": "Common Lisp/17",
+  "prompt": "def segments_intersect(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float):\n    \"\"\"Define a function that accepts 8 real numbers representing the endpoints of two line segments in two-dimensional space. If the line segments do not intersect, return False, or return a tuple representing the x and y coordinates of the intersection point.\n\n    Example:\n    >>> segments_intersect(0, 0, 1, 1, 1, 0, 0, 1)\n    (0.5, 0.5)\n    \"\"\"",
+  "tests": "def float_near_equal(a, b, eps=1e-9):\n    return abs(a - b) < eps\n\ndef check(candidate):\n    result = candidate(0, 0, 1, 1, 1, 0, 0, 1)\n    assert isinstance(result, tuple) and len(result) == 2\n    x, y = result\n    assert float_near_equal(x, 0.5)\n    assert float_near_equal(y, 0.5)\n    assert candidate(0, 0, 1, 1, 2, 2, 3, 3) is False\n\ndef test_check():\n    check(segments_intersect)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef segments_intersect(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float):\n    \"\"\"Define a function that accepts 8 real numbers representing the endpoints of two line segments in two-dimensional space. If the line segments do not intersect, return False, or return a tuple representing the x and y coordinates of the intersection point.\n\n    Example:\n    >>> segments_intersect(0, 0, 1, 1, 1, 0, 0, 1)\n    (0.5, 0.5)\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:22:56.502888+00:00",
+  "raw_response": "```python\ndef segments_intersect(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float):\n    def ccw(A, B, C):\n        return (C[1]-A[1]) * (B[0]-A[0]) > (B[1]-A[1]) * (C[0]-A[0])\n\n    def intersect(A, B, C, D):\n        return ccw(A, C, D) != ccw(B, C, D) and ccw(A, B, C) != ccw(A, B, D)\n\n    if intersect((x1, y1), (x2, y2), (x3, y3), (x4, y4)):\n        return ((x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / ((y2 - y3) * (x1 - x2) + (y3 - y1) * (x2 - x3)),\n                (y1 * (x2 - x3) + y2 * (x3 - x1) + y3 * (x1 - x2)) / ((y2 - y3) * (x1 - x2) + (y3 - y1) * (x2 - x3)))\n    else:\n        return False\n```",
+  "input_tokens": 183,
+  "output_tokens": 318,
+  "peak_allocated_gpu_mib": 29274.74609375,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 10.886,
+  "code": "def segments_intersect(x1: float, y1: float, x2: float, y2: float, x3: float, y3: float, x4: float, y4: float):\n    def ccw(A, B, C):\n        return (C[1]-A[1]) * (B[0]-A[0]) > (B[1]-A[1]) * (C[0]-A[0])\n\n    def intersect(A, B, C, D):\n        return ccw(A, C, D) != ccw(B, C, D) and ccw(A, B, C) != ccw(A, B, D)\n\n    if intersect((x1, y1), (x2, y2), (x3, y3), (x4, y4)):\n        return ((x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / ((y2 - y3) * (x1 - x2) + (y3 - y1) * (x2 - x3)),\n                (y1 * (x2 - x3) + y2 * (x3 - x1) + y3 * (x1 - x2)) / ((y2 - y3) * (x1 - x2) + (y3 - y1) * (x2 - x3)))\n    else:\n        return False\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 15, in <module>\n  File \"supplied_tests.py\", line 13, in test_check\n  File \"supplied_tests.py\", line 8, in check\nAssertionError\n",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 15, in <module>\\n  File \\\"supplied_tests.py\\\", line 13, in test_check\\n  File \\\"supplied_tests.py\\\", line 8, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

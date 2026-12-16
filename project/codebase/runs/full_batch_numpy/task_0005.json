@@ -1,0 +1,29 @@
+{
+  "task_id": 5,
+  "original_mceval_id": "C#/36",
+  "prompt": "def is_password_secure(password: str) -> str:\n    \"\"\"Determines if a given password is secure based on specific criteria.\n    A secure password must:\n    1. Be at least 8 characters long and no more than 16 characters.\n    2. Include characters from at least three of the following categories:\n       - Uppercase letters (A-Z)\n       - Lowercase letters (a-z)\n       - Numbers (0-9)\n       - Special symbols (~, !, @, #, $, %, ^)\n\n    Examples:\n    >>> is_password_secure(\"Password123!\")\n    \"YES\"\n    >>> is_password_secure(\"short\")\n    \"NO\"\n    >>> is_password_secure(\"LongPasswordWithoutNumbersOrSymbols\")\n    \"NO\"\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"Password123!\") == \"YES\"\n    assert candidate(\"short\") == \"NO\"\n    assert candidate(\"LongPasswordWithoutNumbersOrSymbols\") == \"NO\"\n    assert candidate(\"Good@Pass1\") == \"YES\"\n    assert candidate(\"1234567890\") == \"NO\"\n\ndef test_check():\n    check(is_password_secure)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef is_password_secure(password: str) -> str:\n    \"\"\"Determines if a given password is secure based on specific criteria.\n    A secure password must:\n    1. Be at least 8 characters long and no more than 16 characters.\n    2. Include characters from at least three of the following categories:\n       - Uppercase letters (A-Z)\n       - Lowercase letters (a-z)\n       - Numbers (0-9)\n       - Special symbols (~, !, @, #, $, %, ^)\n\n    Examples:\n    >>> is_password_secure(\"Password123!\")\n    \"YES\"\n    >>> is_password_secure(\"short\")\n    \"NO\"\n    >>> is_password_secure(\"LongPasswordWithoutNumbersOrSymbols\")\n    \"NO\"\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:20:51.357489+00:00",
+  "raw_response": "```python\nimport re\n\ndef is_password_secure(password: str) -> str:\n    if not (8 <= len(password) <= 16):\n        return \"NO\"\n    \n    if not (re.search(r'[A-Z]', password) and re.search(r'[a-z]', password) and re.search(r'\\d', password) and re.search(r'[~!@#$%^]', password)):\n        return \"NO\"\n    \n    return \"YES\"\n```",
+  "input_tokens": 209,
+  "output_tokens": 95,
+  "peak_allocated_gpu_mib": 29284.36767578125,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.47,
+  "code": "import re\n\ndef is_password_secure(password: str) -> str:\n    if not (8 <= len(password) <= 16):\n        return \"NO\"\n    \n    if not (re.search(r'[A-Z]', password) and re.search(r'[a-z]', password) and re.search(r'\\d', password) and re.search(r'[~!@#$%^]', password)):\n        return \"NO\"\n    \n    return \"YES\"\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.183,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

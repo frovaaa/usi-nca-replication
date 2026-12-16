@@ -1,0 +1,29 @@
+{
+  "task_id": 74,
+  "original_mceval_id": "Fortran/19",
+  "prompt": "def day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"1985/1/20\") == 20\n    assert candidate(\"2006/3/12\") == 71\n    assert candidate(\"2000/3/1\") == 61  # Leap year test\n    assert candidate(\"2100/3/1\") == 60  # Non-leap year test (divisible by 100 but not 400)\n\ndef test_check():\n    check(day_of_year)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:27:53.203892+00:00",
+  "raw_response": "```python\nfrom datetime import datetime\n\ndef day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\"\n    date_obj = datetime.strptime(date_string, \"%Y/%m/%d\")\n    return date_obj.timetuple().tm_yday\n```",
+  "input_tokens": 165,
+  "output_tokens": 156,
+  "peak_allocated_gpu_mib": 29265.59130859375,
+  "peak_reserved_gpu_mib": 29462.0,
+  "generation_seconds": 5.423,
+  "code": "from datetime import datetime\n\ndef day_of_year(date_string: str) -> int:\n    \"\"\"\n    Determines the day of the year for a given date in the format YYYY/MM/DD.\n\n    Arguments:\n    - date_string: A string representing a date in the format YYYY/MM/DD.\n\n    Returns:\n    - The day count as an integer, representing the day of the year.\n\n    Examples:\n    >>> day_of_year(\"1985/1/20\")\n    20\n    >>> day_of_year(\"2006/3/12\")\n    71\n    \"\"\"\n    date_obj = datetime.strptime(date_string, \"%Y/%m/%d\")\n    return date_obj.timetuple().tm_yday\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "0b02d8b0264efef00045",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    interval_start = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_start == nums[i - 1]:\n                intervals.append(f\"{interval_start}\")\n            else:\n                intervals.append(f\"{interval_start}->{nums[i - 1]}\")\n            interval_start = nums[i]\n    \n    if interval_start != nums[-1]:\n        intervals.append(f\"{interval_start}\")\n    else:\n        intervals.append(f\"{interval_start}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "b798bd24ce30d09a4ddffe7e86d9cc40d585ff038fda6ba4be58c45844ef8698",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The final interval is formatted incorrectly: a single number is rendered as \"n->n\", while a multi-number interval is rendered as just its start. The final condition is reversed.",
+    "replacement": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n\n    intervals = []\n    interval_start = nums[0]\n\n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_start == nums[i - 1]:\n                intervals.append(f\"{interval_start}\")\n            else:\n                intervals.append(f\"{interval_start}->{nums[i - 1]}\")\n            interval_start = nums[i]\n\n    if interval_start == nums[-1]:\n        intervals.append(f\"{interval_start}\")\n    else:\n        intervals.append(f\"{interval_start}->{nums[-1]}\")\n\n    return intervals"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.142,
+    "stdout": "FindIntervals function passed all tests\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

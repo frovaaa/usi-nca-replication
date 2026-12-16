@@ -1,0 +1,29 @@
+{
+  "task_id": 179,
+  "original_mceval_id": "Ruby/22",
+  "prompt": "def count_prime_pairs(even_number: int) -> int:\n    \"\"\"\n    Calculates the number of different prime pairs whose sum equals a given even number.\n\n    The function accepts a single argument, even_number, which is an even number greater than 6 and less than 32767.\n    It returns the count of distinct prime pairs whose sum equals the given even number.\n    A prime pair is considered distinct if the primes in the pair are different, regardless of their order.\n\n    Example:\n    >>> count_prime_pairs(10)\n    2 # (since 10 can be expressed as 3+7 and 5+5)\n    >>> count_prime_pairs(14)\n    2 # (since 14 can be expressed as 3+11 and 7+7)\n    \"\"\"",
+  "tests": "def test_count_prime_pairs():\n    assert count_prime_pairs(10) == 2\n    assert count_prime_pairs(14) == 2\n    assert count_prime_pairs(20) == 2\n    assert count_prime_pairs(26) == 3\n    assert count_prime_pairs(100) == 6\n    assert count_prime_pairs(1234) == 25\n\n    print('All tests passed!')\n\ntest_count_prime_pairs()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_prime_pairs(even_number: int) -> int:\n    \"\"\"\n    Calculates the number of different prime pairs whose sum equals a given even number.\n\n    The function accepts a single argument, even_number, which is an even number greater than 6 and less than 32767.\n    It returns the count of distinct prime pairs whose sum equals the given even number.\n    A prime pair is considered distinct if the primes in the pair are different, regardless of their order.\n\n    Example:\n    >>> count_prime_pairs(10)\n    2 # (since 10 can be expressed as 3+7 and 5+5)\n    >>> count_prime_pairs(14)\n    2 # (since 14 can be expressed as 3+11 and 7+7)\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:39:24.292747+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef count_prime_pairs(even_number: int) -> int:\n    if even_number <= 6 or even_number >= 32767 or even_number % 2 != 0:\n        raise ValueError(\"Input must be an even number greater than 6 and less than 32767.\")\n    \n    primes = [i for i in range(2, even_number) if is_prime(i)]\n    prime_set = set(primes)\n    count = 0\n    \n    for prime in primes:\n        if prime > even_number // 2:\n            break\n        complement = even_number - prime\n        if complement in prime_set:\n            count += 1\n    \n    return count\n```",
+  "input_tokens": 216,
+  "output_tokens": 256,
+  "peak_allocated_gpu_mib": 29285.3427734375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 8.876,
+  "code": "from typing import List\n\ndef is_prime(n: int) -> bool:\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef count_prime_pairs(even_number: int) -> int:\n    if even_number <= 6 or even_number >= 32767 or even_number % 2 != 0:\n        raise ValueError(\"Input must be an even number greater than 6 and less than 32767.\")\n    \n    primes = [i for i in range(2, even_number) if is_prime(i)]\n    prime_set = set(primes)\n    count = 0\n    \n    for prime in primes:\n        if prime > even_number // 2:\n            break\n        complement = even_number - prime\n        if complement in prime_set:\n            count += 1\n    \n    return count\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

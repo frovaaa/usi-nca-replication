@@ -1,0 +1,25 @@
+{
+  "trial_id": "a9a48caaa485d21fdc84",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            value_1 = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    value_1 += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if value_1 == k or lower == k:\n                consistent_pairs += 2\n\n    return consistent_pairs\n",
+  "task_id": 218,
+  "case_sha256": "81c6fba55789a91bc3b1873ec522bf3041c7673f02cf68669a7bad6155052467",
+  "raw_status": "parsed",
+  "response_sha256": "fa23c0d89b09e2731d8a635c54c198c109383baa16a597c88875ca04f656db56",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "Each consistent pair is counted twice, but the function should count each pair once. For the supplied example, it returns 4 instead of 2.",
+    "replacement": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            if all(rankings[session][i] < rankings[session][j] for session in range(k)) or all(\n                rankings[session][i] > rankings[session][j] for session in range(k)\n            ):\n                consistent_pairs += 1\n\n    return consistent_pairs"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "Test case 1 - Passed\nTest case 2 - Passed\nTest case 3 - Passed\nTest case 4 - Passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

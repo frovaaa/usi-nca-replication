@@ -1,0 +1,25 @@
+{
+  "trial_id": "6764a532018742212826",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    initial_speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 2\n        if time == 1:\n            distance += initial_speed\n        else:\n            initial_speed *= 0.98\n            distance += initial_speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n",
+  "task_id": 46,
+  "case_sha256": "65804a0c3de7d67ec37438139ec537eeb661214f4b6ca7e075c49c1387cadb8d",
+  "raw_status": "parsed",
+  "response_sha256": "8d4093282f388d562f409f6ea4d6b3ed68a34fa7a6410728fb3c3349e15cdfb6",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The fish travels for one-second intervals, but the implementation advances time by 2 each iteration. It also never executes the first-second speed branch, so it uses a decayed speed from the start and can return incorrect results.",
+    "replacement": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    speed = 7.0\n    distance = 0.0\n    time = 0\n\n    while distance < s:\n        time += 1\n        distance += speed\n        speed *= 0.98\n\n    return 'y' if time <= x else 'n'"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.181,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

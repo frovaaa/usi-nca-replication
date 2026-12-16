@@ -1,0 +1,29 @@
+{
+  "task_id": 136,
+  "original_mceval_id": "Pascal/31",
+  "prompt": "def min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate('aab') == 1\n    assert candidate('abc') == 2\n    assert candidate('aaa') == 0\n    assert candidate('zzzzz') == 0\n\ndef test_check():\n    check(min_rounds_to_same_char)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:34:33.683181+00:00",
+  "raw_response": "```python\nfrom collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    max_char_count = max(char_count.values())\n    return len(s) - max_char_count\n```",
+  "input_tokens": 135,
+  "output_tokens": 125,
+  "peak_allocated_gpu_mib": 29253.98876953125,
+  "peak_reserved_gpu_mib": 29446.0,
+  "generation_seconds": 4.363,
+  "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    max_char_count = max(char_count.values())\n    return len(s) - max_char_count\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "e26bb97bf2d3a6d625bc",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "9ccbd685920107791abdf8aaffcb30473d2a5f937a584216372a00eca1f71ed4",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation sets `even` to true for odd integers. This reverses the parity test and produces incorrect preferences, such as for 10.",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = even ^ in_range\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.184,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

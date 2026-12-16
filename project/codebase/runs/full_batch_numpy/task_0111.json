@@ -1,0 +1,31 @@
+{
+  "task_id": 111,
+  "original_mceval_id": "Julia/30",
+  "prompt": "from typing import List\n\ndef calculate_mine_proximity(grid: List[List[str]]) -> List[List[str]]:\n    \"\"\"\n    This function takes a grid representing a Minesweeper field and calculates the number\n    of adjacent mines for each non-mine cell. The grid is a 2D list of characters, where\n    '*' represents a mine and '?' represents an unknown cell. The function returns a new\n    grid where each '?' is replaced with the count of adjacent mines (including diagonals).\n\n    Example:\n    >>> calculate_mine_proximity([['*', '?', '?'], ['?', '?', '?'], ['?', '*', '?']])\n    [['*', '1', '0'], ['2', '2', '1'], ['1', '*', '1']]\n\n    >>> calculate_mine_proximity([['*', '*', '?'], ['?', '?', '?'], ['?', '?', '*']])\n    [['*', '*', '1'], ['2', '3', '2'], ['0', '1', '*']]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([['*', '?', '?'], ['?', '?', '?'], ['?', '*', '?']]) == [['*', '1', '0'], ['2', '2', '1'], ['1', '*', '1']]\n    assert candidate([['*', '*', '?'], ['?', '?', '?'], ['?', '?', '*']]) == [['*', '*', '1'], ['2', '3', '2'], ['0', '1', '*']]\n    assert candidate([['?', '?', '?'], ['?', '*', '?'], ['?', '?', '?']]) == [['1', '1', '1'], ['1', '*', '1'], ['1', '1', '1']]\n\ndef test_check():\n    check(calculate_mine_proximity)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef calculate_mine_proximity(grid: List[List[str]]) -> List[List[str]]:\n    \"\"\"\n    This function takes a grid representing a Minesweeper field and calculates the number\n    of adjacent mines for each non-mine cell. The grid is a 2D list of characters, where\n    '*' represents a mine and '?' represents an unknown cell. The function returns a new\n    grid where each '?' is replaced with the count of adjacent mines (including diagonals).\n\n    Example:\n    >>> calculate_mine_proximity([['*', '?', '?'], ['?', '?', '?'], ['?', '*', '?']])\n    [['*', '1', '0'], ['2', '2', '1'], ['1', '*', '1']]\n\n    >>> calculate_mine_proximity([['*', '*', '?'], ['?', '?', '?'], ['?', '?', '*']])\n    [['*', '*', '1'], ['2', '3', '2'], ['0', '1', '*']]\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:31:51.089684+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef calculate_mine_proximity(grid: List[List[str]]) -> List[List[str]]:\n    rows, cols = len(grid), len(grid[0])\n    result = [['?' for _ in range(cols)] for _ in range(rows)]\n\n    def count_adjacent_mines(x, y):\n        count = 0\n        for i in range(max(0, x-1), min(rows, x+2)):\n            for j in range(max(0, y-1), min(cols, y+2)):\n                if grid[i][j] == '*':\n                    count += 1\n        return count\n\n    for i in range(rows):\n        for j in range(cols):\n            if grid[i][j] == '?':\n                result[i][j] = str(count_adjacent_mines(i, j))\n\n    return result\n```",
+  "input_tokens": 253,
+  "output_tokens": 179,
+  "peak_allocated_gpu_mib": 29298.271484375,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 6.286,
+  "code": "from typing import List\n\ndef calculate_mine_proximity(grid: List[List[str]]) -> List[List[str]]:\n    rows, cols = len(grid), len(grid[0])\n    result = [['?' for _ in range(cols)] for _ in range(rows)]\n\n    def count_adjacent_mines(x, y):\n        count = 0\n        for i in range(max(0, x-1), min(rows, x+2)):\n            for j in range(max(0, y-1), min(cols, y+2)):\n                if grid[i][j] == '*':\n                    count += 1\n        return count\n\n    for i in range(rows):\n        for j in range(cols):\n            if grid[i][j] == '?':\n                result[i][j] = str(count_adjacent_mines(i, j))\n\n    return result\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

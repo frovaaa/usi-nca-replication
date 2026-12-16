@@ -1,0 +1,29 @@
+{
+  "task_id": 131,
+  "original_mceval_id": "PHP/37",
+  "prompt": "from typing import List\nimport itertools\n\ndef generate_permutations(s: str) -> List[str]:\n    \"\"\"\n    Question Description:\n    You are given a string consisting of distinct lowercase letters. Your task is to write a function generate_permutations that generates all possible permutations of the input string and returns them in lexicographical order.\n\n    Args:\n        s: A string consisting of distinct lowercase letters, where the length of the string is at most 6.\n\n    Returns:\n        A list containing all permutations of the input string, sorted in lexicographical order.\n\n    Example:\n        >>> generate_permutations(\"abc\")\n        ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']\n    \"\"\"",
+  "tests": "def check(candidate):\n    permutations = candidate(\"abc\")\n    assert permutations == [\"abc\", \"acb\", \"bac\", \"bca\", \"cab\", \"cba\"]\n    permutations = candidate(\"abcd\")\n    assert permutations == [\n        \"abcd\",\"abdc\",\"acbd\",\"acdb\",\"adbc\",\"adcb\",\n        \"bacd\",\"badc\",\"bcad\",\"bcda\",\"bdac\",\"bdca\",\n        \"cabd\",\"cadb\",\"cbad\",\"cbda\",\"cdab\",\"cdba\",\n        \"dabc\",\"dacb\",\"dbac\",\"dbca\",\"dcab\",\"dcba\"\n    ]\n\ndef test_check():\n    check(generate_permutations)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\nimport itertools\n\ndef generate_permutations(s: str) -> List[str]:\n    \"\"\"\n    Question Description:\n    You are given a string consisting of distinct lowercase letters. Your task is to write a function generate_permutations that generates all possible permutations of the input string and returns them in lexicographical order.\n\n    Args:\n        s: A string consisting of distinct lowercase letters, where the length of the string is at most 6.\n\n    Returns:\n        A list containing all permutations of the input string, sorted in lexicographical order.\n\n    Example:\n        >>> generate_permutations(\"abc\")\n        ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:34:04.632394+00:00",
+  "raw_response": "```python\nfrom typing import List\nimport itertools\n\ndef generate_permutations(s: str) -> List[str]:\n    \"\"\"\n    Question Description:\n    You are given a string consisting of distinct lowercase letters. Your task is to write a function generate_permutations that generates all possible permutations of the input string and returns them in lexicographical order.\n\n    Args:\n        s: A string consisting of distinct lowercase letters, where the length of the string is at most 6.\n\n    Returns:\n        A list containing all permutations of the input string, sorted in lexicographical order.\n\n    Example:\n        >>> generate_permutations(\"abc\")\n        ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']\n    \"\"\"\n    return sorted([''.join(p) for p in itertools.permutations(s)])\n```",
+  "input_tokens": 193,
+  "output_tokens": 167,
+  "peak_allocated_gpu_mib": 29276.14013671875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 5.861,
+  "code": "from typing import List\nimport itertools\n\ndef generate_permutations(s: str) -> List[str]:\n    \"\"\"\n    Question Description:\n    You are given a string consisting of distinct lowercase letters. Your task is to write a function generate_permutations that generates all possible permutations of the input string and returns them in lexicographical order.\n\n    Args:\n        s: A string consisting of distinct lowercase letters, where the length of the string is at most 6.\n\n    Returns:\n        A list containing all permutations of the input string, sorted in lexicographical order.\n\n    Example:\n        >>> generate_permutations(\"abc\")\n        ['abc', 'acb', 'bac', 'bca', 'cab', 'cba']\n    \"\"\"\n    return sorted([''.join(p) for p in itertools.permutations(s)])\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

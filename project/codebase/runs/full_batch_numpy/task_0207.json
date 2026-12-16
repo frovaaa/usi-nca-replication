@@ -1,0 +1,31 @@
+{
+  "task_id": 207,
+  "original_mceval_id": "Shell/29",
+  "prompt": "def arrange_cards_for_max_number(cards: str) -> int:\n    \"\"\"\n    This function arranges cards with numbers 0 and 5 to form the largest number divisible by 90.\n    If it's not possible to form such a number, the function returns -1.\n    Input: A string of numbers (only 0s and 5s) representing the cards.\n    Output: The largest number divisible by 90 that can be formed, or -1 if it's not possible.\n    Example Usage:\n    >>> arrange_cards_for_max_number(\"5 0 5 0\")\n    0\n    >>> arrange_cards_for_max_number(\"5 5 5 5 5 5 5 5 0 5 5\")\n    5555555550\n    >>> arrange_cards_for_max_number(\"5 5\")\n    -1\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(\"5 0 5 0\") == 0\n    assert candidate(\"5 5 5 5 5 5 5 5 0 5 5\") == 5555555550\n    assert candidate(\"5 5\") == -1\n    assert candidate(\"0 0 0\") == 0\n    assert candidate(\"5 5 5 5 5 5 5 5 5 0\") == 5555555550\n\ndef test_check():\n    check(arrange_cards_for_max_number)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef arrange_cards_for_max_number(cards: str) -> int:\n    \"\"\"\n    This function arranges cards with numbers 0 and 5 to form the largest number divisible by 90.\n    If it's not possible to form such a number, the function returns -1.\n    Input: A string of numbers (only 0s and 5s) representing the cards.\n    Output: The largest number divisible by 90 that can be formed, or -1 if it's not possible.\n    Example Usage:\n    >>> arrange_cards_for_max_number(\"5 0 5 0\")\n    0\n    >>> arrange_cards_for_max_number(\"5 5 5 5 5 5 5 5 0 5 5\")\n    5555555550\n    >>> arrange_cards_for_max_number(\"5 5\")\n    -1\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:42:38.319100+00:00",
+  "raw_response": "```python\ndef arrange_cards_for_max_number(cards: str) -> int:\n    from collections import Counter\n    \n    # Count the number of 0s and 5s\n    count = Counter(cards.split())\n    \n    # Check if it's possible to form a number divisible by 90\n    if count['0'] == 0 and count['5'] < 2:\n        return -1\n    \n    # If there are no 0s, we can only form a number divisible by 5\n    if count['0'] == 0:\n        return int('5' * count['5'])\n    \n    # If there are no 5s, we can only form a number divisible by 9\n    if count['5'] == 0:\n        if count['0'] >= 2:\n            return int('0' * 2)\n        else:\n            return -1\n    \n    # Form the largest number divisible by 90\n    # We need at least two 5s and at least two 0s\n    result = '5' * (count['5'] - 2) + '0' * 2 + '5' * 2\n    return int(result)\n```",
+  "input_tokens": 235,
+  "output_tokens": 254,
+  "peak_allocated_gpu_mib": 29291.36474609375,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 8.801,
+  "code": "def arrange_cards_for_max_number(cards: str) -> int:\n    from collections import Counter\n    \n    # Count the number of 0s and 5s\n    count = Counter(cards.split())\n    \n    # Check if it's possible to form a number divisible by 90\n    if count['0'] == 0 and count['5'] < 2:\n        return -1\n    \n    # If there are no 0s, we can only form a number divisible by 5\n    if count['0'] == 0:\n        return int('5' * count['5'])\n    \n    # If there are no 5s, we can only form a number divisible by 9\n    if count['5'] == 0:\n        if count['0'] >= 2:\n            return int('0' * 2)\n        else:\n            return -1\n    \n    # Form the largest number divisible by 90\n    # We need at least two 5s and at least two 0s\n    result = '5' * (count['5'] - 2) + '0' * 2 + '5' * 2\n    return int(result)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.133,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

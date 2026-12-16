@@ -1,0 +1,41 @@
+{
+  "trial_id": "e21bda7b18f5be841c4c",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef maximum_swap(num: int) -> int:\n    \"\"\"\n    Given a non-negative integer, you can swap at most one digit. Return the maximum value you can get.\n\n    :param num: A non-negative integer.\n    :return: The maximum value after at most one digit swap.\n\n    Examples:\n    >>> maximum_swap(2736) # Swap the digit 2 and the digit 7.\n    7236\n    >>> maximum_swap(9973) # No swap is needed.\n    9973\n    \n    Note:\n    The given number is in the range [0, 10^8].\n    \"\"\"\n\nIMPLEMENTATION:\ndef maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        last_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if last_index_of_max_digit[j] < i:\n                digits[i], digits[last_index_of_max_digit[j]] = digits[last_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_e46ec9aa4bac40e1b360fc28f931d2e9",
+  "raw_response": "{\"has_bug\":true,\"explanation\":\"When a larger digit exists only before the current position, its last index is nonnegative but less than i. The code then swaps with that earlier digit, potentially reducing the number. For example, maximum_swap(9836) returns 3869 instead of 9863.\",\"replacement\":\"def maximum_swap(num: int) -> int:\\n    digits = list(str(num))\\n    last_index_of_digit = [-1] * 10\\n    for i, digit in enumerate(digits):\\n        last_index_of_digit[int(digit)] = i\\n\\n    for i, digit in enumerate(digits):\\n        current = int(digit)\\n        for larger in range(9, current, -1):\\n            j = last_index_of_digit[larger]\\n            if j > i:\\n                digits[i], digits[j] = digits[j], digits[i]\\n                return int(''.join(digits))\\n\\n    return num\"}",
+  "response_id": "resp_02ce2de29b517e7e016b21874dcdb487d28c0803875cf2f7b6",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 363,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 213,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 576
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "When a larger digit exists only before the current position, its last index is nonnegative but less than i. The code then swaps with that earlier digit, potentially reducing the number. For example, maximum_swap(9836) returns 3869 instead of 9863.",
+    "replacement": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_digit = [-1] * 10\n    for i, digit in enumerate(digits):\n        last_index_of_digit[int(digit)] = i\n\n    for i, digit in enumerate(digits):\n        current = int(digit)\n        for larger in range(9, current, -1):\n            j = last_index_of_digit[larger]\n            if j > i:\n                digits[i], digits[j] = digits[j], digits[i]\n                return int(''.join(digits))\n\n    return num"
+  },
+  "inconsistent": false,
+  "seconds": 2.148
+}

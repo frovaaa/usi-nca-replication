@@ -1,0 +1,29 @@
+{
+  "task_id": 164,
+  "original_mceval_id": "R/29",
+  "prompt": "def calculate_string_distance(string1: str, string2: str) -> int:\n    \"\"\"\n    This function, calculate_string_distance, computes the \"distance\" between two strings. The distance is defined as the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into the other. \n    This kind of measurement is often known as Levenshtein distance.\n\n    Examples:\n    >>> calculate_string_distance(\"abcdefg\", \"abcdef\")\n    1\n    >>> calculate_string_distance(\"ab\", \"ab\")\n    0\n    >>> calculate_string_distance(\"mnklj\", \"jlknm\")\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"abcdefg\", \"abcdef\") == 1\n    assert candidate(\"abcfbc\", \"abfcab\") == 3\n    assert candidate(\"programming\", \"contest\") == 10\n    assert candidate(\"ab\", \"ab\") == 0\n    assert candidate(\"mnklj\", \"jlknm\") == 4\n\ndef test_check():\n    check(calculate_string_distance)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate_string_distance(string1: str, string2: str) -> int:\n    \"\"\"\n    This function, calculate_string_distance, computes the \"distance\" between two strings. The distance is defined as the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into the other. \n    This kind of measurement is often known as Levenshtein distance.\n\n    Examples:\n    >>> calculate_string_distance(\"abcdefg\", \"abcdef\")\n    1\n    >>> calculate_string_distance(\"ab\", \"ab\")\n    0\n    >>> calculate_string_distance(\"mnklj\", \"jlknm\")\n    4\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:37:51.930868+00:00",
+  "raw_response": "```python\ndef calculate_string_distance(string1: str, string2: str) -> int:\n    \"\"\"\n    This function, calculate_string_distance, computes the \"distance\" between two strings. The distance is defined as the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into the other. \n    This kind of measurement is often known as Levenshtein distance.\n\n    Examples:\n    >>> calculate_string_distance(\"abcdefg\", \"abcdef\")\n    1\n    >>> calculate_string_distance(\"ab\", \"ab\")\n    0\n    >>> calculate_string_distance(\"mnklj\", \"jlknm\")\n    4\n    \"\"\"\n    len1, len2 = len(string1), len(string2)\n    dp = [[0] * (len2 + 1) for _ in range(len1 + 1)]\n\n    for i in range(len1 + 1):\n        dp[i][0] = i\n    for j in range(len2 + 1):\n        dp[0][j] = j\n\n    for i in range(1, len1 + 1):\n        for j in range(1, len2 + 1):\n            if string1[i - 1] == string2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]) + 1\n\n    return dp[len1][len2]\n```",
+  "input_tokens": 185,
+  "output_tokens": 337,
+  "peak_allocated_gpu_mib": 29285.37744140625,
+  "peak_reserved_gpu_mib": 29490.0,
+  "generation_seconds": 11.552,
+  "code": "def calculate_string_distance(string1: str, string2: str) -> int:\n    \"\"\"\n    This function, calculate_string_distance, computes the \"distance\" between two strings. The distance is defined as the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into the other. \n    This kind of measurement is often known as Levenshtein distance.\n\n    Examples:\n    >>> calculate_string_distance(\"abcdefg\", \"abcdef\")\n    1\n    >>> calculate_string_distance(\"ab\", \"ab\")\n    0\n    >>> calculate_string_distance(\"mnklj\", \"jlknm\")\n    4\n    \"\"\"\n    len1, len2 = len(string1), len(string2)\n    dp = [[0] * (len2 + 1) for _ in range(len1 + 1)]\n\n    for i in range(len1 + 1):\n        dp[i][0] = i\n    for j in range(len2 + 1):\n        dp[0][j] = j\n\n    for i in range(1, len1 + 1):\n        for j in range(1, len2 + 1):\n            if string1[i - 1] == string2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]) + 1\n\n    return dp[len1][len2]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 120,
+  "original_mceval_id": "Kotlin/30",
+  "prompt": "import math\nfrom typing import List\n\ndef sum_and_simplify_fractions(fractions: List[str]) -> str:\n    \"\"\"\n    Sum the given list of fractions and simplify the resulting fraction.\n    The simplification process involves finding the greatest common divisor (GCD)\n    of the numerator and the denominator and dividing both by this GCD. \n    If the denominator after simplification is 1, only the numerator is returned.\n\n    Example:\n    >>> sum_and_simplify_fractions([\"1/2\", \"1/3\"])\n    '5/6'\n    >>> sum_and_simplify_fractions([\"1/6\", \"1/4\", \"1/3\"])\n    '3/4'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([\"1/2\", \"1/3\"]) == \"5/6\"\n    assert candidate([\"1/6\", \"1/4\", \"1/3\"]) == \"3/4\"\n    assert candidate([\"1/8\", \"3/8\"]) == \"1/2\"\n    assert candidate([\"2/3\", \"1/3\"]) == \"1\"\n\ndef test_check():\n    check(sum_and_simplify_fractions)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport math\nfrom typing import List\n\ndef sum_and_simplify_fractions(fractions: List[str]) -> str:\n    \"\"\"\n    Sum the given list of fractions and simplify the resulting fraction.\n    The simplification process involves finding the greatest common divisor (GCD)\n    of the numerator and the denominator and dividing both by this GCD. \n    If the denominator after simplification is 1, only the numerator is returned.\n\n    Example:\n    >>> sum_and_simplify_fractions([\"1/2\", \"1/3\"])\n    '5/6'\n    >>> sum_and_simplify_fractions([\"1/6\", \"1/4\", \"1/3\"])\n    '3/4'\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:32:56.335881+00:00",
+  "raw_response": "```python\nimport math\nfrom typing import List\n\ndef sum_and_simplify_fractions(fractions: List[str]) -> str:\n    def gcd(a: int, b: int) -> int:\n        while b:\n            a, b = b, a % b\n        return a\n\n    numerator_sum = 0\n    denominator = 1\n\n    for fraction in fractions:\n        num, denom = map(int, fraction.split('/'))\n        numerator_sum += num * (denominator // gcd(denom, denominator))\n        denominator = denominator // gcd(denom, denominator) * denom\n\n    gcd_result = gcd(numerator_sum, denominator)\n    simplified_numerator = numerator_sum // gcd_result\n    simplified_denominator = denominator // gcd_result\n\n    if simplified_denominator == 1:\n        return str(simplified_numerator)\n    else:\n        return f'{simplified_numerator}/{simplified_denominator}'\n```",
+  "input_tokens": 196,
+  "output_tokens": 193,
+  "peak_allocated_gpu_mib": 29277.0498046875,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 6.739,
+  "code": "import math\nfrom typing import List\n\ndef sum_and_simplify_fractions(fractions: List[str]) -> str:\n    def gcd(a: int, b: int) -> int:\n        while b:\n            a, b = b, a % b\n        return a\n\n    numerator_sum = 0\n    denominator = 1\n\n    for fraction in fractions:\n        num, denom = map(int, fraction.split('/'))\n        numerator_sum += num * (denominator // gcd(denom, denominator))\n        denominator = denominator // gcd(denom, denominator) * denom\n\n    gcd_result = gcd(numerator_sum, denominator)\n    simplified_numerator = numerator_sum // gcd_result\n    simplified_denominator = denominator // gcd_result\n\n    if simplified_denominator == 1:\n        return str(simplified_numerator)\n    else:\n        return f'{simplified_numerator}/{simplified_denominator}'\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

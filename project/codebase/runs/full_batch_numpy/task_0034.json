@@ -1,0 +1,29 @@
+{
+  "task_id": 34,
+  "original_mceval_id": "Common Lisp/35",
+  "prompt": "def construct_preorder(inorder: str, postorder: str) -> str:\n    \"\"\"This function reconstructs the preorder traversal of a binary tree from its inorder and postorder traversals.\n    The nodes of the binary tree are represented by distinct uppercase letters.\n    It is assumed that the tree has no more than 8 nodes.\n    Example:\n    >>> construct_preorder(\"DBEAC\", \"DEBCA\")\n    'ABCDE'\n    >>> construct_preorder(\"HGFEIDBA\", \"HGFIEDBA\")\n    'ABDEFGHI'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"DBEAC\", \"DEBCA\") == \"ABDEC\"\n    assert candidate(\"HGFEIDBA\", \"HGFIEDBA\") == \"ABDEFGHI\"\n    assert candidate(\"BADC\", \"BDCA\") == \"ABCD\"\n    assert candidate(\"FBAEDC\", \"FBEADC\") == \"CDABFE\"\n    assert candidate(\"A\", \"A\") == \"A\"\n\ndef test_check():\n    check(construct_preorder)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef construct_preorder(inorder: str, postorder: str) -> str:\n    \"\"\"This function reconstructs the preorder traversal of a binary tree from its inorder and postorder traversals.\n    The nodes of the binary tree are represented by distinct uppercase letters.\n    It is assumed that the tree has no more than 8 nodes.\n    Example:\n    >>> construct_preorder(\"DBEAC\", \"DEBCA\")\n    'ABCDE'\n    >>> construct_preorder(\"HGFEIDBA\", \"HGFIEDBA\")\n    'ABDEFGHI'\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:23:20.935183+00:00",
+  "raw_response": "```python\ndef construct_preorder(inorder: str, postorder: str) -> str:\n    if not inorder or not postorder:\n        return \"\"\n    \n    root = postorder[-1]\n    root_index = inorder.index(root)\n    \n    left_inorder = inorder[:root_index]\n    right_inorder = inorder[root_index + 1:]\n    \n    left_postorder = postorder[:root_index]\n    right_postorder = postorder[root_index:-1]\n    \n    left_preorder = construct_preorder(left_inorder, left_postorder)\n    right_preorder = construct_preorder(right_inorder, right_postorder)\n    \n    return root + left_preorder + right_preorder\n```",
+  "input_tokens": 163,
+  "output_tokens": 144,
+  "peak_allocated_gpu_mib": 29265.2314453125,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 4.995,
+  "code": "def construct_preorder(inorder: str, postorder: str) -> str:\n    if not inorder or not postorder:\n        return \"\"\n    \n    root = postorder[-1]\n    root_index = inorder.index(root)\n    \n    left_inorder = inorder[:root_index]\n    right_inorder = inorder[root_index + 1:]\n    \n    left_postorder = postorder[:root_index]\n    right_postorder = postorder[root_index:-1]\n    \n    left_preorder = construct_preorder(left_inorder, left_postorder)\n    right_preorder = construct_preorder(right_inorder, right_postorder)\n    \n    return root + left_preorder + right_preorder\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

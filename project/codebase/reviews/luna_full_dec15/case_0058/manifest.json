@@ -1,0 +1,52 @@
+{
+  "task_id": 212,
+  "case_sha256": "64bc093dd757689ef1a3ac04490bebf364918b56725f23981ca41a6a3bfe12c8",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "51f2d7bbc8af1358652f686a126e937a112fc7e5fec3a44f9a7887cf9747b88e",
+  "order_seed": 20261120,
+  "specification": "from typing import List, Tuple\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n",
+  "tests": "def float_near_equal(a, b, eps=1e-9):\n    return abs(a - b) < eps\n\ndef check(candidate):\n    assert float_near_equal(candidate([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)]), 1.0000)\n    assert float_near_equal(candidate([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)]), 1.4142)\n    assert float_near_equal(candidate([(0.0, 0.0), (5.0, 5.0), (1.0, 6.0), (2.0, 1.0)]), 2.2361)\n    assert float_near_equal(candidate([(2.0, 3.0), (4.0, 4.0)]), 2.2361)\n    assert float_near_equal(candidate([(1.5, 1.5), (3.5, 3.5), (5.5, 5.5)]), 2.8284)\n\ndef test_check():\n    check(find_shortest_distance_among_points)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "len(points) < 2",
+    "replacement": "len(points) <= 2"
+  },
+  "trials": [
+    {
+      "trial_id": "603de2d153c4feaaee7d",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) < 2:\n        return 0.0\n\n    shortest_distance_between_points = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < shortest_distance_between_points:\n                shortest_distance_between_points = distance\n\n    return round(shortest_distance_between_points, 4)\n"
+    },
+    {
+      "trial_id": "ad896283b7cc92859286",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) < 2:\n        return 0.0\n\n    value_1 = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < value_1:\n                value_1 = distance\n\n    return round(value_1, 4)\n"
+    },
+    {
+      "trial_id": "ac5e84035c014becdcdc",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) < 2:\n        return 0.0\n\n    longest_distance_between_points = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < longest_distance_between_points:\n                longest_distance_between_points = distance\n\n    return round(longest_distance_between_points, 4)\n"
+    },
+    {
+      "trial_id": "41180af94c983b3606a6",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) <= 2:\n        return 0.0\n\n    shortest_distance_between_points = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < shortest_distance_between_points:\n                shortest_distance_between_points = distance\n\n    return round(shortest_distance_between_points, 4)\n"
+    },
+    {
+      "trial_id": "7628f682a96bb5623cb4",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) <= 2:\n        return 0.0\n\n    value_1 = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < value_1:\n                value_1 = distance\n\n    return round(value_1, 4)\n"
+    },
+    {
+      "trial_id": "ce675956a533ae612b64",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\nimport math\n\ndef find_shortest_distance_among_points(points: List[Tuple[float, float]]) -> float:\n    \"\"\"\n    Finds the shortest distance between any two points in a given set of points in a 2D plane.\n\n    Parameters:\n    points: A list of tuples, where each tuple represents the x and y coordinates of a point.\n\n    Returns:\n    The shortest distance between any two points, rounded to four decimal places.\n\n    Example Usage:\n    >>> find_shortest_distance_among_points([(1.0, 1.0), (1.0, 2.0), (2.0, 2.0)])\n    1.0000\n    >>> find_shortest_distance_among_points([(0.0, 0.0), (3.0, 4.0), (1.0, 1.0)])\n    1.4142\n    \"\"\"\n    if len(points) <= 2:\n        return 0.0\n\n    longest_distance_between_points = float('inf')\n\n    for i in range(len(points)):\n        for j in range(i + 1, len(points)):\n            distance = math.sqrt((points[i][0] - points[j][0]) ** 2 + (points[i][1] - points[j][1]) ** 2)\n            if distance < longest_distance_between_points:\n                longest_distance_between_points = distance\n\n    return round(longest_distance_between_points, 4)\n"
+    }
+  ]
+}

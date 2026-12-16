@@ -1,0 +1,20 @@
+{
+  "trial_id": "65e3acdbafb3001eff14",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "430a6d4a3cf85fa2272089319859e84cfcb1157448e3a6762ec4e5dfbc667261",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "C is specified to like integers satisfying exactly one of the two properties, but the implementation XORs their conjunction with their disjunction. This makes C true when exactly one property holds, except when both are false? In that case both expressions are false, so it is false as intended; however, when both are true, both expressions are true, also false. The expression is equivalent to XOR of the properties, so C is correct. The other preferences also match the specification.",
+    "replacement": null
+  },
+  "inconsistent": true,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

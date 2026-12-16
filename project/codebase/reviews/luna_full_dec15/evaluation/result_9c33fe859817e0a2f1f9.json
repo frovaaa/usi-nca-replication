@@ -1,0 +1,25 @@
+{
+  "trial_id": "9c33fe859817e0a2f1f9",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    value_1 = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                value_1 += 1\n    return value_1\n",
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "raw_status": "parsed",
+  "response_sha256": "394d730efa1b531515ef234bbdc4ba818c52d686a6b046bcd596f48b23ccd728",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation ignores `edges_count` and uses every supplied edge. The specification says to select from the stated number of edges, so extra arguments can incorrectly affect the count (and fewer than `edges_count` arguments should not be silently treated as the full input).",
+    "replacement": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    if len(edges) != edges_count:\n        raise ValueError(\"edges_count must match the number of supplied edges\")\n\n    count = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a * a + b * b > c * c and a * a + c * c > b * b and b * b + c * c > a * a:\n                count += 1\n    return count"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.18,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

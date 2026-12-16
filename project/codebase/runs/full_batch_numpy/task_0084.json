@@ -1,0 +1,29 @@
+{
+  "task_id": 84,
+  "original_mceval_id": "Groovy/24",
+  "prompt": "from typing import List\n\ndef generate_valid_ip_addresses(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible valid IP addresses by inserting '.' in the given string.\n    Each part of the IP address must be a number between 0 and 255 and cannot have leading zeros.\n    >>> generate_valid_ip_addresses(\"25525511135\")\n    ['255.255.11.135', '255.255.111.35']\n    >>> generate_valid_ip_addresses(\"0000\")\n    ['0.0.0.0']\n    >>> generate_valid_ip_addresses(\"101023\")\n    ['1.0.10.23', '1.0.102.3', '10.1.0.23', '10.10.2.3', '101.0.2.3']\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert set(candidate(\"25525511135\")) == set([\"255.255.11.135\", \"255.255.111.35\"])\n    assert set(candidate(\"0000\")) == set([\"0.0.0.0\"])\n    assert set(candidate(\"101023\")) == set([\"1.0.10.23\", \"1.0.102.3\", \"10.1.0.23\", \"10.10.2.3\", \"101.0.2.3\"])\n    assert set(candidate(\"255255255255\")) == set([\"255.255.255.255\"])\n    assert set(candidate(\"1111\")) == set([\"1.1.1.1\"])\n    assert set(candidate(\"010010\")) == set([\"0.10.0.10\", \"0.100.1.0\"])\n\ndef test_check():\n    check(generate_valid_ip_addresses)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef generate_valid_ip_addresses(s: str) -> List[str]:\n    \"\"\"\n    Generate all possible valid IP addresses by inserting '.' in the given string.\n    Each part of the IP address must be a number between 0 and 255 and cannot have leading zeros.\n    >>> generate_valid_ip_addresses(\"25525511135\")\n    ['255.255.11.135', '255.255.111.35']\n    >>> generate_valid_ip_addresses(\"0000\")\n    ['0.0.0.0']\n    >>> generate_valid_ip_addresses(\"101023\")\n    ['1.0.10.23', '1.0.102.3', '10.1.0.23', '10.10.2.3', '101.0.2.3']\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:28:56.004466+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef generate_valid_ip_addresses(s: str) -> List[str]:\n    def is_valid(segment: str) -> bool:\n        return int(segment) <= 255 and (len(segment) == 1 or segment[0] != '0')\n\n    def backtrack(start: int, path: List[str]) -> None:\n        if start == len(s) and len(path) == 4:\n            result.append('.'.join(path))\n            return\n        if len(path) == 4:\n            return\n        for end in range(start + 1, min(start + 4, len(s) + 1)):\n            segment = s[start:end]\n            if is_valid(segment):\n                backtrack(end, path + [segment])\n\n    result = []\n    backtrack(0, [])\n    return result\n```",
+  "input_tokens": 253,
+  "output_tokens": 173,
+  "peak_allocated_gpu_mib": 29298.271484375,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 6.086,
+  "code": "from typing import List\n\ndef generate_valid_ip_addresses(s: str) -> List[str]:\n    def is_valid(segment: str) -> bool:\n        return int(segment) <= 255 and (len(segment) == 1 or segment[0] != '0')\n\n    def backtrack(start: int, path: List[str]) -> None:\n        if start == len(s) and len(path) == 4:\n            result.append('.'.join(path))\n            return\n        if len(path) == 4:\n            return\n        for end in range(start + 1, min(start + 4, len(s) + 1)):\n            segment = s[start:end]\n            if is_valid(segment):\n                backtrack(end, path + [segment])\n\n    result = []\n    backtrack(0, [])\n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

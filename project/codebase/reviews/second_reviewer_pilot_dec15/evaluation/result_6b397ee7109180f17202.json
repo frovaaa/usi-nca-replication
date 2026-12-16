@@ -1,0 +1,25 @@
+{
+  "trial_id": "6b397ee7109180f17202",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    value_1 = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[value_1] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[value_1] * 2:\n            value_1 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+  "task_id": 104,
+  "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1",
+  "raw_status": "parsed",
+  "response_sha256": "dcb82d87956afdd1e2f41fd45a288c9da3d95ed6fda7031c28c73c860299968f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The loop generates n+1 entries and returns the last one, so it returns the (n+1)th ugly number. For example, n=10 returns 15 instead of 12.",
+    "replacement": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"Return the nth ugly number, where 1 is the first.\"\"\"\n    if n <= 0:\n        return 0\n\n    ugly_numbers = [1]\n    i2 = i3 = i5 = 0\n\n    while len(ugly_numbers) < n:\n        next_ugly = min(\n            ugly_numbers[i2] * 2,\n            ugly_numbers[i3] * 3,\n            ugly_numbers[i5] * 5,\n        )\n        ugly_numbers.append(next_ugly)\n\n        if next_ugly == ugly_numbers[i2] * 2:\n            i2 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n\n    return ugly_numbers[-1]\n"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

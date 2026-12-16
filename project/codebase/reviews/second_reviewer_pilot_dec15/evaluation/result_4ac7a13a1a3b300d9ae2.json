@@ -1,0 +1,25 @@
+{
+  "trial_id": "4ac7a13a1a3b300d9ae2",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "76e43f04d0054c16bccfa414908d26f50c300d07b309ef12339fc51c913ad8cb",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation treats odd integers as even (`x % 2 != 0`). It also computes C using the wrong expressions, so C does not indicate whether exactly one property holds. For example, 10 should produce [1, 1, 0, 0], but the implementation returns [0, 1, 1, 0].",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    a = even and in_range\n    b = even or in_range\n    c = even != in_range\n    d = not even and not in_range\n    return [int(a), int(b), int(c), int(d)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

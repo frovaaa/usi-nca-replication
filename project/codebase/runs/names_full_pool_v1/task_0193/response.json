@@ -1,0 +1,39 @@
+{
+  "task_id": 193,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef roman_to_int(roman: str) -> int:\n    \"\"\"\n    Converts a Roman numeral to an integer.\n\n    Examples:\n    >>> roman_to_int(\"III\")\n    3\n    >>> roman_to_int(\"IV\")\n    4\n    >>> roman_to_int(\"IX\")\n    9\n    >>> roman_to_int(\"LVIII\")\n    58\n    >>> roman_to_int(\"MCMXCIV\")\n    1994\n    \"\"\"\n\nIMPLEMENTATION:\ndef roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < prev_value:\n            total -= value\n        else:\n            total += value\n        prev_value = value\n    return total\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:18:25.362683+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "31dcf6ddd54e29229c75f00d8fcb92c2dbb96c63a1f51f8427c7800e28837351",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"prev_value\", \"descriptive\": \"previous_symbol_value\", \"misleading\": \"current_symbol_value\"}\n```",
+  "input_tokens": 367,
+  "output_tokens": 30,
+  "generation_seconds": 1.413,
+  "suggestion": {
+    "original": "prev_value",
+    "descriptive": "previous_symbol_value",
+    "misleading": "current_symbol_value"
+  },
+  "json_fence_removed": true
+}

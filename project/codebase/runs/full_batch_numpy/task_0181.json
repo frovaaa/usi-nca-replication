@@ -1,0 +1,31 @@
+{
+  "task_id": 181,
+  "original_mceval_id": "Rust/8",
+  "prompt": "def sum_of_unique_chars_scores(s: str) -> int:\n    \"\"\"\n    Calculates the sum of scores for all non-empty substrings of a given string, where the score of a substring is defined as the count of characters that appear exactly once in it.\n\n    Arguments:\n    - s: A string consisting of lowercase English letters.\n\n    Returns:\n    - An integer representing the total sum of scores for all non-empty substrings.\n\n    Example:\n    >>> sum_of_unique_chars_scores(\"abc\")\n    10 # (Scores: a=1, b=1, c=1, ab=2, bc=2, abc=3)\n    >>> sum_of_unique_chars_scores(\"aab\")\n    6 # a=1, a=1, b=1, aa=0, ab=2, aab=1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"abc\") == 10  # a=1, b=1, c=1, ab=2, bc=2, abc=3\n    assert candidate(\"aab\") == 6  # a=1, a=1, b=1, aa=0, ab=2, aab=1\n    assert candidate(\"ababc\") == 21\n\ndef test_check():\n    check(sum_of_unique_chars_scores)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef sum_of_unique_chars_scores(s: str) -> int:\n    \"\"\"\n    Calculates the sum of scores for all non-empty substrings of a given string, where the score of a substring is defined as the count of characters that appear exactly once in it.\n\n    Arguments:\n    - s: A string consisting of lowercase English letters.\n\n    Returns:\n    - An integer representing the total sum of scores for all non-empty substrings.\n\n    Example:\n    >>> sum_of_unique_chars_scores(\"abc\")\n    10 # (Scores: a=1, b=1, c=1, ab=2, bc=2, abc=3)\n    >>> sum_of_unique_chars_scores(\"aab\")\n    6 # a=1, a=1, b=1, aa=0, ab=2, aab=1\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:39:39.758362+00:00",
+  "raw_response": "```python\nfrom collections import Counter\n\ndef sum_of_unique_chars_scores(s: str) -> int:\n    total_score = 0\n    n = len(s)\n    char_count = Counter()\n    substring_count = [0] * (n + 1)\n\n    for i in range(n):\n        char_count[s[i]] += 1\n        for j in range(i + 1):\n            if char_count[s[j:i+1]] == 1:\n                substring_count[i - j + 1] += 1\n\n    for length, count in enumerate(substring_count):\n        total_score += length * count\n\n    return total_score\n```",
+  "input_tokens": 220,
+  "output_tokens": 135,
+  "peak_allocated_gpu_mib": 29285.916015625,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 4.804,
+  "code": "from collections import Counter\n\ndef sum_of_unique_chars_scores(s: str) -> int:\n    total_score = 0\n    n = len(s)\n    char_count = Counter()\n    substring_count = [0] * (n + 1)\n\n    for i in range(n):\n        char_count[s[i]] += 1\n        for j in range(i + 1):\n            if char_count[s[j:i+1]] == 1:\n                substring_count[i - j + 1] += 1\n\n    for length, count in enumerate(substring_count):\n        total_score += length * count\n\n    return total_score\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.178,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

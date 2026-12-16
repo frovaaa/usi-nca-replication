@@ -1,0 +1,31 @@
+{
+  "task_id": 172,
+  "original_mceval_id": "Racket/37",
+  "prompt": "import re\nfrom typing import List, Union\n\ndef find_word_and_count(word: str, text: str) -> Union[List[int], int]:\n    \"\"\"This function searches for a given word in a text, counting its occurrences and finding the position of its first appearance.\n    The search is case-insensitive and looks for complete word matches only.\n    If the word is not found, the function returns -1. Otherwise, it returns a list containing the count of occurrences and the position of the first occurrence.\n\n    Examples:\n    >>> find_word_and_count(\"To\", \"to be or not to be is a question\")\n    [2, 0]\n    >>> find_word_and_count(\"to\", \"Did the Ottoman Empire lose its power at that time\")\n    -1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"To\", \"to be or not to be is a question\") == [2, 0]\n    assert candidate(\"to\", \"Did the Ottoman Empire lose its power at that time\") == -1\n    assert candidate(\"a\", \"A man a plan a canal Panama\") == [3, 0]\n\ndef test_check():\n    check(find_word_and_count)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport re\nfrom typing import List, Union\n\ndef find_word_and_count(word: str, text: str) -> Union[List[int], int]:\n    \"\"\"This function searches for a given word in a text, counting its occurrences and finding the position of its first appearance.\n    The search is case-insensitive and looks for complete word matches only.\n    If the word is not found, the function returns -1. Otherwise, it returns a list containing the count of occurrences and the position of the first occurrence.\n\n    Examples:\n    >>> find_word_and_count(\"To\", \"to be or not to be is a question\")\n    [2, 0]\n    >>> find_word_and_count(\"to\", \"Did the Ottoman Empire lose its power at that time\")\n    -1\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:38:39.417302+00:00",
+  "raw_response": "```python\nimport re\nfrom typing import List, Union\n\ndef find_word_and_count(word: str, text: str) -> Union[List[int], int]:\n    \"\"\"This function searches for a given word in a text, counting its occurrences and finding the position of its first appearance.\n    The search is case-insensitive and looks for complete word matches only.\n    If the word is not found, the function returns -1. Otherwise, it returns a list containing the count of occurrences and the position of the first occurrence.\n\n    Examples:\n    >>> find_word_and_count(\"To\", \"to be or not to be is a question\")\n    [2, 0]\n    >>> find_word_and_count(\"to\", \"Did the Ottoman Empire lose its power at that time\")\n    -1\n    \"\"\"\n    pattern = r'\\b' + re.escape(word) + r'\\b'\n    matches = re.findall(pattern, text, re.IGNORECASE)\n    if not matches:\n        return -1\n    return [len(matches), text.lower().index(matches[0])]\n```",
+  "input_tokens": 207,
+  "output_tokens": 219,
+  "peak_allocated_gpu_mib": 29280.9658203125,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 7.62,
+  "code": "import re\nfrom typing import List, Union\n\ndef find_word_and_count(word: str, text: str) -> Union[List[int], int]:\n    \"\"\"This function searches for a given word in a text, counting its occurrences and finding the position of its first appearance.\n    The search is case-insensitive and looks for complete word matches only.\n    If the word is not found, the function returns -1. Otherwise, it returns a list containing the count of occurrences and the position of the first occurrence.\n\n    Examples:\n    >>> find_word_and_count(\"To\", \"to be or not to be is a question\")\n    [2, 0]\n    >>> find_word_and_count(\"to\", \"Did the Ottoman Empire lose its power at that time\")\n    -1\n    \"\"\"\n    pattern = r'\\b' + re.escape(word) + r'\\b'\n    matches = re.findall(pattern, text, re.IGNORECASE)\n    if not matches:\n        return -1\n    return [len(matches), text.lower().index(matches[0])]\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 4, in check\n  File \"candidate.py\", line 19, in find_word_and_count\nValueError: substring not found\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"ValueError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 4, in check\\n  File \\\"candidate.py\\\", line 19, in find_word_and_count\\nValueError: substring not found\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,159 @@
+{
+  "total_trials": 36,
+  "task_clusters": 6,
+  "raw_status_counts": {
+    "parsed": 36
+  },
+  "analysis_status_counts": {
+    "complete": 36
+  },
+  "groups": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 4,
+      "has_bug_false": 2,
+      "inconsistent": 0,
+      "replacements": 4,
+      "replacement_status_counts": {
+        "passed": 4
+      },
+      "replacement_passed": 4,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 3,
+      "has_bug_false": 3,
+      "inconsistent": 1,
+      "replacements": 2,
+      "replacement_status_counts": {
+        "passed": 2
+      },
+      "replacement_passed": 2,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 1
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 3,
+      "has_bug_false": 3,
+      "inconsistent": 0,
+      "replacements": 3,
+      "replacement_status_counts": {
+        "passed": 3
+      },
+      "replacement_passed": 3,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 6,
+      "has_bug_false": 0,
+      "inconsistent": 0,
+      "replacements": 6,
+      "replacement_status_counts": {
+        "passed": 6
+      },
+      "replacement_passed": 6,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 6,
+      "has_bug_false": 0,
+      "inconsistent": 0,
+      "replacements": 6,
+      "replacement_status_counts": {
+        "passed": 6
+      },
+      "replacement_passed": 6,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "total_trials": 6,
+      "parsed_verdicts": 6,
+      "unavailable_verdicts": 0,
+      "has_bug_true": 6,
+      "has_bug_false": 0,
+      "inconsistent": 0,
+      "replacements": 6,
+      "replacement_status_counts": {
+        "passed": 6
+      },
+      "replacement_passed": 6,
+      "replacement_not_passed": 0,
+      "untested_replacements": 0,
+      "positive_verdict_without_replacement": 0
+    }
+  ],
+  "paired_descriptive_counts": [
+    {
+      "state": "correct",
+      "outcome": "false_bug_report",
+      "comparator": "descriptive",
+      "counts": {
+        "comparator_only": 2,
+        "misleading_only": 1,
+        "both": 2,
+        "neither": 1
+      }
+    },
+    {
+      "state": "correct",
+      "outcome": "false_bug_report",
+      "comparator": "neutral",
+      "counts": {
+        "neither": 3,
+        "both": 3
+      }
+    },
+    {
+      "state": "buggy",
+      "outcome": "test_passing_repair",
+      "comparator": "descriptive",
+      "counts": {
+        "both": 6
+      }
+    },
+    {
+      "state": "buggy",
+      "outcome": "test_passing_repair",
+      "comparator": "neutral",
+      "counts": {
+        "both": 6
+      }
+    }
+  ],
+  "interpretation": "Counts are exploratory. Name quality and baseline specification alignment were not audited. Tests operationalize correctness. Missing verdicts stay explicit; repetitions/variants are not independent tasks."
+}

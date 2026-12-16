@@ -1,0 +1,10 @@
+{
+  "task_id": 200,
+  "source_sha256": "ba8482ea81de2f13ecec4de714751f0b3cc6f6d0e7d6f664ce852d829cbccedb",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "0fdef2d93101c16807b8b696363c31613eb33909d89bab70989cc845f98f5536",
+  "specification": "def check_integer_preferences(x: int) -> list[int]:\n    \"\"\"\n    Determines the preferences of four individuals (A, B, C, D) for a given integer 'x'.\n    Each individual has different criteria for liking an integer:\n    - A likes integers that are both even and in the range 5 to 12 (inclusive).\n    - B likes integers that are either even or in the range 5 to 12 (inclusive).\n    - C likes integers that satisfy exactly one of the above two properties.\n    - D likes integers that satisfy neither property.\n    The function returns a list of four elements, each either 0 or 1, representing whether each individual likes the integer 'x'.\n\n    Examples:\n    >>> check_integer_preferences(10)\n    [1, 1, 0, 0]\n    >>> check_integer_preferences(3)\n    [0, 0, 0, 1]\n    >>> check_integer_preferences(13)\n    [0, 0, 0, 1]\n    \"\"\"\n",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    A = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(A), int(B), int(C), int(D)]\n",
+  "tests": "def check(candidate):\n    assert candidate(10) == [1, 1, 0, 0]\n    assert candidate(3) == [0, 0, 0, 1]\n    assert candidate(13) == [0, 0, 0, 1]\n    assert candidate(8) == [1, 1, 0, 0]\n    assert candidate(5) == [0, 1, 1, 0]\n    assert candidate(2) == [0, 1, 1, 0]\n\ndef test_check():\n    check(check_integer_preferences)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

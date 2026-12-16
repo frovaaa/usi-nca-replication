@@ -1,0 +1,29 @@
+{
+  "task_id": 223,
+  "original_mceval_id": "Visual Basic/9",
+  "prompt": "from typing import List\n\ndef next_greater_element(nums1: List[int], nums2: List[int]) -> List[int]:\n    \"\"\"This function finds the next greater element for each element in nums1 from nums2.\n    For each element x in nums1, the next greater element is the first element greater than x\n    to the right of x in nums2. If no such element exists, the answer is -1.\n\n    Examples:\n    >>> next_greater_element([4,1,2], [1,3,4,2])\n    [-1, 3, -1]\n    >>> next_greater_element([2,4], [1,2,3,4])\n    [3, -1]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([4, 1, 2], [1, 3, 4, 2]) == [-1, 3, -1]\n    assert candidate([2, 4], [1, 2, 3, 4]) == [3, -1]\n    assert candidate([1, 3], [3, 1]) == [-1, -1]\n    assert candidate([], [1, 2, 3, 4]) == []\n    assert candidate([1, 2], [1, 2, 3]) == [2, 3]\n    print(\"Pass\")\n\ndef test_check():\n    check(next_greater_element)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef next_greater_element(nums1: List[int], nums2: List[int]) -> List[int]:\n    \"\"\"This function finds the next greater element for each element in nums1 from nums2.\n    For each element x in nums1, the next greater element is the first element greater than x\n    to the right of x in nums2. If no such element exists, the answer is -1.\n\n    Examples:\n    >>> next_greater_element([4,1,2], [1,3,4,2])\n    [-1, 3, -1]\n    >>> next_greater_element([2,4], [1,2,3,4])\n    [3, -1]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:44:27.707780+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef next_greater_element(nums1: List[int], nums2: List[int]) -> List[int]:\n    stack = []\n    next_greater = {}\n    \n    for num in nums2:\n        while stack and stack[-1] < num:\n            next_greater[stack.pop()] = num\n        stack.append(num)\n    \n    return [next_greater.get(num, -1) for num in nums1]\n```",
+  "input_tokens": 196,
+  "output_tokens": 91,
+  "peak_allocated_gpu_mib": 29277.0498046875,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.335,
+  "code": "from typing import List\n\ndef next_greater_element(nums1: List[int], nums2: List[int]) -> List[int]:\n    stack = []\n    next_greater = {}\n    \n    for num in nums2:\n        while stack and stack[-1] < num:\n            next_greater[stack.pop()] = num\n        stack.append(num)\n    \n    return [next_greater.get(num, -1) for num in nums1]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.18,
+    "stdout": "Pass\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

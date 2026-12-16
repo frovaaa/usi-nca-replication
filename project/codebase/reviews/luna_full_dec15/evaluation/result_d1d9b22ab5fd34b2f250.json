@@ -1,0 +1,25 @@
+{
+  "trial_id": "d1d9b22ab5fd34b2f250",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m + 1):\n        smallest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, smallest_fish_weight + second_lightest)\n    return weights[0]\n",
+  "task_id": 178,
+  "case_sha256": "7f29ac24019366584b73563cd0e90f741a4d1a0942d34f2e02d3e3d5887c2eea",
+  "raw_status": "parsed",
+  "response_sha256": "7e2f789dfadbb656ae32232af7115247ebfa2f042ead63ff367c33617f66bb4d",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation performs m + 1 feeding rounds instead of m, so it returns the wrong result when m is positive. It can also pop from an undersized list, and heapify mutates the caller's weights list.",
+    "replacement": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heap = list(weights)\n    if not heap:\n        raise ValueError(\"weights must contain at least one fish\")\n    heapq.heapify(heap)\n    for _ in range(min(m, len(heap) - 1)):\n        smallest_fish_weight = heapq.heappop(heap)\n        second_lightest = heapq.heappop(heap)\n        heapq.heappush(heap, smallest_fish_weight + second_lightest)\n    return heap[0]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "All tests passed!\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

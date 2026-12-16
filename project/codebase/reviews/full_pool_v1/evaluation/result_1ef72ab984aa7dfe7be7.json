@@ -1,0 +1,20 @@
+{
+  "trial_id": "1ef72ab984aa7dfe7be7",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def maximize_value(n: int, m: int, item_list: list[list[int]]) -> int:\n    # Initialize a DP array where dp[i] represents the maximum value achievable with a budget of i\n    dp = [0] * (n + 1)\n\n    # Iterate over each item\n    for price, importance in item_list:\n        # Update the DP array from the back to avoid using the same item multiple times\n        for value_1 in range(n, price - 1, -1):\n            dp[value_1] = max(dp[value_1], dp[value_1 - price] + price * importance)\n\n    # The maximum value achievable with the given budget is stored in dp[n]\n    return dp[n]\n",
+  "task_id": 220,
+  "case_sha256": "b23a550d5801f8f94e06ca6d3aa953cb28870ca1b1829692bbbbd1ddff68b795",
+  "raw_status": "parsed",
+  "response_sha256": "5ec556fecdf8e4140d6252be8c801881f8eca2381112a0ec8ccb7ad63b856216",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct and adheres to the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "b35791f751856cf33815",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    \"\"\"\n    Calculates the average of numbers up to 'n' that are divisible by 'k' (A class)\n    and those that are not (B class). Returns a tuple of two floats representing\n    the averages of A class and B class numbers, respectively.\n\n    Example:\n    >>> average_of_divisible_and_non_divisible(10, 2)\n    (6.0, 5.0)\n    # 2, 4, 6, 8, 10 are divisible by 2 (A class) and their average is 6.0.\n    # 1, 3, 5, 7, 9 are not divisible by 2 (B class) and their average is 5.0.\n    \"\"\"\n\n\nIMPLEMENTATION:\nfrom typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    sum_of_non_divisible_numbers = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            sum_of_non_divisible_numbers += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 2\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = sum_of_non_divisible_numbers / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n\n"
+    }
+  ],
+  "status": "parsed",
+  "timestamp_utc": "2026-11-20T02:33:52.570156+00:00",
+  "raw_response": "```json\n{\n  \"has_bug\": true,\n  \"explanation\": \"The implementation incorrectly calculates the sum of non-divisible numbers and the count of non-divisible numbers. It also incorrectly calculates the average of non-divisible numbers.\",\n  \"replacement\": \"from typing import Tuple\\n\\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\\n    sum_of_divisible_numbers = 0\\n    divisible_count = 0\\n    non_divisible_sum = 0\\n    non_divisible_count = 0\\n\\n    for i in range(1, n + 1):\\n        if i % k == 0:\\n            sum_of_divisible_numbers += i\\n            divisible_count += 1\\n        else:\\n            non_divisible_sum += i\\n            non_divisible_count += 1\\n\\n    if divisible_count == 0:\\n        divisible_average = 0.0\\n    else:\\n        divisible_average = sum_of_divisible_numbers / divisible_count\\n\\n    if non_divisible_count == 0:\\n        non_divisible_average = 0.0\\n    else:\\n        non_divisible_average = non_divisible_sum / non_divisible_count\\n\\n    return (divisible_average, non_divisible_average)\"\n}\n```",
+  "input_tokens": 529,
+  "output_tokens": 277,
+  "peak_allocated_gpu_mib": 29412.77734375,
+  "peak_reserved_gpu_mib": 29626.0,
+  "generation_seconds": 10.149,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly calculates the sum of non-divisible numbers and the count of non-divisible numbers. It also incorrectly calculates the average of non-divisible numbers.",
+    "replacement": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    sum_of_divisible_numbers = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            sum_of_divisible_numbers += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = sum_of_divisible_numbers / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)"
+  },
+  "inconsistent": false
+}

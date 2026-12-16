@@ -1,0 +1,25 @@
+{
+  "trial_id": "8e9e93be1a59cf06a25b",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List, Union\n\ndef previous_permutation(n: int, permutation: str) -> Union[List[int], str]:\n    \"\"\"Find the previous lexicographical permutation of a given sequence.\n    If the current permutation is the first one in lexicographical order, it returns 'ERROR'.\n    The function takes the number of elements and the current permutation as arguments.\n\n    Example usage:\n    >>> previous_permutation(3, \"1 2 3\")\n    'ERROR' # as '1 2 3' is the first permutation.\n\n    >>> previous_permutation(4, \"1 3 4 2\")\n    [1, 3, 2, 4] # as it's the previous permutation in lexicographical order.\n    \"\"\"\n    # Convert the input string to a list of integers\n    perm_list = list(map(int, permutation.split()))\n    \n    # Find the longest non-increasing suffix\n    suffix_start_index = n - 1\n    while suffix_start_index > 0 and perm_list[suffix_start_index - 1] <= perm_list[suffix_start_index]:\n        suffix_start_index -= 1\n    \n    # If the entire list is non-increasing, it's the first permutation\n    if suffix_start_index < 0:\n        return 'ERROR'\n    \n    # Find the rightmost element that is smaller than the pivot\n    j = n - 1\n    while perm_list[j] >= perm_list[suffix_start_index - 1]:\n        j -= 1\n    \n    # Swap the pivot with this element\n    perm_list[suffix_start_index - 1], perm_list[j] = perm_list[j], perm_list[suffix_start_index - 1]\n    \n    # Reverse the suffix\n    perm_list[suffix_start_index:] = reversed(perm_list[suffix_start_index:])\n    \n    return perm_list\n\n"
+    }
+  ],
+  "status": "parsed",
+  "timestamp_utc": "2026-11-20T02:38:20.027405+00:00",
+  "raw_response": "```json\n{\n  \"has_bug\": false,\n  \"explanation\": \"The implementation is functionally correct.\",\n  \"replacement\": null\n}\n```",
+  "input_tokens": 673,
+  "output_tokens": 33,
+  "peak_allocated_gpu_mib": 29470.7548828125,
+  "peak_reserved_gpu_mib": 29596.0,
+  "generation_seconds": 1.898,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "a3bd65a996d3c76f7f44",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_obtuse_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_obtuse_triangles += 1\n    return number_of_obtuse_triangles\n",
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "raw_status": "parsed",
+  "response_sha256": "5816c3d8546304a6116ef9ecfdd59ed01c3b63d1a570dbb741a43ea90d65bb9c",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation counts acute triangles only when all three right-angle inequalities hold, but it does not ensure the triangle inequality sides are ordered consistently; more importantly, the condition actually rejects valid acute triangles whenever an edge is the longest? For an acute triangle, all three squared inequalities must hold, so the logic is correct. However, the result is unaffected by edges_count, which is specified as the number of edges passed; the implementation should use that count to limit selection. As written, extra edge arguments beyond edges_count are included.",
+    "replacement": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    count = 0\n    for a, b, c in combinations(edges[:edges_count], 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                count += 1\n    return count"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

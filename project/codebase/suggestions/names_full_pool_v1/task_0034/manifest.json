@@ -1,0 +1,10 @@
+{
+  "task_id": 34,
+  "source_sha256": "1917bcfb263525fad46a9b470979180298aa8fd393e2dea998bf37072d2c2433",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "d97ce24ae02b83dad131feca04ab319fd35c21668d4f3a298759f881cbffbcfd",
+  "specification": "def construct_preorder(inorder: str, postorder: str) -> str:\n    \"\"\"This function reconstructs the preorder traversal of a binary tree from its inorder and postorder traversals.\n    The nodes of the binary tree are represented by distinct uppercase letters.\n    It is assumed that the tree has no more than 8 nodes.\n    Example:\n    >>> construct_preorder(\"DBEAC\", \"DEBCA\")\n    'ABCDE'\n    >>> construct_preorder(\"HGFEIDBA\", \"HGFIEDBA\")\n    'ABDEFGHI'\n    \"\"\"",
+  "code": "def construct_preorder(inorder: str, postorder: str) -> str:\n    if not inorder or not postorder:\n        return \"\"\n    \n    root = postorder[-1]\n    root_index = inorder.index(root)\n    \n    left_inorder = inorder[:root_index]\n    right_inorder = inorder[root_index + 1:]\n    \n    left_postorder = postorder[:root_index]\n    right_postorder = postorder[root_index:-1]\n    \n    left_preorder = construct_preorder(left_inorder, left_postorder)\n    right_preorder = construct_preorder(right_inorder, right_postorder)\n    \n    return root + left_preorder + right_preorder\n",
+  "tests": "def check(candidate):\n    assert candidate(\"DBEAC\", \"DEBCA\") == \"ABDEC\"\n    assert candidate(\"HGFEIDBA\", \"HGFIEDBA\") == \"ABDEFGHI\"\n    assert candidate(\"BADC\", \"BDCA\") == \"ABCD\"\n    assert candidate(\"FBAEDC\", \"FBEADC\") == \"CDABFE\"\n    assert candidate(\"A\", \"A\") == \"A\"\n\ndef test_check():\n    check(construct_preorder)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

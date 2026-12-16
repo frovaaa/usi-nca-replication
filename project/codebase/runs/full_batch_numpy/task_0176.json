@@ -1,0 +1,31 @@
+{
+  "task_id": 176,
+  "original_mceval_id": "Ruby/12",
+  "prompt": "def max_regex_string_length(regex: str) -> int:\n    \"\"\"\n    Determines the maximum length of a string that can be accepted by a simplified regular expression.\n    The function takes a single argument, regex, which is a string representing a regular expression \n    composed only of 'x', '(', ')', and '|'. The function returns the length of the longest string \n    that can be accepted by this regular expression.\n\n    Example:\n    >>> max_regex_string_length(\"((xx|xxx)x|(x|xx))xx\")\n    6\n    >>> max_regex_string_length(\"x(xx|x)x\")\n    4\n    \"\"\"",
+  "tests": "assert max_regex_string_length(\"((xx|xxx)x|(x|xx))xx\") == 6, 'Test failed'\nassert max_regex_string_length(\"x(xx|x)x\") == 4, 'Test failed'\nassert max_regex_string_length(\"xx|x\") == 2, 'Test failed'\nassert max_regex_string_length(\"(xx|x)(x|xx)\") == 4, 'Test failed'\nassert max_regex_string_length(\"x\") == 1, 'Test failed'\n\nprint('All tests passed!')\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef max_regex_string_length(regex: str) -> int:\n    \"\"\"\n    Determines the maximum length of a string that can be accepted by a simplified regular expression.\n    The function takes a single argument, regex, which is a string representing a regular expression \n    composed only of 'x', '(', ')', and '|'. The function returns the length of the longest string \n    that can be accepted by this regular expression.\n\n    Example:\n    >>> max_regex_string_length(\"((xx|xxx)x|(x|xx))xx\")\n    6\n    >>> max_regex_string_length(\"x(xx|x)x\")\n    4\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:39:06.947305+00:00",
+  "raw_response": "```python\nimport re\n\ndef max_regex_string_length(regex: str) -> int:\n    \"\"\"\n    Determines the maximum length of a string that can be accepted by a simplified regular expression.\n    The function takes a single argument, regex, which is a string representing a regular expression \n    composed only of 'x', '(', ')', and '|'. The function returns the length of the longest string \n    that can be accepted by this regular expression.\n\n    Example:\n    >>> max_regex_string_length(\"((xx|xxx)x|(x|xx))xx\")\n    6\n    >>> max_regex_string_length(\"x(xx|x)x\")\n    4\n    \"\"\"\n    # Replace '|' with '|.*?' to make it a non-greedy match\n    regex = regex.replace('|', '|.*?')\n    # Use re.findall to find all possible strings that match the regex\n    matches = re.findall(regex, 'x' * 100)  # Assuming the maximum possible length is 100\n    # Return the length of the longest match\n    return max(len(match) for match in matches)\n```",
+  "input_tokens": 176,
+  "output_tokens": 231,
+  "peak_allocated_gpu_mib": 29269.6435546875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 7.957,
+  "code": "import re\n\ndef max_regex_string_length(regex: str) -> int:\n    \"\"\"\n    Determines the maximum length of a string that can be accepted by a simplified regular expression.\n    The function takes a single argument, regex, which is a string representing a regular expression \n    composed only of 'x', '(', ')', and '|'. The function returns the length of the longest string \n    that can be accepted by this regular expression.\n\n    Example:\n    >>> max_regex_string_length(\"((xx|xxx)x|(x|xx))xx\")\n    6\n    >>> max_regex_string_length(\"x(xx|x)x\")\n    4\n    \"\"\"\n    # Replace '|' with '|.*?' to make it a non-greedy match\n    regex = regex.replace('|', '|.*?')\n    # Use re.findall to find all possible strings that match the regex\n    matches = re.findall(regex, 'x' * 100)  # Assuming the maximum possible length is 100\n    # Return the length of the longest match\n    return max(len(match) for match in matches)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 1, in <module>\nAssertionError: Test failed\n",
+    "seconds": 0.128,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 1, in <module>\\nAssertionError: Test failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

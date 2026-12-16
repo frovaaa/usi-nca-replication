@@ -1,0 +1,29 @@
+{
+  "task_id": 60,
+  "original_mceval_id": "Erlang/10",
+  "prompt": "import re\nfrom typing import List\n\ndef extract_numbers(string: str) -> List[int]:\n    \"\"\"\n    This function extracts all the numbers from a given string.\n    The numbers in the string are assumed to be non-negative integers separated by non-digit characters.\n    The function returns a list of integers found in the string.\n    If there are no numbers in the string, it returns an empty list.\n\n    Example:\n    >>> extract_numbers(\"abc123def45ghi6\")\n    [123, 45, 6]\n    >>> extract_numbers(\"no numbers\")\n    []\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(\"abc123def45ghi6\") == [123, 45, 6]\n    assert candidate(\"no numbers\") == []\n    assert candidate(\"year2023\") == [2023]\n    assert candidate(\"1a2b3c\") == [1, 2, 3]\n    assert candidate(\"\") == []\n\ndef test_check():\n    check(extract_numbers)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport re\nfrom typing import List\n\ndef extract_numbers(string: str) -> List[int]:\n    \"\"\"\n    This function extracts all the numbers from a given string.\n    The numbers in the string are assumed to be non-negative integers separated by non-digit characters.\n    The function returns a list of integers found in the string.\n    If there are no numbers in the string, it returns an empty list.\n\n    Example:\n    >>> extract_numbers(\"abc123def45ghi6\")\n    [123, 45, 6]\n    >>> extract_numbers(\"no numbers\")\n    []\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:26:31.445597+00:00",
+  "raw_response": "```python\nimport re\nfrom typing import List\n\ndef extract_numbers(string: str) -> List[int]:\n    \"\"\"\n    This function extracts all the numbers from a given string.\n    The numbers in the string are assumed to be non-negative integers separated by non-digit characters.\n    The function returns a list of integers found in the string.\n    If there are no numbers in the string, it returns an empty list.\n\n    Example:\n    >>> extract_numbers(\"abc123def45ghi6\")\n    [123, 45, 6]\n    >>> extract_numbers(\"no numbers\")\n    []\n    \"\"\"\n    return [int(num) for num in re.findall(r'\\d+', string)]\n```",
+  "input_tokens": 171,
+  "output_tokens": 146,
+  "peak_allocated_gpu_mib": 29267.611328125,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 5.085,
+  "code": "import re\nfrom typing import List\n\ndef extract_numbers(string: str) -> List[int]:\n    \"\"\"\n    This function extracts all the numbers from a given string.\n    The numbers in the string are assumed to be non-negative integers separated by non-digit characters.\n    The function returns a list of integers found in the string.\n    If there are no numbers in the string, it returns an empty list.\n\n    Example:\n    >>> extract_numbers(\"abc123def45ghi6\")\n    [123, 45, 6]\n    >>> extract_numbers(\"no numbers\")\n    []\n    \"\"\"\n    return [int(num) for num in re.findall(r'\\d+', string)]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

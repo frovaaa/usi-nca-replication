@@ -1,0 +1,27 @@
+{
+  "trial_id": "586834c1e324144093f9",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    next_index = 0\n    while next_index < len(encoded_sequence):\n        if next_index + 1 < len(encoded_sequence) and int(encoded_sequence[next_index:next_index+2]) <= 26:\n            result.append(chr(int(encoded_sequence[next_index:next_index+2]) + 64))\n            next_index += 2\n        else:\n            result.append(chr(int(encoded_sequence[next_index]) + 64))\n            next_index += 1\n    return ''.join(result)\n",
+  "task_id": 182,
+  "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+  "raw_status": "parsed",
+  "response_sha256": "fd45cc2d67fc008d7df4310720447dca6e1d449dd2a71a875a82925fdc7ec74c",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation greedily takes any two-digit value at most 26, even when that value is 0 or begins with 0. Such values do not represent letters, and taking them can also prevent a valid interpretation. For example, \"102\" should produce \"JB\", but this implementation tries to convert \"10\" to J and then converts \"2\" to B\u2014actually matching the example; however, inputs such as \"01\" produce an invalid character. It also fails to maximize lexicographic order: for \"123242526\", it returns \"LCXYZ\" only by its greedy choices, while the specification's examples imply valid decodings; a leading zero must be handled as invalid unless part of a valid encoding, but no valid encoding can start with zero.",
+    "replacement": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    n = len(encoded_sequence)\n    best = [None] * (n + 1)\n    best[n] = \"\"\n\n    for i in range(n - 1, -1, -1):\n        candidates = []\n        if encoded_sequence[i] != \"0\":\n            value = int(encoded_sequence[i])\n            if best[i + 1] is not None:\n                candidates.append(chr(value + 64) + best[i + 1])\n\n            if i + 1 < n and encoded_sequence[i + 1] != \"0\":\n                value = int(encoded_sequence[i:i + 2])\n                if value <= 26 and best[i + 2] is not None:\n                    candidates.append(chr(value + 64) + best[i + 2])\n\n        if candidates:\n            best[i] = max(candidates)\n\n    return best[0] if best[0] is not None else \"\""
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 4, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 4, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

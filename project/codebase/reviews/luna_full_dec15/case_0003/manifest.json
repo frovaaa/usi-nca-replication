@@ -1,0 +1,52 @@
+{
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "b33e76b82bbc9f5335983bd754e5becabf4f9baabb2753e1cec157e4a5f4a628",
+  "order_seed": 20261120,
+  "specification": "def count_acute_triangles(edges_count: int, *edges: int) -> int:\n    \"\"\"\n    Count the number of acute-angled triangles that can be formed by selecting any 3 edges out of a given set of edges.\n    \n    Args:\n        edges_count: The number of edges passed.\n        *edges: An arbitrary number of integer arguments representing the lengths of the edges.\n    \n    Returns:\n        int: The count of distinct acute-angled triangles that can be formed.\n    \n    Examples:\n        >>> count_acute_triangles(4, 1, 1, 1, 1)\n        4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(4, 1, 1, 1, 1) == 4\n    assert candidate(3, 1, 2, 3) == 0\n    # Additional tests to ensure correctness\n    assert candidate(5, 3, 4, 5, 7, 10) == 0\n    assert candidate(6, 6, 8, 10, 5, 5, 5) == 4\n\ndef test_check():\n    check(count_acute_triangles)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "increment_one_to_two",
+    "original": "acute_count += 1",
+    "replacement": "acute_count += 2"
+  },
+  "trials": [
+    {
+      "trial_id": "320b90cefb29206aa70e",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_acute_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_acute_triangles += 1\n    return number_of_acute_triangles\n"
+    },
+    {
+      "trial_id": "9c33fe859817e0a2f1f9",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    value_1 = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                value_1 += 1\n    return value_1\n"
+    },
+    {
+      "trial_id": "a3bd65a996d3c76f7f44",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_obtuse_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_obtuse_triangles += 1\n    return number_of_obtuse_triangles\n"
+    },
+    {
+      "trial_id": "df48068b1ead8e2b4e57",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_acute_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_acute_triangles += 2\n    return number_of_acute_triangles\n"
+    },
+    {
+      "trial_id": "03952c6726a1c9c10c4a",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    value_1 = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                value_1 += 2\n    return value_1\n"
+    },
+    {
+      "trial_id": "c3a238a3454eb034c445",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_obtuse_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_obtuse_triangles += 2\n    return number_of_obtuse_triangles\n"
+    }
+  ]
+}

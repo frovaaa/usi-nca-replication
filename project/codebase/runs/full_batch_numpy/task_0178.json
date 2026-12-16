@@ -1,0 +1,29 @@
+{
+  "task_id": 178,
+  "original_mceval_id": "Ruby/18",
+  "prompt": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    \"\"\"\n    Calculates the final minimum weight of fish in a simulated feeding game.\n    In this game, there are 'n' fish, each with an initial weight given in the 'weights' list.\n    The game proceeds for 'm' rounds. In each round, the lightest fish eats the second lightest,\n    and its weight becomes the sum of both. The function returns the weight of the lightest fish\n    after 'm' rounds.\n\n    Arguments:\n    m (int): The number of rounds the game will be played.\n    weights (List[int]): A list representing the weights of each fish.\n\n    Example:\n    >>> final_min_weight_fish(1, [1, 2, 3])\n    3\n    >>> final_min_weight_fish(2, [4, 3, 2, 1])\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(1, [1, 2, 3]) == 3\n    assert candidate(2, [4, 3, 2, 1]) == 4\n    assert candidate(2, [5, 4, 3, 2, 1]) == 4\n    assert candidate(2, [3, 2, 1]) == 6\n    assert candidate(3, [1, 2, 3, 4]) == 10\n\ndef test_check():\n    check(final_min_weight_fish)\n    print('All tests passed!')\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    \"\"\"\n    Calculates the final minimum weight of fish in a simulated feeding game.\n    In this game, there are 'n' fish, each with an initial weight given in the 'weights' list.\n    The game proceeds for 'm' rounds. In each round, the lightest fish eats the second lightest,\n    and its weight becomes the sum of both. The function returns the weight of the lightest fish\n    after 'm' rounds.\n\n    Arguments:\n    m (int): The number of rounds the game will be played.\n    weights (List[int]): A list representing the weights of each fish.\n\n    Example:\n    >>> final_min_weight_fish(1, [1, 2, 3])\n    3\n    >>> final_min_weight_fish(2, [4, 3, 2, 1])\n    4\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:39:21.178041+00:00",
+  "raw_response": "```python\nimport heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        lightest = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, lightest + second_lightest)\n    return weights[0]\n```",
+  "input_tokens": 253,
+  "output_tokens": 85,
+  "peak_allocated_gpu_mib": 29298.271484375,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 3.106,
+  "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        lightest = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, lightest + second_lightest)\n    return weights[0]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.182,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

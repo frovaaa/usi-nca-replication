@@ -1,0 +1,20 @@
+{
+  "trial_id": "84b6b14d4cb94b91cf63",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        value_1 = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, value_1 + second_lightest)\n    return weights[0]\n",
+  "task_id": 178,
+  "case_sha256": "7f29ac24019366584b73563cd0e90f741a4d1a0942d34f2e02d3e3d5887c2eea",
+  "raw_status": "parsed",
+  "response_sha256": "d180f459eccd375cdb609b7faeddd04a59f3bee0aeccb6ed2938d774819cbd75",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

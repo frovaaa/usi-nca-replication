@@ -1,0 +1,10 @@
+{
+  "task_id": 178,
+  "source_sha256": "5ba32952ebebe14ac02fa19988e96d52a109b92625886d9daa223c77d85737c0",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "afa2f4a258592c7d4b05aa03171c8932eacce36d10e0077ac66333c79f8b51d2",
+  "specification": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    \"\"\"\n    Calculates the final minimum weight of fish in a simulated feeding game.\n    In this game, there are 'n' fish, each with an initial weight given in the 'weights' list.\n    The game proceeds for 'm' rounds. In each round, the lightest fish eats the second lightest,\n    and its weight becomes the sum of both. The function returns the weight of the lightest fish\n    after 'm' rounds.\n\n    Arguments:\n    m (int): The number of rounds the game will be played.\n    weights (List[int]): A list representing the weights of each fish.\n\n    Example:\n    >>> final_min_weight_fish(1, [1, 2, 3])\n    3\n    >>> final_min_weight_fish(2, [4, 3, 2, 1])\n    4\n    \"\"\"",
+  "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        lightest = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, lightest + second_lightest)\n    return weights[0]\n",
+  "tests": "def check(candidate):\n    assert candidate(1, [1, 2, 3]) == 3\n    assert candidate(2, [4, 3, 2, 1]) == 4\n    assert candidate(2, [5, 4, 3, 2, 1]) == 4\n    assert candidate(2, [3, 2, 1]) == 6\n    assert candidate(3, [1, 2, 3, 4]) == 10\n\ndef test_check():\n    check(final_min_weight_fish)\n    print('All tests passed!')\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

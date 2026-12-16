@@ -1,0 +1,25 @@
+{
+  "trial_id": "75ac8a2f8cd91c193df7",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n",
+  "task_id": 211,
+  "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+  "raw_status": "parsed",
+  "response_sha256": "0371db85f95639c5bf67bc8b9d4aa1e1956510d84b9f1b2b151fb472477a5450",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation computes the third term incorrectly: `diff2` is a sum, not the difference between the last two values. For example, `[3, 7, 5]` is sorted to `[3, 5, 7]`, but the function returns `-2` instead of a valid missing value (1 or 9).",
+    "replacement": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_gap = numbers[1] - numbers[0]\n    second_gap = numbers[2] - numbers[1]\n\n    if first_gap == 2 * second_gap:\n        return numbers[0] + second_gap\n    if second_gap == 2 * first_gap:\n        return numbers[1] + first_gap\n\n    # The missing term is outside the observed range; either endpoint is valid.\n    return numbers[0] - first_gap"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

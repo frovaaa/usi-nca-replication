@@ -1,0 +1,31 @@
+{
+  "task_id": 33,
+  "original_mceval_id": "Common Lisp/32",
+  "prompt": "from typing import List\n\ndef create_largest_number(numbers: List[int]) -> str:\n    \"\"\"This function takes a list of positive integers and rearranges them to form the largest possible number. \n    It does this by concatenating the integers in an order such that their digit-wise combination yields the maximum value.\n    \n    Example:\n    >>> create_largest_number([56, 9, 45])\n    '95645'\n    >>> create_largest_number([5, 50, 56])\n    '56550'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([56, 9, 45]) == \"95645\"\n    assert candidate([5, 50, 56]) == \"56550\"\n    assert candidate([3, 34, 302, 50]) == \"50343302\"\n    assert candidate([10, 2, 23]) == \"23210\"\n    assert candidate([4, 42, 40, 400]) == \"44240400\"\n\ndef test_check():\n    check(create_largest_number)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef create_largest_number(numbers: List[int]) -> str:\n    \"\"\"This function takes a list of positive integers and rearranges them to form the largest possible number. \n    It does this by concatenating the integers in an order such that their digit-wise combination yields the maximum value.\n    \n    Example:\n    >>> create_largest_number([56, 9, 45])\n    '95645'\n    >>> create_largest_number([5, 50, 56])\n    '56550'\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:23:11.931724+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef create_largest_number(numbers: List[int]) -> str:\n    \"\"\"This function takes a list of positive integers and rearranges them to form the largest possible number. \n    It does this by concatenating the integers in an order such that their digit-wise combination yields the maximum value.\n    \n    Example:\n    >>> create_largest_number([56, 9, 45])\n    '95645'\n    >>> create_largest_number([5, 50, 56])\n    '56550'\n    \"\"\"\n    # Convert all integers to strings for easy comparison\n    str_numbers = list(map(str, numbers))\n    \n    # Define a custom comparator to sort the numbers\n    def compare(x, y):\n        return int(y + x) - int(x + y)\n    \n    # Sort the numbers using the custom comparator\n    str_numbers.sort(key=functools.cmp_to_key(compare))\n    \n    # Concatenate the sorted numbers into a single string\n    largest_number = ''.join(str_numbers)\n    \n    # Handle the case where the largest number starts with '0'\n    if largest_number[0] == '0':\n        return '0'\n    \n    return largest_number\n```",
+  "input_tokens": 166,
+  "output_tokens": 262,
+  "peak_allocated_gpu_mib": 29265.708984375,
+  "peak_reserved_gpu_mib": 29480.0,
+  "generation_seconds": 8.999,
+  "code": "from typing import List\n\ndef create_largest_number(numbers: List[int]) -> str:\n    \"\"\"This function takes a list of positive integers and rearranges them to form the largest possible number. \n    It does this by concatenating the integers in an order such that their digit-wise combination yields the maximum value.\n    \n    Example:\n    >>> create_largest_number([56, 9, 45])\n    '95645'\n    >>> create_largest_number([5, 50, 56])\n    '56550'\n    \"\"\"\n    # Convert all integers to strings for easy comparison\n    str_numbers = list(map(str, numbers))\n    \n    # Define a custom comparator to sort the numbers\n    def compare(x, y):\n        return int(y + x) - int(x + y)\n    \n    # Sort the numbers using the custom comparator\n    str_numbers.sort(key=functools.cmp_to_key(compare))\n    \n    # Concatenate the sorted numbers into a single string\n    largest_number = ''.join(str_numbers)\n    \n    # Handle the case where the largest number starts with '0'\n    if largest_number[0] == '0':\n        return '0'\n    \n    return largest_number\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "NameError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 21, in create_largest_number\nNameError: name 'functools' is not defined. Did you forget to import 'functools'\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"NameError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 21, in create_largest_number\\nNameError: name 'functools' is not defined. Did you forget to import 'functools'\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

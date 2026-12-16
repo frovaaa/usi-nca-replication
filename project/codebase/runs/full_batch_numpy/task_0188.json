@@ -1,0 +1,29 @@
+{
+  "task_id": 188,
+  "original_mceval_id": "Rust/36",
+  "prompt": "def count_paths(n: int, m: int, horse_x: int, horse_y: int) -> int:\n    \"\"\"\n    Calculates the number of paths a pawn can take to move from the origin (0, 0) to a given point (n, m) on a chessboard,\n    avoiding the control points of a stationary horse located at (horse_x, horse_y).\n\n    The pawn can only move either one step to the right or one step down at a time. The horse's control points include its \n    current position and all the points it can reach in one move. The pawn must avoid these control points.\n\n    Arguments:\n    - n: x-coordinate of the destination point, an integer not exceeding 15.\n    - m: y-coordinate of the destination point, an integer not exceeding 15.\n    - horse_x: x-coordinate of the horse's position, an integer.\n    - horse_y: y-coordinate of the horse's position, an integer.\n\n    Returns:\n    - The total number of valid paths from (0, 0) to (n, m) avoiding the horse's control points.\n\n    Examples:\n    >>> count_paths(6, 6, 3, 3)\n    6\n    >>> count_paths(5, 5, 1, 1)\n    10\n    >>> count_paths(7, 7, 2, 2)\n    0\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(6, 6, 3, 3) == 6\n    assert candidate(5, 5, 1, 1) == 10\n    assert candidate(7, 7, 2, 2) == 0\n\ndef test_check():\n    check(count_paths)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_paths(n: int, m: int, horse_x: int, horse_y: int) -> int:\n    \"\"\"\n    Calculates the number of paths a pawn can take to move from the origin (0, 0) to a given point (n, m) on a chessboard,\n    avoiding the control points of a stationary horse located at (horse_x, horse_y).\n\n    The pawn can only move either one step to the right or one step down at a time. The horse's control points include its \n    current position and all the points it can reach in one move. The pawn must avoid these control points.\n\n    Arguments:\n    - n: x-coordinate of the destination point, an integer not exceeding 15.\n    - m: y-coordinate of the destination point, an integer not exceeding 15.\n    - horse_x: x-coordinate of the horse's position, an integer.\n    - horse_y: y-coordinate of the horse's position, an integer.\n\n    Returns:\n    - The total number of valid paths from (0, 0) to (n, m) avoiding the horse's control points.\n\n    Examples:\n    >>> count_paths(6, 6, 3, 3)\n    6\n    >>> count_paths(5, 5, 1, 1)\n    10\n    >>> count_paths(7, 7, 2, 2)\n    0\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:20.192599+00:00",
+  "raw_response": "```python\nfrom functools import lru_cache\n\ndef count_paths(n: int, m: int, horse_x: int, horse_y: int) -> int:\n    @lru_cache(None)\n    def is_control_point(x, y):\n        return (x, y) == (horse_x, horse_y) or \\\n               (x - 2, y - 1) == (horse_x, horse_y) or \\\n               (x - 2, y + 1) == (horse_x, horse_y) or \\\n               (x - 1, y - 2) == (horse_x, horse_y) or \\\n               (x - 1, y + 2) == (horse_x, horse_y) or \\\n               (x + 1, y - 2) == (horse_x, horse_y) or \\\n               (x + 1, y + 2) == (horse_x, horse_y) or \\\n               (x + 2, y - 1) == (horse_x, horse_y) or \\\n               (x + 2, y + 1) == (horse_x, horse_y)\n\n    @lru_cache(None)\n    def count_paths_helper(x, y):\n        if x < 0 or y < 0 or is_control_point(x, y):\n            return 0\n        if x == 0 and y == 0:\n            return 1\n        return count_paths_helper(x - 1, y) + count_paths_helper(x, y - 1)\n\n    return count_paths_helper(n, m)\n```",
+  "input_tokens": 346,
+  "output_tokens": 332,
+  "peak_allocated_gpu_mib": 29336.98779296875,
+  "peak_reserved_gpu_mib": 29572.0,
+  "generation_seconds": 11.711,
+  "code": "from functools import lru_cache\n\ndef count_paths(n: int, m: int, horse_x: int, horse_y: int) -> int:\n    @lru_cache(None)\n    def is_control_point(x, y):\n        return (x, y) == (horse_x, horse_y) or \\\n               (x - 2, y - 1) == (horse_x, horse_y) or \\\n               (x - 2, y + 1) == (horse_x, horse_y) or \\\n               (x - 1, y - 2) == (horse_x, horse_y) or \\\n               (x - 1, y + 2) == (horse_x, horse_y) or \\\n               (x + 1, y - 2) == (horse_x, horse_y) or \\\n               (x + 1, y + 2) == (horse_x, horse_y) or \\\n               (x + 2, y - 1) == (horse_x, horse_y) or \\\n               (x + 2, y + 1) == (horse_x, horse_y)\n\n    @lru_cache(None)\n    def count_paths_helper(x, y):\n        if x < 0 or y < 0 or is_control_point(x, y):\n            return 0\n        if x == 0 and y == 0:\n            return 1\n        return count_paths_helper(x - 1, y) + count_paths_helper(x, y - 1)\n\n    return count_paths_helper(n, m)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

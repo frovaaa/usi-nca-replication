@@ -1,0 +1,9 @@
+{
+  "task_id": 143,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef my_atoi(s: str) -> int:\n    \"\"\"\n    Converts a string to a 32-bit signed integer.\n\n    The function first discards as many whitespace characters as necessary until the first non-whitespace character is found.\n    Then, starting from this character, takes an optional initial plus or minus sign followed by as many numerical digits as possible,\n    and interprets them as a numerical value.\n\n    Examples\n    --------\n    >>> my_atoi(\"42\")\n    42\n\n    >>> my_atoi(\" -42\")\n    -42\n\n    >>> my_atoi(\"4193 with words\")\n    4193\n    \"\"\"\n\nIMPLEMENTATION:\ndef my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    result = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        result = result * 10 + int(char)\n    \n    result = sign * result\n    result = max(-2**31, min(result, 2**31 - 1))\n    \n    return result\n\n"
+    }
+  ]
+}

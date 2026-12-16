@@ -1,0 +1,29 @@
+{
+  "task_id": 83,
+  "original_mceval_id": "Groovy/22",
+  "prompt": "from typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Given an m x n matrix, return all elements of the matrix in spiral order.\n    >>> spiral_order([[1,2,3],[4,5,6],[7,8,9]])\n    [1, 2, 3, 6, 9, 8, 7, 4, 5]\n    >>> spiral_order([[1,2,3,4],[5,6,7,8],[9,10,11,12]])\n    [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]\n    assert candidate([[1,2,3,4],[5,6,7,8],[9,10,11,12]]) == [1,2,3,4,8,12,11,10,9,5,6,7]\n    assert candidate([[1,2],[3,4]]) == [1,2,4,3]\n    assert candidate([[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15]]) == [1,2,3,4,5,10,15,14,13,12,11,6,7,8,9]\n    assert candidate([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]) == [1,2,3,4,8,12,16,15,14,13,9,5,6,7,11,10]\n    assert candidate([[1,2,3],[4,5,6],[7,8,9],[10,11,12]]) == [1,2,3,6,9,12,11,10,7,4,5,8]\n    assert candidate([[1,2,3,4,5]]) == [1,2,3,4,5]\n    assert candidate([[1],[2],[3],[4],[5]]) == [1,2,3,4,5]\n\ndef test_check():\n    check(spiral_order)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Given an m x n matrix, return all elements of the matrix in spiral order.\n    >>> spiral_order([[1,2,3],[4,5,6],[7,8,9]])\n    [1, 2, 3, 6, 9, 8, 7, 4, 5]\n    >>> spiral_order([[1,2,3,4],[5,6,7,8],[9,10,11,12]])\n    [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:28:52.380841+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    result = []\n    while matrix:\n        result += matrix.pop(0)\n        if matrix and matrix[0]:\n            for row in matrix:\n                result.append(row.pop())\n        if matrix:\n            result += matrix.pop()[::-1]\n        if matrix and matrix[0]:\n            for row in matrix[::-1]:\n                result.append(row.pop(0))\n    return result\n```",
+  "input_tokens": 210,
+  "output_tokens": 100,
+  "peak_allocated_gpu_mib": 29284.5068359375,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.619,
+  "code": "from typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    result = []\n    while matrix:\n        result += matrix.pop(0)\n        if matrix and matrix[0]:\n            for row in matrix:\n                result.append(row.pop())\n        if matrix:\n            result += matrix.pop()[::-1]\n        if matrix and matrix[0]:\n            for row in matrix[::-1]:\n                result.append(row.pop(0))\n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.172,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 184,
+  "original_mceval_id": "Rust/15",
+  "prompt": "from typing import List, Tuple\n\ndef count_plane_sections(lines: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates the number of distinct sections formed on a plane by a given set of lines.\n\n    Each line is represented by a tuple (slope, y-intercept), following the equation y = slope * x + y-intercept.\n    This function assumes lines are not overlapping and parallel lines do not contribute to new sections.\n\n    Arguments:\n    - lines: A list of tuples, where each tuple represents a line on the plane with its slope and y-intercept as (int, int).\n\n    Returns:\n    - An integer representing the total number of distinct sections formed on the plane.\n\n    Example:\n    >>> count_plane_sections([(1, 1), (2, 2), (3, 3)])\n    6\n    >>> count_plane_sections([(0, 1), (0, 2)])\n    2 # (Parallel lines)\n    >>> count_plane_sections([])\n    0 # (No lines)\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([(1, 1), (2, 2), (3, 3)]) == 6\n    assert candidate([(0, 1), (0, 2)]) == 2\n\ndef test_check():\n    check(count_plane_sections)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef count_plane_sections(lines: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Calculates the number of distinct sections formed on a plane by a given set of lines.\n\n    Each line is represented by a tuple (slope, y-intercept), following the equation y = slope * x + y-intercept.\n    This function assumes lines are not overlapping and parallel lines do not contribute to new sections.\n\n    Arguments:\n    - lines: A list of tuples, where each tuple represents a line on the plane with its slope and y-intercept as (int, int).\n\n    Returns:\n    - An integer representing the total number of distinct sections formed on the plane.\n\n    Example:\n    >>> count_plane_sections([(1, 1), (2, 2), (3, 3)])\n    6\n    >>> count_plane_sections([(0, 1), (0, 2)])\n    2 # (Parallel lines)\n    >>> count_plane_sections([])\n    0 # (No lines)\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:00.698058+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef count_plane_sections(lines: List[Tuple[int, int]]) -> int:\n    if not lines:\n        return 0\n    \n    # Sort lines by slope to handle parallel lines\n    lines.sort(key=lambda x: x[0])\n    \n    # Initialize the count of sections with the number of lines\n    sections = len(lines)\n    \n    # Iterate through the lines to count intersections\n    for i in range(len(lines)):\n        for j in range(i + 1, len(lines)):\n            if lines[i][0] != lines[j][0]:\n                sections += 1\n    \n    return sections\n```",
+  "input_tokens": 260,
+  "output_tokens": 135,
+  "peak_allocated_gpu_mib": 29300.96044921875,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 4.877,
+  "code": "from typing import List, Tuple\n\ndef count_plane_sections(lines: List[Tuple[int, int]]) -> int:\n    if not lines:\n        return 0\n    \n    # Sort lines by slope to handle parallel lines\n    lines.sort(key=lambda x: x[0])\n    \n    # Initialize the count of sections with the number of lines\n    sections = len(lines)\n    \n    # Iterate through the lines to count intersections\n    for i in range(len(lines)):\n        for j in range(i + 1, len(lines)):\n            if lines[i][0] != lines[j][0]:\n                sections += 1\n    \n    return sections\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.18,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

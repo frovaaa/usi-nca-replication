@@ -1,0 +1,29 @@
+{
+  "task_id": 106,
+  "original_mceval_id": "JavaScript/27",
+  "prompt": "def transform_letter_case(letter: str) -> str:\n    \"\"\"\n    Transforms the case of a given letter.\n\n    Args:\n        letter (str): The input letter to be transformed.\n\n    Returns:\n        str: The letter with its case reversed. If the input is lowercase,\n        returns uppercase, and if the input is uppercase, returns lowercase.\n\n    Examples:\n        >>> transform_letter_case('b')\n        'B'\n        >>> transform_letter_case('Z')\n        'z'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate('b') == 'B'\n    assert candidate('B') == 'b'\n    # Additional test cases\n    assert candidate('z') == 'Z'\n    assert candidate('Z') == 'z'\n    assert candidate('m') == 'M'\n    assert candidate('M') == 'm'\n    assert candidate('1') == '1'  # Non-alphabetic, should be unchanged\n    assert candidate('!') == '!'  # Non-alphabetic, should be unchanged\n\ndef test_check():\n    check(transform_letter_case)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef transform_letter_case(letter: str) -> str:\n    \"\"\"\n    Transforms the case of a given letter.\n\n    Args:\n        letter (str): The input letter to be transformed.\n\n    Returns:\n        str: The letter with its case reversed. If the input is lowercase,\n        returns uppercase, and if the input is uppercase, returns lowercase.\n\n    Examples:\n        >>> transform_letter_case('b')\n        'B'\n        >>> transform_letter_case('Z')\n        'z'\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:31:10.271235+00:00",
+  "raw_response": "```python\ndef transform_letter_case(letter: str) -> str:\n    \"\"\"\n    Transforms the case of a given letter.\n\n    Args:\n        letter (str): The input letter to be transformed.\n\n    Returns:\n        str: The letter with its case reversed. If the input is lowercase,\n        returns uppercase, and if the input is uppercase, returns lowercase.\n\n    Examples:\n        >>> transform_letter_case('b')\n        'B'\n        >>> transform_letter_case('Z')\n        'z'\n    \"\"\"\n    return letter.swapcase()\n```",
+  "input_tokens": 147,
+  "output_tokens": 111,
+  "peak_allocated_gpu_mib": 29257.63232421875,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 3.906,
+  "code": "def transform_letter_case(letter: str) -> str:\n    \"\"\"\n    Transforms the case of a given letter.\n\n    Args:\n        letter (str): The input letter to be transformed.\n\n    Returns:\n        str: The letter with its case reversed. If the input is lowercase,\n        returns uppercase, and if the input is uppercase, returns lowercase.\n\n    Examples:\n        >>> transform_letter_case('b')\n        'B'\n        >>> transform_letter_case('Z')\n        'z'\n    \"\"\"\n    return letter.swapcase()\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

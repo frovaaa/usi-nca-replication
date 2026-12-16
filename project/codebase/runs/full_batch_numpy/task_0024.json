@@ -1,0 +1,29 @@
+{
+  "task_id": 24,
+  "original_mceval_id": "CoffeeScript/19",
+  "prompt": "def num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"ABC\") == 15, 'Test Case 1 Failed'\n    assert candidate(\"ABCD\") == 64, 'Test Case 2 Failed'\n    assert candidate(\"XYZ\") == 15, 'Test Case 3 Failed'\n\ndef test_check():\n    check(num_tile_possibilities)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef num_tile_possibilities(tiles: str) -> int:\n    \"\"\"Given a set of letter tiles, each represented by a letter in `tiles`, return the number of possible non-empty letter sequences that can be printed.\n\n    Args:\n        tiles: A string representing the set of letter tiles.\n\n    Returns:\n        The number of possible letter sequences.\n\n    Examples:\n        >>> num_tile_possibilities(\"AAB\")\n        8\n        >>> num_tile_possibilities(\"AAABBC\")\n        188\n        >>> num_tile_possibilities(\"V\")\n        1\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:32.740218+00:00",
+  "raw_response": "```python\nfrom itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    total_possibilities = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            total_possibilities.add(''.join(perm))\n    \n    return len(total_possibilities)\n```",
+  "input_tokens": 171,
+  "output_tokens": 88,
+  "peak_allocated_gpu_mib": 29267.611328125,
+  "peak_reserved_gpu_mib": 29466.0,
+  "generation_seconds": 3.131,
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    total_possibilities = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            total_possibilities.add(''.join(perm))\n    \n    return len(total_possibilities)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.185,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

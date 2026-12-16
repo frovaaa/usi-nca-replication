@@ -1,0 +1,29 @@
+{
+  "task_id": 45,
+  "original_mceval_id": "Elixir/11",
+  "prompt": "from typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([2, 7, 11, 15], 9) == (0, 1)\n    assert candidate([3, 2, 4], 6) == (1, 2)\n    assert candidate([3, 3], 6) == (0, 1)\n\ndef test_check():\n    check(find_indices)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:24:50.926412+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\"\n    num_to_index = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in num_to_index:\n            return (num_to_index[complement], i)\n        num_to_index[num] = i\n    return (-1, -1)\n```",
+  "input_tokens": 214,
+  "output_tokens": 231,
+  "peak_allocated_gpu_mib": 29285.06396484375,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 8.03,
+  "code": "from typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\"\n    num_to_index = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in num_to_index:\n            return (num_to_index[complement], i)\n        num_to_index[num] = i\n    return (-1, -1)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.121,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

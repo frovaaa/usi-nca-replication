@@ -1,0 +1,9 @@
+{
+  "task_id": 12,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    \"\"\"\n    Count the number of acute-angled triangles that can be formed by selecting any 3 edges out of a given set of edges.\n    \n    Args:\n        edges_count: The number of edges passed.\n        *edges: An arbitrary number of integer arguments representing the lengths of the edges.\n    \n    Returns:\n        int: The count of distinct acute-angled triangles that can be formed.\n    \n    Examples:\n        >>> count_acute_triangles(4, 1, 1, 1, 1)\n        4\n    \"\"\"\n\nIMPLEMENTATION:\nfrom itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    acute_count = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                acute_count += 1\n    return acute_count\n\n"
+    }
+  ]
+}

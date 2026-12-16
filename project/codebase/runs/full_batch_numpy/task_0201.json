@@ -1,0 +1,31 @@
+{
+  "task_id": 201,
+  "original_mceval_id": "Shell/6",
+  "prompt": "def evaluate_hand(ranks: str, suits: str) -> str:\n    \"\"\"\n    Evaluate poker hands based on given ranks and suits.\n    The function takes two strings: one for ranks and one for suits, each value separated by spaces.\n    Returns the best hand type: \"Flush\", \"Three of a Kind\", \"Pair\", or \"High Card\".\n    >>> evaluate_hand(\"2 3 4 5 6\", \"H H H H H\")\n    'Flush'\n    >>> evaluate_hand(\"4 4 4 7 8\", \"H D S C H\")\n    'Three of a Kind'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"2 3 4 5 6\", \"H H H H H\") == \"Flush\"\n    assert candidate(\"4 4 4 7 8\", \"H D S C H\") == \"Three of a Kind\"\n    assert candidate(\"5 5 9 10 J\", \"C D H S D\") == \"Pair\"\n    assert candidate(\"2 3 5 8 K\", \"C D H S D\") == \"High Card\"\n\n\ndef test_check():\n    check(evaluate_hand)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef evaluate_hand(ranks: str, suits: str) -> str:\n    \"\"\"\n    Evaluate poker hands based on given ranks and suits.\n    The function takes two strings: one for ranks and one for suits, each value separated by spaces.\n    Returns the best hand type: \"Flush\", \"Three of a Kind\", \"Pair\", or \"High Card\".\n    >>> evaluate_hand(\"2 3 4 5 6\", \"H H H H H\")\n    'Flush'\n    >>> evaluate_hand(\"4 4 4 7 8\", \"H D S C H\")\n    'Three of a Kind'\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:42:08.712696+00:00",
+  "raw_response": "```python\nfrom collections import Counter\n\ndef evaluate_hand(ranks: str, suits: str) -> str:\n    rank_values = list(map(int, ranks.split()))\n    suit_values = suits.split()\n    \n    if len(set(suit_values)) == 1:\n        return \"Flush\"\n    \n    rank_counts = Counter(rank_values)\n    if any(count == 3 for count in rank_counts.values()):\n        return \"Three of a Kind\"\n    if any(count == 2 for count in rank_counts.values()):\n        return \"Pair\"\n    \n    return \"High Card\"\n```",
+  "input_tokens": 177,
+  "output_tokens": 118,
+  "peak_allocated_gpu_mib": 29270.05126953125,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 4.137,
+  "code": "from collections import Counter\n\ndef evaluate_hand(ranks: str, suits: str) -> str:\n    rank_values = list(map(int, ranks.split()))\n    suit_values = suits.split()\n    \n    if len(set(suit_values)) == 1:\n        return \"Flush\"\n    \n    rank_counts = Counter(rank_values)\n    if any(count == 3 for count in rank_counts.values()):\n        return \"Three of a Kind\"\n    if any(count == 2 for count in rank_counts.values()):\n        return \"Pair\"\n    \n    return \"High Card\"\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 4, in check\n  File \"candidate.py\", line 4, in evaluate_hand\nValueError: invalid literal for int() with base 10: 'J'\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"ValueError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 4, in check\\n  File \\\"candidate.py\\\", line 4, in evaluate_hand\\nValueError: invalid literal for int() with base 10: 'J'\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

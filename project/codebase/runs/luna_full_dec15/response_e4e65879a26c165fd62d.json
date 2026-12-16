@@ -1,0 +1,41 @@
+{
+  "trial_id": "e4e65879a26c165fd62d",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"\n    # Initialize a list to store the maximum value for each time constraint from 0 to T\n    time_constraint_array = [0] * (T + 1)\n\n    # Iterate over each herb\n    for time, value in herb_data:\n        # Update the dp array from the back to avoid using the same herb multiple times\n        for t in range(T, time - 1, -1):\n            time_constraint_array[t] = max(time_constraint_array[t], time_constraint_array[t - time] + value)\n\n    # The maximum value that can be collected within the time constraint T is stored in dp[T]\n    return time_constraint_array[T]\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_6893052439fd4f5eaa810c763b82baaf",
+  "raw_response": "{\"has_bug\":false,\"explanation\":\"The implementation uses standard 0/1 knapsack dynamic programming: iterating capacities in descending order ensures each herb is used at most once, and the result at capacity T is the maximum value within the time limit. The unused M parameter does not affect correctness when herb_data supplies the available herbs.\",\"replacement\":null}",
+  "response_id": "resp_0d838c1d2ae7551d016b2187a01c8487d2aad5dd41590f4072",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 625,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 76,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 701
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation uses standard 0/1 knapsack dynamic programming: iterating capacities in descending order ensures each herb is used at most once, and the result at capacity T is the maximum value within the time limit. The unused M parameter does not affect correctness when herb_data supplies the available herbs.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "seconds": 2.123
+}

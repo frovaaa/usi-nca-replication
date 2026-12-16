@@ -1,0 +1,25 @@
+{
+  "trial_id": "934f62753569e49735b0",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    parsed_integer = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        parsed_integer = parsed_integer * 10 + int(char)\n    \n    parsed_integer = sign * parsed_integer\n    parsed_integer = max(-2**31, min(parsed_integer, 2**31 - 1))\n    \n    return parsed_integer\n",
+  "task_id": 143,
+  "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+  "raw_status": "parsed",
+  "response_sha256": "80ec0cf675fc0a53bc1f43033d70b6ad5f1747db71669079574a96ab132014cc",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "`str.isdigit()` accepts some Unicode digit characters that `int(char)` cannot convert, causing the function to raise an exception instead of parsing or stopping at a non-numerical character. For example, `my_atoi(\"\u00b2\")` raises `ValueError`.",
+    "replacement": "def my_atoi(s: str) -> int:\n    i = 0\n    n = len(s)\n\n    while i < n and s[i].isspace():\n        i += 1\n\n    sign = 1\n    if i < n and s[i] in \"+-\":\n        if s[i] == \"-\":\n            sign = -1\n        i += 1\n\n    value = 0\n    while i < n and \"0\" <= s[i] <= \"9\":\n        value = value * 10 + ord(s[i]) - ord(\"0\")\n        i += 1\n\n    value *= sign\n    return max(-(2**31), min(value, 2**31 - 1))"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

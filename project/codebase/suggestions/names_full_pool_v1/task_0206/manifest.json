@@ -1,0 +1,10 @@
+{
+  "task_id": 206,
+  "source_sha256": "79db39649c908b20a306369b7c28303cdc29ddfbf1078bc156799b2de28c889e",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "3146a8bc74d521e3abf26e56f48ba3136842295e5b682070d3fd65042df335a0",
+  "specification": "def calculate_sine(a: int, b: int, c: int) -> str:\n    \"\"\"\n    This function calculates the sine of the smaller acute angle in a Pythagorean triplet (a, b, c).\n    It outputs the sine value in reduced fraction format.\n    The Pythagorean triplet is provided as three positive integers, which represent the sides of a right-angled triangle.\n    The function assumes that the input numbers form a valid Pythagorean triplet.\n    \n    Example Usage:\n    >>> calculate_sine(3, 5, 4)\n    '3/5'\n    >>> calculate_sine(5, 12, 13)\n    '5/13'\n    >>> calculate_sine(8, 15, 17)\n    '8/17'\n    \"\"\"",
+  "code": "from fractions import Fraction\n\ndef calculate_sine(a: int, b: int, c: int) -> str:\n    sides = sorted([a, b, c])\n    if sides[2]**2 == sides[0]**2 + sides[1]**2:\n        return str(sides[0]) + '/' + str(sides[2])\n    else:\n        raise ValueError(\"The input numbers do not form a valid Pythagorean triplet.\")\n",
+  "tests": "def check(candidate):\n    assert candidate(3, 5, 4) == \"3/5\"\n    assert candidate(5, 12, 13) == \"5/13\"\n    assert candidate(8, 15, 17) == \"8/17\"\n    assert candidate(7, 24, 25) == \"7/25\"\n    assert candidate(9, 40, 41) == \"9/41\"\n\ndef test_check():\n    check(calculate_sine)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

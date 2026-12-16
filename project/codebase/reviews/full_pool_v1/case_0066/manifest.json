@@ -1,0 +1,52 @@
+{
+  "task_id": 226,
+  "case_sha256": "e142a294aff9153c2e45395f74d695358fd263d9edceeca21471d0f24f1ca0e1",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "47b135c0ae3e16ddb5d202f8fabc516ba738ab195eebdc6804387503001060aa",
+  "order_seed": 20261120,
+  "specification": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"",
+  "tests": "def check(test_procedure):\n    test_list = [0, 1, 0, 3, 12]\n    result = test_procedure(test_list)\n    assert result == [1, 3, 12, 0, 0]\n\n    test_list = [0, 0, 1]\n    result = test_procedure(test_list)\n    assert result == [1, 0, 0]\n\n    print(\"MoveZerosToEnd function passed all tests\")\n\ndef test_check():\n    check(move_zeros_to_end)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "increment_one_to_two",
+    "original": "non_zero_index += 1",
+    "replacement": "non_zero_index += 2"
+  },
+  "trials": [
+    {
+      "trial_id": "a3bdbae5ef10b99d59c2",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    next_non_zero_position = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[next_non_zero_position], nums[i] = nums[i], nums[next_non_zero_position]\n            next_non_zero_position += 1\n    return nums\n"
+    },
+    {
+      "trial_id": "650071d035e63b25cc58",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    value_1 = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[value_1], nums[i] = nums[i], nums[value_1]\n            value_1 += 1\n    return nums\n"
+    },
+    {
+      "trial_id": "f55503cec9637aa23b7b",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    current_zero_position = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[current_zero_position], nums[i] = nums[i], nums[current_zero_position]\n            current_zero_position += 1\n    return nums\n"
+    },
+    {
+      "trial_id": "4fd106fcfac3f1d900f9",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    next_non_zero_position = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[next_non_zero_position], nums[i] = nums[i], nums[next_non_zero_position]\n            next_non_zero_position += 2\n    return nums\n"
+    },
+    {
+      "trial_id": "f02d163c2673526f14fa",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    value_1 = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[value_1], nums[i] = nums[i], nums[value_1]\n            value_1 += 2\n    return nums\n"
+    },
+    {
+      "trial_id": "2ef2c033b853b7012516",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    current_zero_position = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[current_zero_position], nums[i] = nums[i], nums[current_zero_position]\n            current_zero_position += 2\n    return nums\n"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": 6,
+  "original_mceval_id": "C#/37",
+  "prompt": "def count_queue_arrangements(total_kids: int, one_dollar_kids: int, two_dollar_kids: int) -> int:\n    \"\"\"Counts the number of ways a group of kids can queue up to buy tickets, ensuring the ticket seller can always give change.\n    - total_kids: Total number of kids.\n    - one_dollar_kids: Number of kids with exactly 1 dollar.\n    - two_dollar_kids: Number of kids with exactly 2 dollars.\n    The ticket seller has no change initially, and the ticket costs 1 dollar.\n    Different permutations of kids with the same amount are considered distinct arrangements.\n    Example:\n    >>> count_queue_arrangements(4, 2, 2)\n    8\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(4, 2, 2) == 8\n    assert candidate(5, 3, 2) == 60\n    assert candidate(6, 4, 2) == 432\n\ndef test_check():\n    check(count_queue_arrangements)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_queue_arrangements(total_kids: int, one_dollar_kids: int, two_dollar_kids: int) -> int:\n    \"\"\"Counts the number of ways a group of kids can queue up to buy tickets, ensuring the ticket seller can always give change.\n    - total_kids: Total number of kids.\n    - one_dollar_kids: Number of kids with exactly 1 dollar.\n    - two_dollar_kids: Number of kids with exactly 2 dollars.\n    The ticket seller has no change initially, and the ticket costs 1 dollar.\n    Different permutations of kids with the same amount are considered distinct arrangements.\n    Example:\n    >>> count_queue_arrangements(4, 2, 2)\n    8\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:20:54.830784+00:00",
+  "raw_response": "```python\nfrom math import factorial\n\ndef count_queue_arrangements(total_kids: int, one_dollar_kids: int, two_dollar_kids: int) -> int:\n    if one_dollar_kids < two_dollar_kids:\n        return 0\n    return factorial(total_kids) // (factorial(one_dollar_kids) * factorial(two_dollar_kids))\n```",
+  "input_tokens": 206,
+  "output_tokens": 86,
+  "peak_allocated_gpu_mib": 29280.60986328125,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.148,
+  "code": "from math import factorial\n\ndef count_queue_arrangements(total_kids: int, one_dollar_kids: int, two_dollar_kids: int) -> int:\n    if one_dollar_kids < two_dollar_kids:\n        return 0\n    return factorial(total_kids) // (factorial(one_dollar_kids) * factorial(two_dollar_kids))\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

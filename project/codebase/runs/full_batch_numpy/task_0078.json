@@ -1,0 +1,31 @@
+{
+  "task_id": 78,
+  "original_mceval_id": "Fortran/43",
+  "prompt": "from typing import List\n\ndef longest_consecutive_sequence(numbers: List[int]) -> int:\n    \"\"\"\n    Calculates the length of the longest sequence of consecutive numbers in a list.\n    The sequence does not need to start at the beginning of the list but must consist of consecutive integers.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The length of the longest sequence of consecutive numbers.\n\n    Example:\n    >>> longest_consecutive_sequence([1, 5, 6, 2, 3, 4, 5, 6, 8, 9])\n    5\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 5, 6, 2, 3, 4, 5, 6, 8, 9]) == 5\n    assert candidate([4, 1, 0]) == 2\n    assert candidate([9, 1, 7]) == 1\n\ndef test_check():\n    check(longest_consecutive_sequence)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef longest_consecutive_sequence(numbers: List[int]) -> int:\n    \"\"\"\n    Calculates the length of the longest sequence of consecutive numbers in a list.\n    The sequence does not need to start at the beginning of the list but must consist of consecutive integers.\n\n    Arguments:\n    - numbers: A list of integers.\n\n    Returns:\n    - The length of the longest sequence of consecutive numbers.\n\n    Example:\n    >>> longest_consecutive_sequence([1, 5, 6, 2, 3, 4, 5, 6, 8, 9])\n    5\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:28:19.762797+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef longest_consecutive_sequence(numbers: List[int]) -> int:\n    if not numbers:\n        return 0\n\n    num_set = set(numbers)\n    longest_streak = 0\n\n    for num in num_set:\n        if num - 1 not in num_set:  # Check if it's the start of a sequence\n            current_num = num\n            current_streak = 1\n\n            while current_num + 1 in num_set:\n                current_num += 1\n                current_streak += 1\n\n            longest_streak = max(longest_streak, current_streak)\n\n    return longest_streak\n```",
+  "input_tokens": 175,
+  "output_tokens": 139,
+  "peak_allocated_gpu_mib": 29269.2373046875,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 4.847,
+  "code": "from typing import List\n\ndef longest_consecutive_sequence(numbers: List[int]) -> int:\n    if not numbers:\n        return 0\n\n    num_set = set(numbers)\n    longest_streak = 0\n\n    for num in num_set:\n        if num - 1 not in num_set:  # Check if it's the start of a sequence\n            current_num = num\n            current_streak = 1\n\n            while current_num + 1 in num_set:\n                current_num += 1\n                current_streak += 1\n\n            longest_streak = max(longest_streak, current_streak)\n\n    return longest_streak\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "7a0e40f59c3d42c24a28",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n    # Convert lists to numpy arrays for efficient computation\n    img1 = np.array(image1)\n    img2 = np.array(image2)\n    \n    # Calculate the number of matching pixels\n    common_pixel_count = np.sum(img1 == img2)\n    \n    # Calculate the total number of pixels\n    total_pixels = img1.size\n    \n    # Calculate the similarity percentage\n    similarity_percentage = (common_pixel_count / total_pixels) * 100\n    \n    return similarity_percentage\n",
+  "task_id": 109,
+  "case_sha256": "7f5636202ede679407e9a3a1ec2f2443f6c76757179c582d997652c8522d61e4",
+  "raw_status": "parsed",
+  "response_sha256": "263a34847157b7800584aaa786252c5891f628cad3ab4cdb5feab7f8d70c5f8a",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not verify that the images have matching dimensions. With differently shaped images, NumPy may broadcast them and count comparisons that are not corresponding pixels, or raise an error. It also divides by zero for empty images.",
+    "replacement": "from typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    img1 = np.asarray(image1)\n    img2 = np.asarray(image2)\n\n    if img1.shape != img2.shape:\n        raise ValueError(\"Images must have the same dimensions\")\n    if img1.size == 0:\n        return 0.0\n\n    matching_pixels = np.count_nonzero(img1 == img2)\n    return (matching_pixels / img1.size) * 100"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.396,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

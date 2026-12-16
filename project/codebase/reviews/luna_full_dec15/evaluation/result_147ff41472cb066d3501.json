@@ -1,0 +1,25 @@
+{
+  "trial_id": "147ff41472cb066d3501",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    most_frequent_char_count = max(char_count.values())\n    return len(s) - most_frequent_char_count\n",
+  "task_id": 136,
+  "case_sha256": "adc661af705e54ba64b9c63d7368208a599fbbeae7d9b95ad2c9d39d6bd87753",
+  "raw_status": "parsed",
+  "response_sha256": "3e51735085adea04da4e3e9f20bf9b554988720ad8de2b9ed8ebed94f3fafff9",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "For an empty string, `Counter(s)` has no values, so `max()` raises `ValueError`. The specification allows a string without requiring it to be nonempty; an empty string is already uniform and needs zero rounds.",
+    "replacement": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    if not s:\n        return 0\n    char_count = Counter(s)\n    return len(s) - max(char_count.values())"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

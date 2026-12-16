@@ -1,0 +1,25 @@
+{
+  "trial_id": "93c88a6c24be28a74332",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] != key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "9734a2d9b14c3227301953898845b9604ac32c2cbfd36b944f9f11e00fad1153",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly handle the case where the key is not found in the list. It should return None in such cases, but it does not.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.177,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

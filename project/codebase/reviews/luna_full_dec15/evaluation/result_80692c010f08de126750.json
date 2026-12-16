@@ -1,0 +1,25 @@
+{
+  "trial_id": "80692c010f08de126750",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef next_permutation(nums: List[int]) -> List[int]:\n    \"\"\"Find the next permutation of the list in lexicographic order.\n    If the list is in descending order, rearrange it to the first permutation (ascending order).\n    The function takes a list of integers.\n    Returns the next permutation of the list.\n    >>> next_permutation([1, 2, 3])\n    [1, 3, 2]\n    >>> next_permutation([3, 2, 1])\n    [1, 2, 3]\n    \"\"\"\n    # Find the first index from the end where the sequence is not in descending order\n    i = len(nums) - 2\n    while i >= 0 and nums[i] >= nums[i + 1]:\n        i -= 1\n    \n    # If the entire list is in descending order, reverse it to get the first permutation\n    if i != -1:\n        nums.reverse()\n        return nums\n    \n    # Find the smallest element on the right side of i that is larger than nums[i]\n    leftmost_smaller_index = len(nums) - 1\n    while nums[leftmost_smaller_index] <= nums[i]:\n        leftmost_smaller_index -= 1\n    \n    # Swap the elements at i and j\n    nums[i], nums[leftmost_smaller_index] = nums[leftmost_smaller_index], nums[i]\n    \n    # Reverse the elements on the right side of i to get the next permutation\n    nums[i + 1:] = reversed(nums[i + 1:])\n    \n    return nums\n",
+  "task_id": 203,
+  "case_sha256": "5aeb057c838dbfd18ec86edce6c6ab7d9436014b850d5c81956fba1cb1e143ea",
+  "raw_status": "parsed",
+  "response_sha256": "1464d84d36f54c241594459fbd41da29ec98c7d4392107c646d4959862f2a2a9",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The descending-order check is reversed: when a pivot exists, the function reverses the entire list and returns instead of finding the next permutation. When the list is descending, it falls through and indexes nums[-1] or errors on an empty list.",
+    "replacement": "from typing import List\n\ndef next_permutation(nums: List[int]) -> List[int]:\n    i = len(nums) - 2\n    while i >= 0 and nums[i] >= nums[i + 1]:\n        i -= 1\n\n    if i == -1:\n        nums.reverse()\n        return nums\n\n    j = len(nums) - 1\n    while nums[j] <= nums[i]:\n        j -= 1\n\n    nums[i], nums[j] = nums[j], nums[i]\n    nums[i + 1:] = reversed(nums[i + 1:])\n    return nums"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

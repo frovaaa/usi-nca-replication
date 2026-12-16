@@ -1,0 +1,20 @@
+{
+  "trial_id": "24b42cb3839a618adace",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from math import gcd\nfrom typing import List\n\ndef count_triplets(heights: List[int]) -> int:\n    n = len(heights)\n    value_1 = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            for k in range(j + 1, n):\n                triplet = [heights[i], heights[j], heights[k]]\n                if gcd(max(triplet), min(triplet)) == 1:\n                    value_1 += 1\n    return value_1\n",
+  "task_id": 17,
+  "case_sha256": "6654318588ea632a4c46c037eae62743d03a5b0ab2b683a522c6513e67049c45",
+  "raw_status": "parsed",
+  "response_sha256": "38b95629a5db1a4dfacee98120a84f5549be11eff2b23db72fa1c0e9d4b8b0a2",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

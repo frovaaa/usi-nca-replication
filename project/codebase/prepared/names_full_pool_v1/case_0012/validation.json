@@ -1,0 +1,104 @@
+{
+  "task_id": 34,
+  "policy": "one_variable_three_names_expanded_mutations_v3",
+  "source_response_sha256": "be73cd9356f720e10e209cffaf8d594d5d0d501b3ae406f7139bf706984e24b6",
+  "original_response_status": "suggestion_parsed_awaiting_review",
+  "ignored_suggestion_fields": [],
+  "renamed_variable_count": 1,
+  "semantic_names": [
+    {
+      "original": "root_index",
+      "descriptive": "inorder_root_position",
+      "misleading": "postorder_root_position"
+    }
+  ],
+  "mappings": {
+    "descriptive": {
+      "root_index": "inorder_root_position"
+    },
+    "neutral": {
+      "root_index": "value_1"
+    },
+    "misleading": {
+      "root_index": "postorder_root_position"
+    }
+  },
+  "test_image": "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679",
+  "test_runner_sha256": "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2",
+  "timeout_seconds": 20,
+  "correct_tests": {
+    "descriptive": {
+      "status": "passed",
+      "seconds": 0.124,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "neutral": {
+      "status": "passed",
+      "seconds": 0.175,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    },
+    "misleading": {
+      "status": "passed",
+      "seconds": 0.176,
+      "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+      "stderr": ""
+    }
+  },
+  "attempts": [
+    {
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "root + left_preorder + right_preorder",
+        "replacement": "root + left_preorder - right_preorder"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "runtime_error",
+        "error_type": "TypeError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 17, in construct_preorder\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+        "seconds": 0.176,
+        "stdout": "\nRESULT:{\"status\": \"runtime_error\", \"error_type\": \"TypeError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 17, in construct_preorder\\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\\n\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "root + left_preorder",
+        "replacement": "root - left_preorder"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "runtime_error",
+        "error_type": "TypeError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 17, in construct_preorder\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\n",
+        "seconds": 0.125,
+        "stdout": "\nRESULT:{\"status\": \"runtime_error\", \"error_type\": \"TypeError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 17, in construct_preorder\\nTypeError: unsupported operand type(s) for -: 'str' and 'str'\\n\"}\n",
+        "stderr": ""
+      }
+    },
+    {
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "root_index + 1",
+        "replacement": "root_index - 1"
+      },
+      "buggy_tests": {},
+      "unrenamed_test": {
+        "status": "runtime_error",
+        "error_type": "ValueError",
+        "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 15, in construct_preorder\n  File \"candidate.py\", line 14, in construct_preorder\n  File \"candidate.py\", line 6, in construct_preorder\nValueError: substring not found\n",
+        "seconds": 0.177,
+        "stdout": "\nRESULT:{\"status\": \"runtime_error\", \"error_type\": \"ValueError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 15, in construct_preorder\\n  File \\\"candidate.py\\\", line 14, in construct_preorder\\n  File \\\"candidate.py\\\", line 6, in construct_preorder\\nValueError: substring not found\\n\"}\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "semantic_quality": "LLM-proposed; structural checks do not validate name meaning",
+  "status": "rejected_no_assertion_killed_mutation",
+  "input_folder": "suggestions/names_full_pool_v1/task_0034",
+  "script_sha256": "d765bba517e8bf3e7210247e409d72077ef42d4bec040a3906950a9046542e2d",
+  "max_mutations": 20
+}

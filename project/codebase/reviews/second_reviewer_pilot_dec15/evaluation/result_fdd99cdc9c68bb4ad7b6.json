@@ -1,0 +1,25 @@
+{
+  "trial_id": "fdd99cdc9c68bb4ad7b6",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_clockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_clockwise\n    return min(distance_traveled_clockwise, counterclockwise_distance)\n",
+  "task_id": 168,
+  "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+  "raw_status": "parsed",
+  "response_sha256": "85e5de3986e24fb2b9b1b6e0ae9e4fd96f4eb4a293c6c56e9571214aac45b807",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The clockwise segment calculation assumes the route from start to destination does not wrap past station n\u22121. When start > destination, the clockwise distance must include the tail and head segments, but the implementation instead sums the direct interval and treats its complement as counterclockwise.",
+    "replacement": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    if start <= destination:\n        clockwise = sum(distance[start:destination])\n    else:\n        clockwise = sum(distance[start:]) + sum(distance[:destination])\n    counterclockwise = sum(distance) - clockwise\n    return min(clockwise, counterclockwise)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "51ad7e233f27d32f44d2",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    value_1 = distance / speed - 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=value_1)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n",
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "raw_status": "parsed",
+  "response_sha256": "ee53d23edcf37ac350656d6d0e1b5bf3449e6fddf408db4dd5863e474ff29e16",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation subtracts 10 minutes from the walking time, but garbage sorting adds 10 minutes to the journey. For example, (100, 10) returns 08:00 instead of 07:40.",
+    "replacement": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    travel_minutes = distance / speed + 10\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=travel_minutes)\n    return latest_departure.strftime('%H:%M')"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.173,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

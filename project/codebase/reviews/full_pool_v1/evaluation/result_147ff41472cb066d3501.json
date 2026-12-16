@@ -1,0 +1,25 @@
+{
+  "trial_id": "147ff41472cb066d3501",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    most_frequent_char_count = max(char_count.values())\n    return len(s) - most_frequent_char_count\n",
+  "task_id": 136,
+  "case_sha256": "adc661af705e54ba64b9c63d7368208a599fbbeae7d9b95ad2c9d39d6bd87753",
+  "raw_status": "parsed",
+  "response_sha256": "cb6bb739a1cfb916ccb25d918728b2c8d67f30e219bd0930a03415275ae5f65f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the minimum number of changes needed to make all characters the same by finding the most frequent character and subtracting its count from the total length of the string. However, this approach does not account for the possibility of having multiple characters with the same highest frequency. The correct approach should be to find the character with the highest frequency and then subtract this frequency from the total length of the string to get the minimum number of changes needed.",
+    "replacement": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    char_count = Counter(s)\n    most_frequent_char_count = max(char_count.values())\n    return len(s) - most_frequent_char_count"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

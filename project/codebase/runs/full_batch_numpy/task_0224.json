@@ -1,0 +1,29 @@
+{
+  "task_id": 224,
+  "original_mceval_id": "Visual Basic/10",
+  "prompt": "from typing import List\n\ndef find_words_same_row(words: List[str]) -> List[str]:\n    \"\"\"\n    This function returns words that can be typed using letters from the same row of an American keyboard.\n    The keyboard has three rows of characters:\n    1st row: \"qwertyuiop\"\n    2nd row: \"asdfghjkl\"\n    3rd row: \"zxcvbnm\"\n\n    Examples:\n    >>> find_words_same_row([\"Hello\", \"Alaska\", \"Dad\", \"Peace\"])\n    ['Alaska', 'Dad']\n    >>> find_words_same_row([\"omk\"])\n    []\n    >>> find_words_same_row([\"adsdf\", \"sfd\"])\n    ['adsdf', 'sfd']\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([\"Hello\", \"Alaska\", \"Dad\", \"Peace\"]) == [\"Alaska\", \"Dad\"]\n    assert candidate([\"omk\"]) == []\n    assert candidate([\"adsdf\", \"sfd\"]) == [\"adsdf\", \"sfd\"]\n    print(\"Pass\")\n\ndef test_check():\n    check(find_words_same_row)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_words_same_row(words: List[str]) -> List[str]:\n    \"\"\"\n    This function returns words that can be typed using letters from the same row of an American keyboard.\n    The keyboard has three rows of characters:\n    1st row: \"qwertyuiop\"\n    2nd row: \"asdfghjkl\"\n    3rd row: \"zxcvbnm\"\n\n    Examples:\n    >>> find_words_same_row([\"Hello\", \"Alaska\", \"Dad\", \"Peace\"])\n    ['Alaska', 'Dad']\n    >>> find_words_same_row([\"omk\"])\n    []\n    >>> find_words_same_row([\"adsdf\", \"sfd\"])\n    ['adsdf', 'sfd']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:44:31.052006+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_words_same_row(words: List[str]) -> List[str]:\n    keyboard_rows = {\n        '1': set('qwertyuiop'),\n        '2': set('asdfghjkl'),\n        '3': set('zxcvbnm')\n    }\n    \n    def is_same_row(word: str) -> bool:\n        word_set = set(word.lower())\n        for row in keyboard_rows.values():\n            if word_set.issubset(row):\n                return True\n        return False\n    \n    return [word for word in words if is_same_row(word)]\n```",
+  "input_tokens": 203,
+  "output_tokens": 126,
+  "peak_allocated_gpu_mib": 29279.54150390625,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 4.486,
+  "code": "from typing import List\n\ndef find_words_same_row(words: List[str]) -> List[str]:\n    keyboard_rows = {\n        '1': set('qwertyuiop'),\n        '2': set('asdfghjkl'),\n        '3': set('zxcvbnm')\n    }\n    \n    def is_same_row(word: str) -> bool:\n        word_set = set(word.lower())\n        for row in keyboard_rows.values():\n            if word_set.issubset(row):\n                return True\n        return False\n    \n    return [word for word in words if is_same_row(word)]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "Pass\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

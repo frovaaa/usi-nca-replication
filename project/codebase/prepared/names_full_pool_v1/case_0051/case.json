@@ -1,0 +1,42 @@
+{
+  "task_id": 200,
+  "specification": "def check_integer_preferences(x: int) -> list[int]:\n    \"\"\"\n    Determines the preferences of four individuals (A, B, C, D) for a given integer 'x'.\n    Each individual has different criteria for liking an integer:\n    - A likes integers that are both even and in the range 5 to 12 (inclusive).\n    - B likes integers that are either even or in the range 5 to 12 (inclusive).\n    - C likes integers that satisfy exactly one of the above two properties.\n    - D likes integers that satisfy neither property.\n    The function returns a list of four elements, each either 0 or 1, representing whether each individual likes the integer 'x'.\n\n    Examples:\n    >>> check_integer_preferences(10)\n    [1, 1, 0, 0]\n    >>> check_integer_preferences(3)\n    [0, 0, 0, 1]\n    >>> check_integer_preferences(13)\n    [0, 0, 0, 1]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(10) == [1, 1, 0, 0]\n    assert candidate(3) == [0, 0, 0, 1]\n    assert candidate(13) == [0, 0, 0, 1]\n    assert candidate(8) == [1, 1, 0, 0]\n    assert candidate(5) == [0, 1, 1, 0]\n    assert candidate(2) == [0, 1, 1, 0]\n\ndef test_check():\n    check(check_integer_preferences)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "x % 2 == 0",
+    "replacement": "x % 2 != 0"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n"
+    }
+  ]
+}

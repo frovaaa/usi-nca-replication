@@ -1,0 +1,20 @@
+{
+  "trial_id": "425223f1de383509a3fd",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    current_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < current_symbol_value:\n            total -= value\n        else:\n            total += value\n        current_symbol_value = value\n    return total\n",
+  "task_id": 193,
+  "case_sha256": "ba626b1802a4b230c50fd2c23d6735f6e020705fa1dc6721cb94d0f70f901fb5",
+  "raw_status": "parsed",
+  "response_sha256": "1a9a36bb86f88240614d9e0059139717f54f767e33f76a8956d2377d656cfe26",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

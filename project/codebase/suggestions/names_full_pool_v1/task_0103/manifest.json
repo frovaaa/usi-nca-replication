@@ -1,0 +1,10 @@
+{
+  "task_id": 103,
+  "source_sha256": "49aec88521189c62301ce5b2b541ac0fe2f35fd51752b2466c6a4f77c8841ff7",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "5a488d6936651030d6acabe4d67048cec092717204c83b41d7cd1de64f442772",
+  "specification": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"",
+  "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, y2 = points[1]\n    x3, y3 = points[2]\n    return (y2 - y1) * (x3 - x2) != (y3 - y2) * (x2 - x1)\n",
+  "tests": "def check(candidate):\n    assert candidate([[0, 0], [2, 2], [1, 1]]) == False, \"Test case 1 failed\"\n    assert candidate([[1, 1], [2, 4], [3, 1]]) == True, \"Test case 2 failed\"\n    assert candidate([[0, 1], [1, 0], [0, -1]]) == True, \"Test case 3 failed\"\n\ndef test_check():\n    check(is_boomerang)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

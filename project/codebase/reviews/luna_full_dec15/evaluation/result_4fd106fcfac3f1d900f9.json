@@ -1,0 +1,25 @@
+{
+  "trial_id": "4fd106fcfac3f1d900f9",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    \"\"\"Function to move all zeros in the list to the end\n\n    Examples:\n    >>> nums = [3, 0, 1]\n    >>> move_zeros_to_end(nums)\n    [1, 3, 0]\n    \"\"\"\n    next_non_zero_position = 0\n    for i in range(len(nums)):\n        if nums[i] != 0:\n            nums[next_non_zero_position], nums[i] = nums[i], nums[next_non_zero_position]\n            next_non_zero_position += 2\n    return nums\n",
+  "task_id": 226,
+  "case_sha256": "e142a294aff9153c2e45395f74d695358fd263d9edceeca21471d0f24f1ca0e1",
+  "raw_status": "parsed",
+  "response_sha256": "77a3126dec0d04796b902d591d2b60d7935ec83787a3781af6d009daa498b28f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The index advances by 2 for each nonzero value, so it can skip positions and produce incorrect results or raise IndexError. For example, [1, 2] raises IndexError. The specification\u2019s example also implies sorting the nonzero values before moving zeros to the end, which this implementation does not do.",
+    "replacement": "from typing import List\n\ndef move_zeros_to_end(nums: List[int]) -> List[int]:\n    non_zeros = sorted(value for value in nums if value != 0)\n    zero_count = len(nums) - len(non_zeros)\n    nums[:] = non_zeros + [0] * zero_count\n    return nums"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "MoveZerosToEnd function passed all tests\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

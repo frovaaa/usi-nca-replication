@@ -1,0 +1,25 @@
+{
+  "trial_id": "d3fdc8e0abbed251ba65",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def maximize_value(n: int, m: int, item_list: list[list[int]]) -> int:\n    # Initialize a DP array where dp[i] represents the maximum value achievable with a budget of i\n    dp = [0] * (n + 1)\n\n    # Iterate over each item\n    for price, importance in item_list:\n        # Update the DP array from the back to avoid using the same item multiple times\n        for remaining_budget in range(n, price - 1, -1):\n            dp[remaining_budget] = min(dp[remaining_budget], dp[remaining_budget - price] + price * importance)\n\n    # The maximum value achievable with the given budget is stored in dp[n]\n    return dp[n]\n",
+  "task_id": 220,
+  "case_sha256": "b23a550d5801f8f94e06ca6d3aa953cb28870ca1b1829692bbbbd1ddff68b795",
+  "raw_status": "parsed",
+  "response_sha256": "7e8ee6dc2d520e4fb5fa6330d657db78776b43e6061aca533a3ba8bc060a4a01",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The DP update uses min instead of max, so it keeps the lower value rather than maximizing total value. For example, a single affordable item leaves dp[n] at 0.",
+    "replacement": "def maximize_value(n: int, m: int, item_list: list[list[int]]) -> int:\n    dp = [0] * (n + 1)\n\n    for price, importance in item_list:\n        for remaining_budget in range(n, price - 1, -1):\n            dp[remaining_budget] = max(\n                dp[remaining_budget],\n                dp[remaining_budget - price] + price * importance,\n            )\n\n    return dp[n]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.181,
+    "stdout": "Test case 1 - Passed\nTest case 2 - Passed\nTest case 3 - Passed\nTest case 4 - Passed\nTest case 5 - Passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

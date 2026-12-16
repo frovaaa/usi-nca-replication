@@ -1,0 +1,29 @@
+{
+  "task_id": 174,
+  "original_mceval_id": "Racket/39",
+  "prompt": "from typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(10, 2, [(5, 10), (4, 7)]) == 17\n    assert candidate(10, 3, [(3, 6), (4, 7), (2, 4)]) == 17\n    assert candidate(15, 4, [(3, 8), (5, 15), (6, 10), (7, 6)]) == 33\n    assert candidate(5, 2, [(2, 3), (3, 4)]) == 7\n    assert candidate(7, 3, [(1, 2), (2, 5), (3, 7)]) == 14\n\ndef test_check():\n    check(max_herb_value)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:38:50.114356+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"\n    # Initialize a list to store the maximum value for each time constraint from 0 to T\n    dp = [0] * (T + 1)\n\n    # Iterate over each herb\n    for time, value in herb_data:\n        # Update the dp array from the back to avoid using the same herb multiple times\n        for t in range(T, time - 1, -1):\n            dp[t] = max(dp[t], dp[t - time] + value)\n\n    # The maximum value that can be collected within the time constraint T is stored in dp[T]\n    return dp[T]\n```",
+  "input_tokens": 240,
+  "output_tokens": 322,
+  "peak_allocated_gpu_mib": 29294.59521484375,
+  "peak_reserved_gpu_mib": 29502.0,
+  "generation_seconds": 11.121,
+  "code": "from typing import List, Tuple\n\ndef max_herb_value(T: int, M: int, herb_data: List[Tuple[int, int]]) -> int:\n    \"\"\"Calculate the maximum total value of herbs that can be collected within a given time constraint.\n    Each herb has a time requirement and a value.\n\n    Args:\n        T: Total time available for collecting herbs.\n        M: Number of herbs available.\n        herb_data: List of tuples, each containing time to collect a herb and its value.\n\n    Returns:\n        Maximum total value of herbs that can be collected within the time constraint.\n\n    Examples:\n        >>> max_herb_value(10, 2, [(5, 10), (4, 7)])\n        17\n        >>> max_herb_value(10, 3, [(3, 6), (4, 7), (2, 4)])\n        17\n    \"\"\"\n    # Initialize a list to store the maximum value for each time constraint from 0 to T\n    dp = [0] * (T + 1)\n\n    # Iterate over each herb\n    for time, value in herb_data:\n        # Update the dp array from the back to avoid using the same herb multiple times\n        for t in range(T, time - 1, -1):\n            dp[t] = max(dp[t], dp[t - time] + value)\n\n    # The maximum value that can be collected within the time constraint T is stored in dp[T]\n    return dp[T]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

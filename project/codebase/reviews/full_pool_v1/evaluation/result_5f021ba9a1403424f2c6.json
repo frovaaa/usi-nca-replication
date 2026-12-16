@@ -1,0 +1,20 @@
+{
+  "trial_id": "5f021ba9a1403424f2c6",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    decryption_dictionary = {}\n    for enc_char, orig_char in zip(encryptedMessage, originalMessage):\n        if enc_char in decryption_dictionary:\n            if decryption_dictionary[enc_char] != orig_char:\n                return 'Failed'\n        else:\n            decryption_dictionary[enc_char] = orig_char\n\n    if len(decryption_dictionary) != 26:\n        return 'Failed'\n\n    translated_message = ''\n    for char in toTranslate:\n        if char in decryption_dictionary:\n            translated_message += decryption_dictionary[char]\n        else:\n            return 'Failed'\n\n    return translated_message\n",
+  "task_id": 40,
+  "case_sha256": "ab2d8ae5dc7fabbdcfd645cd7cf83909bd7c97072cf4c34458c16629c7b96bc1",
+  "raw_status": "parsed",
+  "response_sha256": "502b417ccc720a7af22027ca08e6a01110c10f44cffd384e8d40c5ede4de4ecd",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct according to the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

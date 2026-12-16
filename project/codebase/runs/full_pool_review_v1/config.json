@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "dtype": "float32",
+  "attention": "eager",
+  "do_sample": false,
+  "repetitions": 1,
+  "response_parser": "strict_schema_optional_single_json_fence_v1",
+  "max_new_tokens": 1024,
+  "request_sha256": "336b0af3b1b6ab2687e9a6af21235539e934e90a623d3d62a405724a0adaa5c1",
+  "script_sha256": "d9ae44678b3e36c7e951d9b7d3a5a7c2cfdcc6a6f3fea06a6bc2d37a5da473bf",
+  "gpu": "Tesla V100S-PCIE-32GB",
+  "versions": {
+    "torch": "2.5.1+cu121",
+    "transformers": "4.46.3",
+    "accelerate": "1.1.1",
+    "numpy": "1.26.4"
+  }
+}

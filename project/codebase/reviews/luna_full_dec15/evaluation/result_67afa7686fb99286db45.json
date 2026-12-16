@@ -1,0 +1,25 @@
+{
+  "trial_id": "67afa7686fb99286db45",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    interval_end = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_end == nums[i - 1]:\n                intervals.append(f\"{interval_end}\")\n            else:\n                intervals.append(f\"{interval_end}->{nums[i - 1]}\")\n            interval_end = nums[i]\n    \n    if interval_end != nums[-1]:\n        intervals.append(f\"{interval_end}\")\n    else:\n        intervals.append(f\"{interval_end}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "fc71d052d761c5634954007bffe859b5c5e0cc625a7b7b4c98fe242fedceaab3",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The final interval is formatted incorrectly: a single number is returned as \"n->n\" instead of \"n\". For example, find_intervals([1]) returns ['1->1'].",
+    "replacement": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n\n    intervals = []\n    start = nums[0]\n\n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            end = nums[i - 1]\n            intervals.append(str(start) if start == end else f\"{start}->{end}\")\n            start = nums[i]\n\n    end = nums[-1]\n    intervals.append(str(start) if start == end else f\"{start}->{end}\")\n    return intervals"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.203,
+    "stdout": "FindIntervals function passed all tests\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

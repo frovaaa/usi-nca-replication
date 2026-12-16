@@ -1,0 +1,29 @@
+{
+  "task_id": 137,
+  "original_mceval_id": "Perl/3",
+  "prompt": "from typing import List\n\ndef projection_area(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculate the total area of projections on the xy, yz, and zx planes of a stack of cubes.\n    Each value v = grid[i][j] represents a stack of v cubes at cell (i, j).\n    The function returns the total area of all three projections.\n    >>> projection_area([[1,2],[3,4]])\n    17\n    >>> projection_area([[2]])\n    5\n    \"\"\"\n",
+  "tests": "def check(func):\n    assert func([[1,2],[3,4]]) == 17, \"Test failed!\"\n    assert func([[2]]) == 5, \"Test failed!\"\n    assert func([[1,0],[0,2]]) == 8, \"Test failed!\"\n    assert func([[1,1,1],[1,0,1],[1,1,1]]) == 14, \"Test failed!\"\n    print(\"All tests passed!\")\n\ncheck(projection_area)\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef projection_area(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculate the total area of projections on the xy, yz, and zx planes of a stack of cubes.\n    Each value v = grid[i][j] represents a stack of v cubes at cell (i, j).\n    The function returns the total area of all three projections.\n    >>> projection_area([[1,2],[3,4]])\n    17\n    >>> projection_area([[2]])\n    5\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:34:38.052853+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef projection_area(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculate the total area of projections on the xy, yz, and zx planes of a stack of cubes.\n    Each value v = grid[i][j] represents a stack of v cubes at cell (i, j).\n    The function returns the total area of all three projections.\n    >>> projection_area([[1,2],[3,4]])\n    17\n    >>> projection_area([[2]])\n    5\n    \"\"\"\n    xy_projection = sum(max(row) for row in grid)\n    yz_projection = sum(max(col) for col in zip(*grid))\n    zx_projection = sum(v > 0 for row in grid for v in row)\n    return xy_projection + yz_projection + zx_projection\n```",
+  "input_tokens": 155,
+  "output_tokens": 172,
+  "peak_allocated_gpu_mib": 29262.9677734375,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 5.954,
+  "code": "from typing import List\n\ndef projection_area(grid: List[List[int]]) -> int:\n    \"\"\"\n    Calculate the total area of projections on the xy, yz, and zx planes of a stack of cubes.\n    Each value v = grid[i][j] represents a stack of v cubes at cell (i, j).\n    The function returns the total area of all three projections.\n    >>> projection_area([[1,2],[3,4]])\n    17\n    >>> projection_area([[2]])\n    5\n    \"\"\"\n    xy_projection = sum(max(row) for row in grid)\n    yz_projection = sum(max(col) for col in zip(*grid))\n    zx_projection = sum(v > 0 for row in grid for v in row)\n    return xy_projection + yz_projection + zx_projection\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

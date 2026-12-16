@@ -1,0 +1,27 @@
+{
+  "trial_id": "4371d79e7b4907989c73",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n",
+  "task_id": 200,
+  "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+  "raw_status": "parsed",
+  "response_sha256": "41bf41c356a8d7539c030e3d6bab2e9a5a62a7b7cbff64b0b5bb5d1482a38342",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly calculates the preferences for individuals B, C, and D. The logic for C and D is flawed.",
+    "replacement": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (not even and not in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.176,
+    "stdout": "\nRESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

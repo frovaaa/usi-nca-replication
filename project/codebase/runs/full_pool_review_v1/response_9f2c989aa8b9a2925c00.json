@@ -1,0 +1,25 @@
+{
+  "trial_id": "9f2c989aa8b9a2925c00",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    total_apples_collected = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            total_apples_collected += 2\n        elif current_energy < energy_cost:\n            break\n\n    return total_apples_collected\n\n"
+    }
+  ],
+  "status": "parsed",
+  "timestamp_utc": "2026-11-20T02:35:18.186355+00:00",
+  "raw_response": "```json\n{\n  \"has_bug\": true,\n  \"explanation\": \"The implementation incorrectly adds 2 to the total_apples_collected for each apple picked, instead of 1.\",\n  \"replacement\": \"from typing import List, Tuple\\n\\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\\n    total_apples_collected = 0\\n    current_energy = init_energy\\n\\n    for apple_height, energy_cost in apple_data:\\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\\n            current_energy -= energy_cost\\n            total_apples_collected += 1\\n        elif current_energy < energy_cost:\\n            break\\n\\n    return total_apples_collected\"\n}\n```",
+  "input_tokens": 621,
+  "output_tokens": 184,
+  "peak_allocated_gpu_mib": 29443.06494140625,
+  "peak_reserved_gpu_mib": 29668.0,
+  "generation_seconds": 7.027,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly adds 2 to the total_apples_collected for each apple picked, instead of 1.",
+    "replacement": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    total_apples_collected = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            total_apples_collected += 1\n        elif current_energy < energy_cost:\n            break\n\n    return total_apples_collected"
+  },
+  "inconsistent": false
+}

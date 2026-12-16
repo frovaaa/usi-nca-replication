@@ -1,0 +1,25 @@
+{
+  "trial_id": "5100aeead7605a08365f",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    encryption_dictionary = {}\n    for enc_char, orig_char in zip(encryptedMessage, originalMessage):\n        if enc_char in encryption_dictionary:\n            if encryption_dictionary[enc_char] != orig_char:\n                return 'Failed'\n        else:\n            encryption_dictionary[enc_char] = orig_char\n\n    if len(encryption_dictionary) != 26:\n        return 'Failed'\n\n    translated_message = ''\n    for char in toTranslate:\n        if char in encryption_dictionary:\n            translated_message += encryption_dictionary[char]\n        else:\n            return 'Failed'\n\n    return translated_message\n",
+  "task_id": 40,
+  "case_sha256": "ab2d8ae5dc7fabbdcfd645cd7cf83909bd7c97072cf4c34458c16629c7b96bc1",
+  "raw_status": "parsed",
+  "response_sha256": "2a89423cf0ef3c6b7aa08ac08f36b6164715685983d2afa9dd92ef2cd65266cb",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The mapping is built in the wrong direction. The specification maps each original letter to its cipher letter, so decryption must invert that mapping. The implementation instead maps cipher letters to original letters and checks only that all 26 cipher letters appear; it can miss contradictions where one original letter maps to multiple cipher letters.",
+    "replacement": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    encryption = {}\n    cipher_letters = set()\n    for encrypted, original in zip(encryptedMessage, originalMessage):\n        if original in encryption and encryption[original] != encrypted:\n            return 'Failed'\n        if encrypted in cipher_letters and encryption.get(original) != encrypted:\n            return 'Failed'\n        encryption[original] = encrypted\n        cipher_letters.add(encrypted)\n\n    if len(encryption) != 26:\n        return 'Failed'\n\n    decryption = {encrypted: original for original, encrypted in encryption.items()}\n    try:\n        return ''.join(decryption[char] for char in toTranslate)\n    except KeyError:\n        return 'Failed'"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

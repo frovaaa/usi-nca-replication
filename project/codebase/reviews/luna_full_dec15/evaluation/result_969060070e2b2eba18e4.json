@@ -1,0 +1,20 @@
+{
+  "trial_id": "969060070e2b2eba18e4",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_excluding_garbage = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_excluding_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n",
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "raw_status": "parsed",
+  "response_sha256": "c90265a8213efadc4c027aebe4a57baa67ddf256a65f0b541760b3ac22ead751",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation subtracts walking time (distance / speed) plus 10 minutes from 08:00 and formats the result as HH:MM, matching the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

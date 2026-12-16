@@ -1,0 +1,10 @@
+{
+  "task_id": 136,
+  "source_sha256": "585893a8f51ef33a2740f0d4a60b7df3297088d6035acf45916c61b0d529a196",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "031227242a69b88a0093a0fd2793cf6e7e06bdec88abca8a63359a29a25434bc",
+  "specification": "def min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n",
+  "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    max_char_count = max(char_count.values())\n    return len(s) - max_char_count\n",
+  "tests": "def check(candidate):\n    assert candidate('aab') == 1\n    assert candidate('abc') == 2\n    assert candidate('aaa') == 0\n    assert candidate('zzzzz') == 0\n\ndef test_check():\n    check(min_rounds_to_same_char)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

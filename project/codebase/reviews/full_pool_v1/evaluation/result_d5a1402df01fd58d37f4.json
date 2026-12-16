@@ -1,0 +1,20 @@
+{
+  "trial_id": "d5a1402df01fd58d37f4",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    value_1 = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            value_1 = min(value_1, abs(sourness - bitterness))\n    return value_1\n",
+  "task_id": 214,
+  "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+  "raw_status": "parsed",
+  "response_sha256": "ce52a5640463be324ac90aff0c1357cd63601f8530e838e9457ea77aa355f58f",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

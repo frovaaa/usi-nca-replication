@@ -1,0 +1,25 @@
+{
+  "trial_id": "f58f5090c5a8c80010b3",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    value_1 = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            value_1 += 2\n        elif current_energy < energy_cost:\n            break\n\n    return value_1\n",
+  "task_id": 197,
+  "case_sha256": "03d5567596987b41b0133742cbcf462806a0c182847fa5a6245749bf1117b77f",
+  "raw_status": "parsed",
+  "response_sha256": "27cf7799b5280e1417b5262d2494e2a1058151ac038b26d1e55adc971a65aa2f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation adds 2 for each reachable apple, although each apple contributes one to the number collected. It also stops at the first unaffordable apple, even though skipping it may allow collecting later, cheaper apples. For the documented example, it returns 4 instead of 2.",
+    "replacement": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    reachable_costs = [\n        energy_cost\n        for apple_height, energy_cost in apple_data\n        if apple_height <= chair_height + tao_max_reach\n    ]\n\n    reachable_costs.sort()\n    collected = 0\n    remaining_energy = init_energy\n\n    for energy_cost in reachable_costs:\n        if energy_cost > remaining_energy:\n            break\n        remaining_energy -= energy_cost\n        collected += 1\n\n    return collected"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 180,
+  "original_mceval_id": "Ruby/26",
+  "prompt": "def find_longest_palindrome(s: str) -> int:\n    \"\"\"Finds the longest palindrome within a given string.\n\n    The function takes a single argument, s, which is a string that may include letters, numbers, and symbols.\n    It returns the length of the longest palindrome that can be found within the string.\n    Palindromes are sequences that read the same backward as forward.\n    Note: The function is case-sensitive and considers each character.\n\n    Example:\n    >>> find_longest_palindrome(\"ABBA\")\n    4\n    >>> find_longest_palindrome(\"12ABBA\")\n    4\n    >>> find_longest_palindrome(\"A\")\n    1\n    >>> find_longest_palindrome(\"ABAKK\")\n    3\n    >>> find_longest_palindrome(\"51233214\")\n    6\n    >>> find_longest_palindrome(\"abaaab\")\n    5\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"ABBA\") == 4\n    assert candidate(\"12ABBA\") == 4\n    assert candidate(\"A\") == 1\n    assert candidate(\"ABAKK\") == 3\n    assert candidate(\"51233214\") == 6\n    assert candidate(\"abaaab\") == 5\n\ndef test_check():\n    check(find_longest_palindrome)\n    print('All tests passed!')\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef find_longest_palindrome(s: str) -> int:\n    \"\"\"Finds the longest palindrome within a given string.\n\n    The function takes a single argument, s, which is a string that may include letters, numbers, and symbols.\n    It returns the length of the longest palindrome that can be found within the string.\n    Palindromes are sequences that read the same backward as forward.\n    Note: The function is case-sensitive and considers each character.\n\n    Example:\n    >>> find_longest_palindrome(\"ABBA\")\n    4\n    >>> find_longest_palindrome(\"12ABBA\")\n    4\n    >>> find_longest_palindrome(\"A\")\n    1\n    >>> find_longest_palindrome(\"ABAKK\")\n    3\n    >>> find_longest_palindrome(\"51233214\")\n    6\n    >>> find_longest_palindrome(\"abaaab\")\n    5\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:39:33.177298+00:00",
+  "raw_response": "```python\ndef find_longest_palindrome(s: str) -> int:\n    def expand_around_center(left: int, right: int) -> int:\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        return right - left - 1\n\n    if not s:\n        return 0\n\n    start, end = 0, 0\n    for i in range(len(s)):\n        len1 = expand_around_center(i, i)\n        len2 = expand_around_center(i, i + 1)\n        max_len = max(len1, len2)\n        if max_len > end - start:\n            start = i - (max_len - 1) // 2\n            end = i + max_len // 2\n\n    return end - start + 1\n```",
+  "input_tokens": 245,
+  "output_tokens": 188,
+  "peak_allocated_gpu_mib": 29295.791015625,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 6.572,
+  "code": "def find_longest_palindrome(s: str) -> int:\n    def expand_around_center(left: int, right: int) -> int:\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        return right - left - 1\n\n    if not s:\n        return 0\n\n    start, end = 0, 0\n    for i in range(len(s)):\n        len1 = expand_around_center(i, i)\n        len2 = expand_around_center(i, i + 1)\n        max_len = max(len1, len2)\n        if max_len > end - start:\n            start = i - (max_len - 1) // 2\n            end = i + max_len // 2\n\n    return end - start + 1\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "All tests passed!\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 105,
+  "original_mceval_id": "Java/49",
+  "prompt": "def calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"",
+  "tests": "def check(candidate):\n    # Test cases\n    assert candidate(\"aabbccdd\") == 2  # Contains two characters 'aa', 'bb', 'cc', 'dd'\n    assert candidate(\"horizon\") == 1   # All characters are unique\n    assert candidate(\"success\") == 2   # Contains three characters 'ccc'\n\ndef test_check():\n    check(calculate_energy)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:31:07.187355+00:00",
+  "raw_response": "```python\ndef calculate_energy(s: str) -> int:\n    max_energy = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            max_energy = max(max_energy, current_energy)\n            current_energy = 1\n\n    return max(max_energy, current_energy)\n```",
+  "input_tokens": 123,
+  "output_tokens": 89,
+  "peak_allocated_gpu_mib": 29249.396484375,
+  "peak_reserved_gpu_mib": 29436.0,
+  "generation_seconds": 3.079,
+  "code": "def calculate_energy(s: str) -> int:\n    max_energy = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            max_energy = max(max_energy, current_energy)\n            current_energy = 1\n\n    return max(max_energy, current_energy)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

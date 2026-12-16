@@ -1,0 +1,41 @@
+{
+  "trial_id": "627aacf8982aa7ce6a4c",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    apples_remaining = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            apples_remaining += 1\n        elif current_energy < energy_cost:\n            break\n\n    return apples_remaining\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_f1c03147e6db402d96e42a4a025e3b15",
+  "raw_response": "{\"has_bug\":true,\"explanation\":\"The function stops at the first apple whose energy cost exceeds the remaining energy, even though later apples may be cheaper and collectible. It should consider all reachable apples and choose the lowest energy costs first to maximize the count.\",\"replacement\":\"from typing import List, Tuple\\n\\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\\n    reachable_costs = sorted(\\n        energy_cost\\n        for apple_height, energy_cost in apple_data\\n        if apple_height <= chair_height + tao_max_reach\\n    )\\n\\n    collected = 0\\n    remaining_energy = init_energy\\n    for energy_cost in reachable_costs:\\n        if energy_cost > remaining_energy:\\n            break\\n        remaining_energy -= energy_cost\\n        collected += 1\\n\\n    return collected\\n\"}",
+  "response_id": "resp_086f97c3a78b7b4d016b218754101487d29c132d5c20393a09",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 563,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 199,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 762
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The function stops at the first apple whose energy cost exceeds the remaining energy, even though later apples may be cheaper and collectible. It should consider all reachable apples and choose the lowest energy costs first to maximize the count.",
+    "replacement": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    reachable_costs = sorted(\n        energy_cost\n        for apple_height, energy_cost in apple_data\n        if apple_height <= chair_height + tao_max_reach\n    )\n\n    collected = 0\n    remaining_energy = init_energy\n    for energy_cost in reachable_costs:\n        if energy_cost > remaining_energy:\n            break\n        remaining_energy -= energy_cost\n        collected += 1\n\n    return collected\n"
+  },
+  "inconsistent": false,
+  "seconds": 1.67
+}

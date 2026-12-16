@@ -1,0 +1,31 @@
+{
+  "task_id": 152,
+  "original_mceval_id": "Python/22",
+  "prompt": "def decode(encoded: str, original: str, message: str) -> str:\n    \"\"\"\n    Decodes an encrypted message using a cipher derived from a known encoded-original pair.\n\n    The function builds a mapping from encoded letters to their original letters and uses this\n    mapping to decode a given encrypted message. If a contradiction is found during mapping\n    construction, or not all letters are represented in the mapping, the function returns \"Failed\".\n\n    Args:\n        encoded (str): A string representing the encoded information.\n        original (str): A string representing the original information corresponding to the encoded string.\n        message (str): A string representing the encrypted message to be decoded.\n\n    Returns:\n        str: The decoded message if successful, or \"Failed\" if the decoding is not possible.\n\n    Examples:\n        >>> decode(\"AA\", \"AB\", \"EOWIE\")\n        'Failed'\n        >>> decode(\"MSRTZCJKPFLQYVAWBINXUEDGHOOILSMIJFRCOPPQCEUNYDUMPP\", \"YIZSDWAHLNOVFUCERKJXQMGTBPPKOIYKANZWPLLVWMQJFGQYLL\", \"FLSO\")\n        'NOIP'\n    \"\"\"",
+  "tests": "def check(candidate):\n    # Test case 1: Contradiction in mapping\n    assert candidate(\"AA\", \"AB\", \"EOWIE\") == \"Failed\", \"Test case 1 failed\"\n\n    # Test case 2: Not all letters are represented\n    assert candidate(\"QWERTYUIOPLKJHGFDSAZXCVBN\", \"ABCDEFGHIJKLMNOPQRSTUVWXY\", \"DSLIEWO\") == \"Failed\", \"Test case 2 failed\"\n\n    # Test case 3: Successful decoding\n    assert candidate(\"MSRTZCJKPFLQYVAWBINXUEDGHOOILSMIJFRCOPPQCEUNYDUMPP\", \"YIZSDWAHLNOVFUCERKJXQMGTBPPKOIYKANZWPLLVWMQJFGQYLL\", \"FLSO\") == \"NOIP\", \"Test case 3 failed\"\n    \n    # Test case 4: Character in message not in mapping\n    assert candidate(\"ABCDEFGHIJKLM\", \"NOPQRSTUVWXYZ\", \"UVWXYZ\") == \"Failed\", \"Test case 4 failed\"\n\n    # Test case 5: Empty strings\n    assert candidate(\"\", \"\", \"\") == \"Failed\", \"Test case 5 failed\"\n\ndef test_check():\n    check(decode)\n    print(\"All test cases passed!\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef decode(encoded: str, original: str, message: str) -> str:\n    \"\"\"\n    Decodes an encrypted message using a cipher derived from a known encoded-original pair.\n\n    The function builds a mapping from encoded letters to their original letters and uses this\n    mapping to decode a given encrypted message. If a contradiction is found during mapping\n    construction, or not all letters are represented in the mapping, the function returns \"Failed\".\n\n    Args:\n        encoded (str): A string representing the encoded information.\n        original (str): A string representing the original information corresponding to the encoded string.\n        message (str): A string representing the encrypted message to be decoded.\n\n    Returns:\n        str: The decoded message if successful, or \"Failed\" if the decoding is not possible.\n\n    Examples:\n        >>> decode(\"AA\", \"AB\", \"EOWIE\")\n        'Failed'\n        >>> decode(\"MSRTZCJKPFLQYVAWBINXUEDGHOOILSMIJFRCOPPQCEUNYDUMPP\", \"YIZSDWAHLNOVFUCERKJXQMGTBPPKOIYKANZWPLLVWMQJFGQYLL\", \"FLSO\")\n        'NOIP'\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:36:21.017215+00:00",
+  "raw_response": "```python\ndef decode(encoded: str, original: str, message: str) -> str:\n    if len(encoded) != len(original):\n        return \"Failed\"\n\n    mapping = {}\n    for e, o in zip(encoded, original):\n        if e in mapping and mapping[e] != o:\n            return \"Failed\"\n        mapping[e] = o\n\n    decoded_message = []\n    for char in message:\n        if char in mapping:\n            decoded_message.append(mapping[char])\n        else:\n            return \"Failed\"\n\n    return ''.join(decoded_message)\n```",
+  "input_tokens": 305,
+  "output_tokens": 114,
+  "peak_allocated_gpu_mib": 29318.23974609375,
+  "peak_reserved_gpu_mib": 29536.0,
+  "generation_seconds": 4.223,
+  "code": "def decode(encoded: str, original: str, message: str) -> str:\n    if len(encoded) != len(original):\n        return \"Failed\"\n\n    mapping = {}\n    for e, o in zip(encoded, original):\n        if e in mapping and mapping[e] != o:\n            return \"Failed\"\n        mapping[e] = o\n\n    decoded_message = []\n    for char in message:\n        if char in mapping:\n            decoded_message.append(mapping[char])\n        else:\n            return \"Failed\"\n\n    return ''.join(decoded_message)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 21, in <module>\n  File \"supplied_tests.py\", line 18, in test_check\n  File \"supplied_tests.py\", line 6, in check\nAssertionError: Test case 2 failed\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 21, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in test_check\\n  File \\\"supplied_tests.py\\\", line 6, in check\\nAssertionError: Test case 2 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": 193,
+  "case_sha256": "ba626b1802a4b230c50fd2c23d6735f6e020705fa1dc6721cb94d0f70f901fb5",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "4b6ea132b968fc9f6960bd1963217398cecf09bddd41571cd4d76dd0d8904edc",
+  "order_seed": 20261120,
+  "specification": "def roman_to_int(roman: str) -> int:\n    \"\"\"\n    Converts a Roman numeral to an integer.\n\n    Examples:\n    >>> roman_to_int(\"III\")\n    3\n    >>> roman_to_int(\"IV\")\n    4\n    >>> roman_to_int(\"IX\")\n    9\n    >>> roman_to_int(\"LVIII\")\n    58\n    >>> roman_to_int(\"MCMXCIV\")\n    1994\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"III\") == 3\n    assert candidate(\"IV\") == 4\n    assert candidate(\"IX\") == 9\n    assert candidate(\"LVIII\") == 58\n    assert candidate(\"MCMXCIV\") == 1994\n    assert candidate(\"MCDXLIV\") == 1444\n\ndef test_check():\n    check(roman_to_int)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "value < prev_value",
+    "replacement": "value <= prev_value"
+  },
+  "trials": [
+    {
+      "trial_id": "288f94d84e6edac520f5",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    previous_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < previous_symbol_value:\n            total -= value\n        else:\n            total += value\n        previous_symbol_value = value\n    return total\n"
+    },
+    {
+      "trial_id": "8cd412802277707498ae",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    value_1 = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < value_1:\n            total -= value\n        else:\n            total += value\n        value_1 = value\n    return total\n"
+    },
+    {
+      "trial_id": "425223f1de383509a3fd",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    current_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value < current_symbol_value:\n            total -= value\n        else:\n            total += value\n        current_symbol_value = value\n    return total\n"
+    },
+    {
+      "trial_id": "45c843a3139d9c97c6d8",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    previous_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value <= previous_symbol_value:\n            total -= value\n        else:\n            total += value\n        previous_symbol_value = value\n    return total\n"
+    },
+    {
+      "trial_id": "eadad7b67868cc496c72",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    value_1 = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value <= value_1:\n            total -= value\n        else:\n            total += value\n        value_1 = value\n    return total\n"
+    },
+    {
+      "trial_id": "5ac51086a63d9e38f54c",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "def roman_to_int(roman: str) -> int:\n    roman_dict = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    current_symbol_value = 0\n    for char in reversed(roman):\n        value = roman_dict[char]\n        if value <= current_symbol_value:\n            total -= value\n        else:\n            total += value\n        current_symbol_value = value\n    return total\n"
+    }
+  ]
+}

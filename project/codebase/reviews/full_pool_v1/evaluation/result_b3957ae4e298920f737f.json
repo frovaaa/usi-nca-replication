@@ -1,0 +1,25 @@
+{
+  "trial_id": "b3957ae4e298920f737f",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = max(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference\n",
+  "task_id": 214,
+  "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+  "raw_status": "parsed",
+  "response_sha256": "33dc6a144cef77464e97dae9482752c0bd81002865a6c64a1a55e9615798ee09",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the maximum absolute difference instead of the minimum absolute difference between total sourness and total bitterness.",
+    "replacement": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = min(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

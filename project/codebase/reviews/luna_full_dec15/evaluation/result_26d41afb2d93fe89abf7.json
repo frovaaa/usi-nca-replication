@@ -1,0 +1,20 @@
+{
+  "trial_id": "26d41afb2d93fe89abf7",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef find_concatenated_substrings(s: str, words: List[str]) -> List[int]:\n    if not s or not words:\n        return []\n\n    word_length = len(words[0])\n    num_words = len(words)\n    total_length = word_length * num_words\n    word_count = Counter(words)\n    result = []\n\n    for i in range(len(s) - total_length + 1):\n        remaining_word_count = Counter()\n        for j in range(num_words):\n            word_index = i + j * word_length\n            word = s[word_index:word_index + word_length]\n            if word in word_count:\n                remaining_word_count[word] += 1\n                if remaining_word_count[word] > word_count[word]:\n                    break\n            else:\n                break\n        if remaining_word_count == word_count:\n            result.append(i)\n\n    return result\n",
+  "task_id": 144,
+  "case_sha256": "a0e16100ac1eb9673ade4da8583de46ee7d235d3455c3028e850b58a942190e3",
+  "raw_status": "parsed",
+  "response_sha256": "2690080ac5dfac5e9dd24a0935f007704e3b68d48e5ce5633b24a84b990a6131",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation checks every possible starting index, splits each candidate substring into equal-length words, and verifies that its word counts exactly match the input list. This returns all valid indices, including when words repeat.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

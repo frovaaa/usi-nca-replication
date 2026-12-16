@@ -1,0 +1,29 @@
+{
+  "task_id": 143,
+  "original_mceval_id": "PowerShell/5",
+  "prompt": "def my_atoi(s: str) -> int:\n    \"\"\"\n    Converts a string to a 32-bit signed integer.\n\n    The function first discards as many whitespace characters as necessary until the first non-whitespace character is found.\n    Then, starting from this character, takes an optional initial plus or minus sign followed by as many numerical digits as possible,\n    and interprets them as a numerical value.\n\n    Examples\n    --------\n    >>> my_atoi(\"42\")\n    42\n\n    >>> my_atoi(\" -42\")\n    -42\n\n    >>> my_atoi(\"4193 with words\")\n    4193\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"42\") == 42, \"Test case 1 failed\"\n    assert candidate(\" -42\") == -42, \"Test case 2 failed\"\n    assert candidate(\"4193 with words\") == 4193, \"Test case 3 failed\"\n    assert candidate(\"words and 987\") == 0, \"Test case 4 failed\"\n\ndef test_check():\n    check(my_atoi)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef my_atoi(s: str) -> int:\n    \"\"\"\n    Converts a string to a 32-bit signed integer.\n\n    The function first discards as many whitespace characters as necessary until the first non-whitespace character is found.\n    Then, starting from this character, takes an optional initial plus or minus sign followed by as many numerical digits as possible,\n    and interprets them as a numerical value.\n\n    Examples\n    --------\n    >>> my_atoi(\"42\")\n    42\n\n    >>> my_atoi(\" -42\")\n    -42\n\n    >>> my_atoi(\"4193 with words\")\n    4193\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:35:15.681636+00:00",
+  "raw_response": "```python\ndef my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    result = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        result = result * 10 + int(char)\n    \n    result = sign * result\n    result = max(-2**31, min(result, 2**31 - 1))\n    \n    return result\n```",
+  "input_tokens": 186,
+  "output_tokens": 145,
+  "peak_allocated_gpu_mib": 29275.16357421875,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 5.049,
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    result = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        result = result * 10 + int(char)\n    \n    result = sign * result\n    result = max(-2**31, min(result, 2**31 - 1))\n    \n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

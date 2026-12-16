@@ -1,0 +1,42 @@
+{
+  "task_id": 178,
+  "specification": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    \"\"\"\n    Calculates the final minimum weight of fish in a simulated feeding game.\n    In this game, there are 'n' fish, each with an initial weight given in the 'weights' list.\n    The game proceeds for 'm' rounds. In each round, the lightest fish eats the second lightest,\n    and its weight becomes the sum of both. The function returns the weight of the lightest fish\n    after 'm' rounds.\n\n    Arguments:\n    m (int): The number of rounds the game will be played.\n    weights (List[int]): A list representing the weights of each fish.\n\n    Example:\n    >>> final_min_weight_fish(1, [1, 2, 3])\n    3\n    >>> final_min_weight_fish(2, [4, 3, 2, 1])\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(1, [1, 2, 3]) == 3\n    assert candidate(2, [4, 3, 2, 1]) == 4\n    assert candidate(2, [5, 4, 3, 2, 1]) == 4\n    assert candidate(2, [3, 2, 1]) == 6\n    assert candidate(3, [1, 2, 3, 4]) == 10\n\ndef test_check():\n    check(final_min_weight_fish)\n    print('All tests passed!')\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "range_stop_plus_one",
+    "original": "range(m)",
+    "replacement": "range(m + 1)"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        smallest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, smallest_fish_weight + second_lightest)\n    return weights[0]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        value_1 = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, value_1 + second_lightest)\n    return weights[0]\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        largest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, largest_fish_weight + second_lightest)\n    return weights[0]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m + 1):\n        smallest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, smallest_fish_weight + second_lightest)\n    return weights[0]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m + 1):\n        value_1 = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, value_1 + second_lightest)\n    return weights[0]\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "import heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m + 1):\n        largest_fish_weight = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, largest_fish_weight + second_lightest)\n    return weights[0]\n"
+    }
+  ]
+}

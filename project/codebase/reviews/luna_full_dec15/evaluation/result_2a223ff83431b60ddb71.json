@@ -1,0 +1,20 @@
+{
+  "trial_id": "2a223ff83431b60ddb71",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "def find_longest_consecutive_ones_length(n: int) -> int:\n    \"\"\"\n    Find the length of the longest consecutive sequence of 1s in the binary \n    representation of a non-negative integer.\n\n    Parameters:\n    - n (int): A non-negative integer (0 \u2264 n \u2264 2^64 - 1).\n\n    Returns:\n    - int: The length of the longest consecutive sequence of 1s in the binary \n           representation of the given integer.\n\n    Examples:\n      >>> find_longest_consecutive_ones_length(7)\n      3\n    \"\"\"\n    shortest_run_length = 0\n    current_length = 0\n    while n > 0:\n        if n & 1:\n            current_length += 1\n            shortest_run_length = max(shortest_run_length, current_length)\n        else:\n            current_length = 0\n        n >>= 1\n    return shortest_run_length\n",
+  "task_id": 19,
+  "case_sha256": "06341e203370fee5aa863c2a5e63e5af8dba58ad12a5ba209b68615e49103aa0",
+  "raw_status": "parsed",
+  "response_sha256": "f35763820e9ec0d5dcedd8780671452fc00a957bb9913c30abb3aef7e81a8a26",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The function scans each binary digit, tracks the current run of 1s and its maximum, and returns 0 for n = 0. This correctly handles all non-negative integers in the specified range.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

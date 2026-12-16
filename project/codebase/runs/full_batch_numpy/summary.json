@@ -1,0 +1,9 @@
+{
+  "recorded_tasks": 227,
+  "status_counts": {
+    "assertion_failure": 85,
+    "passed": 129,
+    "runtime_error": 13
+  },
+  "scope": "data preparation; test-suite passing is not proven correctness"
+}

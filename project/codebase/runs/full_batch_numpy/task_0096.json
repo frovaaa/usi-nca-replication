@@ -1,0 +1,31 @@
+{
+  "task_id": 96,
+  "original_mceval_id": "Java/10",
+  "prompt": "from typing import List\n\ndef can_travel_maze(n: int, start: List[int], end: List[int], paths: List[List[int]]) -> str:\n    \"\"\"\n    Given the size of the n-teresting space, the starting and ending n-tersection coordinates, and the paths between adjacent n-tersections, determine if it is possible to travel from the starting n-tersection to the ending n-tersection.\n\n    Parameters:\n    - n: the size of the n-teresting space\n    - start: the starting n-tersection coordinates\n    - end: the ending n-tersection coordinates\n    - paths: paths between adjacent n-tersections in the n-teresting space\n\n    Output:\n    - If travel is possible, return \"can be travelled\"\n    - If travel is not possible, return \"cannot be travelled\"\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(2, [0, 0], [2, 2], [[0, 0, 0, 1], [0, 1, 1, 1], [1, 1, 1, 2], [1, 2, 2, 2]]) == \"can be travelled\"\n    assert candidate(2, [0, 0], [2, 2], [[0, 0, 0, 1], [0, 1, 1, 1], [1, 1, 2, 1], [2, 1, 2, 2]]) == \"can be travelled\"\n    assert candidate(2, [0, 0], [2, 2], [[0, 0, 0, 1], [0, 1, 1, 1], [1, 1, 2, 1]]) == \"cannot be travelled\"\n\ndef test_check():\n    check(can_travel_maze)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef can_travel_maze(n: int, start: List[int], end: List[int], paths: List[List[int]]) -> str:\n    \"\"\"\n    Given the size of the n-teresting space, the starting and ending n-tersection coordinates, and the paths between adjacent n-tersections, determine if it is possible to travel from the starting n-tersection to the ending n-tersection.\n\n    Parameters:\n    - n: the size of the n-teresting space\n    - start: the starting n-tersection coordinates\n    - end: the ending n-tersection coordinates\n    - paths: paths between adjacent n-tersections in the n-teresting space\n\n    Output:\n    - If travel is possible, return \"can be travelled\"\n    - If travel is not possible, return \"cannot be travelled\"\n    \"\"\""
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:30:13.356001+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom collections import defaultdict, deque\n\ndef can_travel_maze(n: int, start: List[int], end: List[int], paths: List[List[int]]) -> str:\n    graph = defaultdict(list)\n    for u, v in paths:\n        graph[u].append(v)\n        graph[v].append(u)\n    \n    visited = set()\n    queue = deque([start])\n    \n    while queue:\n        current = queue.popleft()\n        if current == end:\n            return \"can be travelled\"\n        if current not in visited:\n            visited.add(current)\n            for neighbor in graph[current]:\n                if neighbor not in visited:\n                    queue.append(neighbor)\n    \n    return \"cannot be travelled\"\n```",
+  "input_tokens": 228,
+  "output_tokens": 151,
+  "peak_allocated_gpu_mib": 29288.6796875,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 5.316,
+  "code": "from typing import List\nfrom collections import defaultdict, deque\n\ndef can_travel_maze(n: int, start: List[int], end: List[int], paths: List[List[int]]) -> str:\n    graph = defaultdict(list)\n    for u, v in paths:\n        graph[u].append(v)\n        graph[v].append(u)\n    \n    visited = set()\n    queue = deque([start])\n    \n    while queue:\n        current = queue.popleft()\n        if current == end:\n            return \"can be travelled\"\n        if current not in visited:\n            visited.add(current)\n            for neighbor in graph[current]:\n                if neighbor not in visited:\n                    queue.append(neighbor)\n    \n    return \"cannot be travelled\"\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "ValueError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 6, in can_travel_maze\nValueError: too many values to unpack (expected 2)\n",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"ValueError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 6, in can_travel_maze\\nValueError: too many values to unpack (expected 2)\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

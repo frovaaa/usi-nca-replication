@@ -1,0 +1,29 @@
+{
+  "task_id": 93,
+  "original_mceval_id": "Haskell/37",
+  "prompt": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    \"\"\"\n    Calculates the average of numbers up to 'n' that are divisible by 'k' (A class)\n    and those that are not (B class). Returns a tuple of two floats representing\n    the averages of A class and B class numbers, respectively.\n\n    Example:\n    >>> average_of_divisible_and_non_divisible(10, 2)\n    (6.0, 5.0)\n    # 2, 4, 6, 8, 10 are divisible by 2 (A class) and their average is 6.0.\n    # 1, 3, 5, 7, 9 are not divisible by 2 (B class) and their average is 5.0.\n    \"\"\"\n",
+  "tests": "def float_near_equal(a, b, eps=1e-9):\n    return abs(a - b) < eps\n\ndef check(candidate):\n    test_cases = [\n        ((10, 2), (6.0, 5.0)),\n        ((15, 5), (10.0, 7.5)),\n        ((20, 4), (12.0, 10.0)),\n        ((9, 3), (6.0, 4.5)),\n    ]\n    for (n, k), (expected_a, expected_b) in test_cases:\n        result_a, result_b = candidate(n, k)\n        print(\n            f\"Input: ({n}, {k}), Expected A: {expected_a}, Result A: {result_a}, \"\n            f\"Expected B: {expected_b}, Result B: {result_b}\",\n            end=\"\"\n        )\n        assert float_near_equal(result_a, expected_a)\n        assert float_near_equal(result_b, expected_b)\n        print(\" (Pass)\")\n\ndef test_check():\n    check(average_of_divisible_and_non_divisible)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    \"\"\"\n    Calculates the average of numbers up to 'n' that are divisible by 'k' (A class)\n    and those that are not (B class). Returns a tuple of two floats representing\n    the averages of A class and B class numbers, respectively.\n\n    Example:\n    >>> average_of_divisible_and_non_divisible(10, 2)\n    (6.0, 5.0)\n    # 2, 4, 6, 8, 10 are divisible by 2 (A class) and their average is 6.0.\n    # 1, 3, 5, 7, 9 are not divisible by 2 (B class) and their average is 5.0.\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:29:56.318655+00:00",
+  "raw_response": "```python\nfrom typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    divisible_sum = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            divisible_sum += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = divisible_sum / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n```",
+  "input_tokens": 233,
+  "output_tokens": 202,
+  "peak_allocated_gpu_mib": 29290.59765625,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 7.043,
+  "code": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    divisible_sum = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            divisible_sum += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = divisible_sum / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 5.0 (Pass)\nInput: (15, 5), Expected A: 10.0, Result A: 10.0, Expected B: 7.5, Result B: 7.5 (Pass)\nInput: (20, 4), Expected A: 12.0, Result A: 12.0, Expected B: 10.0, Result B: 10.0 (Pass)\nInput: (9, 3), Expected A: 6.0, Result A: 6.0, Expected B: 4.5, Result B: 4.5 (Pass)\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

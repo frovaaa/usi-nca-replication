@@ -1,0 +1,10 @@
+{
+  "task_id": 204,
+  "source_sha256": "c81ecb4b277cd911cbf6e43b29330dd6558a1cfd04c184af391f596fca5e80c0",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "cb113b34a3d730b72a03b90ba5936c76dfb25e055c3207d79ef6f49284d96c97",
+  "specification": "from typing import List\n\ndef find_target_positions(nums: str, target: int) -> List[int]:\n    \"\"\"Find the start and end positions of the target value in a non-decreasing list.\n    The function takes a string representing the list and an integer target.\n    Returns the start and end positions of the target, or [-1, -1] if not found.\n    >>> find_target_positions(\"5 7 7 8 8 10\", 8)\n    [3, 4]\n    >>> find_target_positions(\"5 7 7 8 8 10\", 6)\n    [-1, -1]\n    \"\"\"",
+  "code": "from typing import List\n\ndef find_target_positions(nums: str, target: int) -> List[int]:\n    \"\"\"Find the start and end positions of the target value in a non-decreasing list.\n    The function takes a string representing the list and an integer target.\n    Returns the start and end positions of the target, or [-1, -1] if not found.\n    >>> find_target_positions(\"5 7 7 8 8 10\", 8)\n    [3, 4]\n    >>> find_target_positions(\"5 7 7 8 8 10\", 6)\n    [-1, -1]\n    \"\"\"\n    nums_list = list(map(int, nums.split()))\n    start = -1\n    end = -1\n    \n    for i in range(len(nums_list)):\n        if nums_list[i] == target:\n            if start == -1:\n                start = i\n            end = i\n    \n    return [start, end]\n",
+  "tests": "def check(candidate):\n    assert candidate(\"5 7 7 8 8 10\", 8) == [3, 4]\n    assert candidate(\"5 7 7 8 8 10\", 6) == [-1, -1]\n    assert candidate(\"1 2 3 4 5\", 5) == [4, 4]\n    assert candidate(\"1 2 3 4 5\", 1) == [0, 0]\n    assert candidate(\"1 1 1 1 1\", 1) == [0, 4]\n    assert candidate(\"1 2 3 3 3 4 5\", 3) == [2, 4]\n    assert candidate(\"1 2 2 3 4 5\", 2) == [1, 2]\n\ndef test_check():\n    check(find_target_positions)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

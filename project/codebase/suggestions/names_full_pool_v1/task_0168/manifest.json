@@ -1,0 +1,10 @@
+{
+  "task_id": 168,
+  "source_sha256": "dfdfbc75e734079c53e7c81c0dc9f390f536ddbcc9a9e4031eda5554b75a6c16",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "d9462427777d79bb7dd925ea57c1575c1da886b8cab0838630b5c33c96619b9d",
+  "specification": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    \"\"\"\n    Given a circular bus route with 'n' stations numbered from 0 to n - 1, and a list 'distance' where\n    distance[i] represents the distance between station i and station (i + 1) % n, this function\n    returns the shortest distance between a start station and a destination station on the route.\n    The bus can travel in both clockwise and counterclockwise directions.\n\n    Examples:\n    >>> shortest_distance_in_bus_route([1, 2, 3, 4], 0, 3)\n    4\n    >>> shortest_distance_in_bus_route([1, 2, 3, 4], 0, 2)\n    3\n    \"\"\"",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    clockwise_distance = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - clockwise_distance\n    return min(clockwise_distance, counterclockwise_distance)\n",
+  "tests": "def check(candidate):\n    assert candidate([1, 2, 3, 4], 0, 3) == 4\n    assert candidate([1, 2, 3, 4], 0, 2) == 3\n    assert candidate([1, 2, 3, 4, 5], 3, 1) == 5\n    assert candidate([7, 10, 1, 12, 11, 14, 5, 0], 7, 2) == 17\n    assert candidate([1, 2, 3, 4, 5], 2, 2) == 0\n\ndef test_check():\n    check(shortest_distance_in_bus_route)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

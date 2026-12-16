@@ -1,0 +1,25 @@
+{
+  "trial_id": "b2b3ed0a4ddfff87aa1d",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    parsed_integer = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        parsed_integer = parsed_integer * 10 + int(char)\n    \n    parsed_integer = sign * parsed_integer\n    parsed_integer = max(-2**31, min(parsed_integer, 2**31 - 1))\n    \n    return parsed_integer\n",
+  "task_id": 143,
+  "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+  "raw_status": "parsed",
+  "response_sha256": "1a0a06e7ab461706c6105ea6f6398261a9e8281677ec132aad6ba5fa2f7f9fcb",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The sign handling is reversed for negative inputs and treats unsigned numbers as negative. It also skips the first character when the input starts with '-', so values such as \"42\" and \"-42\" produce incorrect results.",
+    "replacement": "def my_atoi(s: str) -> int:\n    s = s.lstrip()\n    if not s:\n        return 0\n\n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n\n    parsed_integer = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        parsed_integer = parsed_integer * 10 + int(char)\n\n    parsed_integer *= sign\n    return max(-(2**31), min(parsed_integer, 2**31 - 1))"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

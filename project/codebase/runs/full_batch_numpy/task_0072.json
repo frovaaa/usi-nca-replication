@@ -1,0 +1,29 @@
+{
+  "task_id": 72,
+  "original_mceval_id": "Fortran/7",
+  "prompt": "from typing import List\n\ndef find_narcissistic_numbers() -> List[int]:\n    \"\"\"\n    Finds all Narcissistic (or Armstrong) numbers between 100 and 999.\n    A Narcissistic number is a three-digit number where the sum of the cubes of its digits equals the number itself.\n    For example, 153 is a Narcissistic number because 153 = 1^3 + 5^3 + 3^3.\n\n    Returns:\n        A list of integers containing all the Narcissistic numbers between 100 and 999.\n\n    Example:\n        >>> find_narcissistic_numbers()\n        [153, 370, 371, 407]\n    \"\"\"",
+  "tests": "def check(candidate):\n    expected = [153, 370, 371, 407]\n    nums = candidate()\n    assert len(nums) == len(expected)\n    for i in range(len(nums)):\n        assert nums[i] == expected[i]\n\ndef test_check():\n    check(find_narcissistic_numbers)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_narcissistic_numbers() -> List[int]:\n    \"\"\"\n    Finds all Narcissistic (or Armstrong) numbers between 100 and 999.\n    A Narcissistic number is a three-digit number where the sum of the cubes of its digits equals the number itself.\n    For example, 153 is a Narcissistic number because 153 = 1^3 + 5^3 + 3^3.\n\n    Returns:\n        A list of integers containing all the Narcissistic numbers between 100 and 999.\n\n    Example:\n        >>> find_narcissistic_numbers()\n        [153, 370, 371, 407]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:27:37.239517+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_narcissistic_numbers() -> List[int]:\n    \"\"\"\n    Finds all Narcissistic (or Armstrong) numbers between 100 and 999.\n    A Narcissistic number is a three-digit number where the sum of the cubes of its digits equals the number itself.\n    For example, 153 is a Narcissistic number because 153 = 1^3 + 5^3 + 3^3.\n\n    Returns:\n        A list of integers containing all the Narcissistic numbers between 100 and 999.\n\n    Example:\n        >>> find_narcissistic_numbers()\n        [153, 370, 371, 407]\n    \"\"\"\n    narcissistic_numbers = []\n    for num in range(100, 1000):\n        digits = [int(d) for d in str(num)]\n        if num == sum(d**3 for d in digits):\n            narcissistic_numbers.append(num)\n    return narcissistic_numbers\n```",
+  "input_tokens": 209,
+  "output_tokens": 228,
+  "peak_allocated_gpu_mib": 29284.36767578125,
+  "peak_reserved_gpu_mib": 29492.0,
+  "generation_seconds": 7.937,
+  "code": "from typing import List\n\ndef find_narcissistic_numbers() -> List[int]:\n    \"\"\"\n    Finds all Narcissistic (or Armstrong) numbers between 100 and 999.\n    A Narcissistic number is a three-digit number where the sum of the cubes of its digits equals the number itself.\n    For example, 153 is a Narcissistic number because 153 = 1^3 + 5^3 + 3^3.\n\n    Returns:\n        A list of integers containing all the Narcissistic numbers between 100 and 999.\n\n    Example:\n        >>> find_narcissistic_numbers()\n        [153, 370, 371, 407]\n    \"\"\"\n    narcissistic_numbers = []\n    for num in range(100, 1000):\n        digits = [int(d) for d in str(num)]\n        if num == sum(d**3 for d in digits):\n            narcissistic_numbers.append(num)\n    return narcissistic_numbers\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

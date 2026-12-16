@@ -1,0 +1,25 @@
+{
+  "trial_id": "485d3cd80786f4dabe7f",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    largest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            largest_taste_difference = max(largest_taste_difference, abs(sourness - bitterness))\n    return largest_taste_difference\n",
+  "task_id": 214,
+  "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+  "raw_status": "parsed",
+  "response_sha256": "238499e700fc4c43498cc84e9fd9890eee18c43041fd52cfe76e81e1a6f77cc4",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation returns the maximum difference because it updates the result with max, but the specification requires the minimum. It also returns infinity for an empty ingredient list, where no valid combination exists; assuming inputs contain at least one ingredient, only the max/min issue applies.",
+    "replacement": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    minimum_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            minimum_difference = min(minimum_difference, abs(sourness - bitterness))\n    return minimum_difference"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

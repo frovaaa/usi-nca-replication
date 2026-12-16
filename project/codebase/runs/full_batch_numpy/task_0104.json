@@ -1,0 +1,29 @@
+{
+  "task_id": 104,
+  "original_mceval_id": "Java/48",
+  "prompt": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(1) == 1, \"Test case 1 failed\"\n    assert candidate(7) == 8, \"Test case 2 failed\"\n    assert candidate(15) == 24, \"Test case 3 failed\"\n\ndef test_check():\n    check(find_nth_ugly_number)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:30:58.896692+00:00",
+  "raw_response": "```python\nimport math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    i2 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[i2] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[i2] * 2:\n            i2 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n```",
+  "input_tokens": 121,
+  "output_tokens": 244,
+  "peak_allocated_gpu_mib": 29251.90380859375,
+  "peak_reserved_gpu_mib": 29464.0,
+  "generation_seconds": 8.284,
+  "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    i2 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[i2] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[i2] * 2:\n            i2 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.13,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

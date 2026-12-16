@@ -1,0 +1,39 @@
+{
+  "task_id": 109,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nfrom typing import List\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n\n\nIMPLEMENTATION:\nfrom typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n    # Convert lists to numpy arrays for efficient computation\n    img1 = np.array(image1)\n    img2 = np.array(image2)\n    \n    # Calculate the number of matching pixels\n    matching_pixels = np.sum(img1 == img2)\n    \n    # Calculate the total number of pixels\n    total_pixels = img1.size\n    \n    # Calculate the similarity percentage\n    similarity_percentage = (matching_pixels / total_pixels) * 100\n    \n    return similarity_percentage\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:17:58.120931+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "17625bb6d433887850772d3dac872e524c87e1d0f71b207ec01a37174c5769cf",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"matching_pixels\", \"descriptive\": \"common_pixel_count\", \"misleading\": \"different_pixel_count\"}\n```",
+  "input_tokens": 730,
+  "output_tokens": 30,
+  "generation_seconds": 1.847,
+  "suggestion": {
+    "original": "matching_pixels",
+    "descriptive": "common_pixel_count",
+    "misleading": "different_pixel_count"
+  },
+  "json_fence_removed": true
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": 178,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nimport heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    \"\"\"\n    Calculates the final minimum weight of fish in a simulated feeding game.\n    In this game, there are 'n' fish, each with an initial weight given in the 'weights' list.\n    The game proceeds for 'm' rounds. In each round, the lightest fish eats the second lightest,\n    and its weight becomes the sum of both. The function returns the weight of the lightest fish\n    after 'm' rounds.\n\n    Arguments:\n    m (int): The number of rounds the game will be played.\n    weights (List[int]): A list representing the weights of each fish.\n\n    Example:\n    >>> final_min_weight_fish(1, [1, 2, 3])\n    3\n    >>> final_min_weight_fish(2, [4, 3, 2, 1])\n    4\n    \"\"\"\n\nIMPLEMENTATION:\nimport heapq\nfrom typing import List\n\ndef final_min_weight_fish(m: int, weights: List[int]) -> int:\n    heapq.heapify(weights)\n    for _ in range(m):\n        lightest = heapq.heappop(weights)\n        second_lightest = heapq.heappop(weights)\n        heapq.heappush(weights, lightest + second_lightest)\n    return weights[0]\n\n"
+    }
+  ]
+}

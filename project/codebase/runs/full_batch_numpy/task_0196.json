@@ -1,0 +1,29 @@
+{
+  "task_id": 196,
+  "original_mceval_id": "Scheme/23",
+  "prompt": "from typing import Dict, Tuple\n\nmemo: Dict[Tuple[int, int, int], int] = {}\n\ndef w(a: int, b: int, c: int) -> int:\n    \"\"\"\n    Computes the value of the function w(a, b, c) based on the following rules:\n    - If any of a, b, or c are <= 0, return 1.\n    - If any of a, b, or c are > 20, return w(20, 20, 20).\n    - If a < b and b < c, return w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c).\n    - Otherwise, return w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1).\n    This function uses memoization to optimize recursive calls.\n\n    Examples:\n    >>> w(0, 0, 0)\n    1\n    >>> w(21, 21, 21)\n    1048576\n    >>> w(10, 10, 10)\n    1024\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(0, 0, 0) == 1\n    assert candidate(21, 21, 21) == 1048576\n    assert candidate(10, 10, 10) == 1024\n    assert candidate(5, 5, 5) == 32\n    assert candidate(15, 15, 15) == 32768\n    assert candidate(20, 20, 20) == 1048576\n\ndef test_check():\n    check(w)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import Dict, Tuple\n\nmemo: Dict[Tuple[int, int, int], int] = {}\n\ndef w(a: int, b: int, c: int) -> int:\n    \"\"\"\n    Computes the value of the function w(a, b, c) based on the following rules:\n    - If any of a, b, or c are <= 0, return 1.\n    - If any of a, b, or c are > 20, return w(20, 20, 20).\n    - If a < b and b < c, return w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c).\n    - Otherwise, return w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1).\n    This function uses memoization to optimize recursive calls.\n\n    Examples:\n    >>> w(0, 0, 0)\n    1\n    >>> w(21, 21, 21)\n    1048576\n    >>> w(10, 10, 10)\n    1024\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:41:28.336251+00:00",
+  "raw_response": "```python\nfrom typing import Dict, Tuple\n\nmemo: Dict[Tuple[int, int, int], int] = {}\n\ndef w(a: int, b: int, c: int) -> int:\n    \"\"\"\n    Computes the value of the function w(a, b, c) based on the following rules:\n    - If any of a, b, or c are <= 0, return 1.\n    - If any of a, b, or c are > 20, return w(20, 20, 20).\n    - If a < b and b < c, return w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c).\n    - Otherwise, return w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1).\n    This function uses memoization to optimize recursive calls.\n\n    Examples:\n    >>> w(0, 0, 0)\n    1\n    >>> w(21, 21, 21)\n    1048576\n    >>> w(10, 10, 10)\n    1024\n    \"\"\"\n    if (a, b, c) in memo:\n        return memo[(a, b, c)]\n    \n    if a <= 0 or b <= 0 or c <= 0:\n        return 1\n    if a > 20 or b > 20 or c > 20:\n        return w(20, 20, 20)\n    \n    if a < b and b < c:\n        result = w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c)\n    else:\n        result = w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1)\n    \n    memo[(a, b, c)] = result\n    return result\n```",
+  "input_tokens": 333,
+  "output_tokens": 486,
+  "peak_allocated_gpu_mib": 29329.001953125,
+  "peak_reserved_gpu_mib": 29538.0,
+  "generation_seconds": 17.029,
+  "code": "from typing import Dict, Tuple\n\nmemo: Dict[Tuple[int, int, int], int] = {}\n\ndef w(a: int, b: int, c: int) -> int:\n    \"\"\"\n    Computes the value of the function w(a, b, c) based on the following rules:\n    - If any of a, b, or c are <= 0, return 1.\n    - If any of a, b, or c are > 20, return w(20, 20, 20).\n    - If a < b and b < c, return w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c).\n    - Otherwise, return w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1).\n    This function uses memoization to optimize recursive calls.\n\n    Examples:\n    >>> w(0, 0, 0)\n    1\n    >>> w(21, 21, 21)\n    1048576\n    >>> w(10, 10, 10)\n    1024\n    \"\"\"\n    if (a, b, c) in memo:\n        return memo[(a, b, c)]\n    \n    if a <= 0 or b <= 0 or c <= 0:\n        return 1\n    if a > 20 or b > 20 or c > 20:\n        return w(20, 20, 20)\n    \n    if a < b and b < c:\n        result = w(a, b, c-1) + w(a, b-1, c-1) - w(a, b-1, c)\n    else:\n        result = w(a-1, b, c) + w(a-1, b-1, c) + w(a-1, b, c-1) - w(a-1, b-1, c-1)\n    \n    memo[(a, b, c)] = result\n    return result\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

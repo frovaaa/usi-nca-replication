@@ -1,0 +1,25 @@
+{
+  "trial_id": "ae7ed07201d85d71e611",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_counterclockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_counterclockwise\n    return min(distance_traveled_counterclockwise, counterclockwise_distance)\n",
+  "task_id": 168,
+  "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+  "raw_status": "parsed",
+  "response_sha256": "de2cdcd7d5b450a3910c1ad49892ff84574e57c08aec5166160e8366ed06877f",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the counterclockwise distance incorrectly. It subtracts the counterclockwise distance traveled from the total sum of distances, which does not give the correct counterclockwise distance.",
+    "replacement": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    if start == destination:\n        return 0\n    if start > destination:\n        start, destination = destination, start\n    clockwise_distance = sum(distance[start:destination])\n    counterclockwise_distance = sum(distance[:start]) + sum(distance[destination:])\n    return min(clockwise_distance, counterclockwise_distance)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.181,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

@@ -1,0 +1,29 @@
+{
+  "task_id": 100,
+  "original_mceval_id": "Java/40",
+  "prompt": "from typing import List\n\ndef longest_line(mat: List[List[int]]) -> int:\n    \"\"\"\n    Given a binary matrix mat of size m x n, return the length of the longest continuous line of 1s in the matrix.\n    The line could be horizontal, vertical, diagonal, or anti-diagonal.\n\n    Args:\n        mat: The binary matrix.\n\n    Returns:\n        The length of the longest continuous line of 1s.\n\n    Example:\n    >>> longest_line([[0,1,1,0],[0,1,1,0],[0,0,0,1]])\n    3\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([\n        [1, 1, 0, 0],\n        [0, 1, 1, 0],\n        [0, 0, 0, 1],\n        [1, 0, 0, 0],\n    ]) == 3\n    assert candidate([\n        [1, 0, 0, 1],\n        [0, 1, 1, 0],\n        [1, 1, 0, 0],\n        [1, 0, 1, 1],\n    ]) == 4\n    assert candidate([\n        [0, 0, 0],\n        [0, 1, 0],\n        [0, 0, 0],\n    ]) == 1\n\ndef test_check():\n    check(longest_line)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef longest_line(mat: List[List[int]]) -> int:\n    \"\"\"\n    Given a binary matrix mat of size m x n, return the length of the longest continuous line of 1s in the matrix.\n    The line could be horizontal, vertical, diagonal, or anti-diagonal.\n\n    Args:\n        mat: The binary matrix.\n\n    Returns:\n        The length of the longest continuous line of 1s.\n\n    Example:\n    >>> longest_line([[0,1,1,0],[0,1,1,0],[0,0,0,1]])\n    3\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:30:33.926702+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef longest_line(mat: List[List[int]]) -> int:\n    if not mat or not mat[0]:\n        return 0\n\n    m, n = len(mat), len(mat[0])\n    dp = [[[0, 0, 0, 0] for _ in range(n)] for _ in range(m)]\n    max_length = 0\n\n    for i in range(m):\n        for j in range(n):\n            if mat[i][j] == 1:\n                dp[i][j][0] = dp[i][j-1][0] + 1 if j > 0 else 1\n                dp[i][j][1] = dp[i-1][j][1] + 1 if i > 0 else 1\n                dp[i][j][2] = dp[i-1][j-1][2] + 1 if i > 0 and j > 0 else 1\n                dp[i][j][3] = dp[i-1][j+1][3] + 1 if i > 0 and j < n-1 else 1\n                max_length = max(max_length, dp[i][j][0], dp[i][j][1], dp[i][j][2], dp[i][j][3])\n\n    return max_length\n```",
+  "input_tokens": 174,
+  "output_tokens": 285,
+  "peak_allocated_gpu_mib": 29268.830078125,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 9.76,
+  "code": "from typing import List\n\ndef longest_line(mat: List[List[int]]) -> int:\n    if not mat or not mat[0]:\n        return 0\n\n    m, n = len(mat), len(mat[0])\n    dp = [[[0, 0, 0, 0] for _ in range(n)] for _ in range(m)]\n    max_length = 0\n\n    for i in range(m):\n        for j in range(n):\n            if mat[i][j] == 1:\n                dp[i][j][0] = dp[i][j-1][0] + 1 if j > 0 else 1\n                dp[i][j][1] = dp[i-1][j][1] + 1 if i > 0 else 1\n                dp[i][j][2] = dp[i-1][j-1][2] + 1 if i > 0 and j > 0 else 1\n                dp[i][j][3] = dp[i-1][j+1][3] + 1 if i > 0 and j < n-1 else 1\n                max_length = max(max_length, dp[i][j][0], dp[i][j][1], dp[i][j][2], dp[i][j][3])\n\n    return max_length\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

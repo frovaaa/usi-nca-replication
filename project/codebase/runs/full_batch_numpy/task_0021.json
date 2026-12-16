@@ -1,0 +1,29 @@
+{
+  "task_id": 21,
+  "original_mceval_id": "CoffeeScript/7",
+  "prompt": "def find_added_letter(s: str, t: str) -> str:\n    \"\"\"Given two strings s and t, where t is formed by randomly shuffling the characters in s and adding one extra letter at a random position.\n    Find the letter that was added in t.\n\n    Args:\n        s: The original string.\n        t: The shuffled string with one extra letter.\n\n    Returns:\n        The letter that was added in t.\n\n    Examples:\n        >>> find_added_letter(\"abcd\", \"abcde\")\n        'e'\n        >>> find_added_letter(\"\", \"y\")\n        'y'\n\n    Constraints:\n        0 <= len(s) <= 1000\n        len(t) == len(s) + 1\n        s and t contain only lowercase letters.\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(\"abcd\", \"abcde\") == \"e\", 'Test Case 1 Failed'\n    assert candidate(\"\", \"y\") == \"y\", 'Test Case 2 Failed'\n    assert candidate(\"hello\", \"hlello\") == \"l\", 'Test Case 3 Failed'\n\ndef test_check():\n    check(find_added_letter)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef find_added_letter(s: str, t: str) -> str:\n    \"\"\"Given two strings s and t, where t is formed by randomly shuffling the characters in s and adding one extra letter at a random position.\n    Find the letter that was added in t.\n\n    Args:\n        s: The original string.\n        t: The shuffled string with one extra letter.\n\n    Returns:\n        The letter that was added in t.\n\n    Examples:\n        >>> find_added_letter(\"abcd\", \"abcde\")\n        'e'\n        >>> find_added_letter(\"\", \"y\")\n        'y'\n\n    Constraints:\n        0 <= len(s) <= 1000\n        len(t) == len(s) + 1\n        s and t contain only lowercase letters.\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:17.504885+00:00",
+  "raw_response": "```python\nfrom collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter in count_t:\n        if count_t[letter] != count_s.get(letter, 0):\n            return letter\n```",
+  "input_tokens": 208,
+  "output_tokens": 66,
+  "peak_allocated_gpu_mib": 29284.22802734375,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 2.473,
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter in count_t:\n        if count_t[letter] != count_s.get(letter, 0):\n            return letter\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

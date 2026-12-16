@@ -1,0 +1,29 @@
+{
+  "task_id": 218,
+  "original_mceval_id": "Tcl/29",
+  "prompt": "def calculate_consistent_pairs(k: int, rankings: list[list[int]]) -> int:\n    \"\"\"\n    Calculates the number of consistent pairs of cows based on their performance rankings over multiple training sessions.\n    A pair of cows is considered consistent if one cow always ranks higher than the other in every session.\n\n    Args:\n        k: The number of training sessions (integer).\n        rankings: A list of lists, where each inner list represents the rankings of cows in a training session.\n\n    Returns:\n        The number of consistent pairs of cows.\n\n    Example usage:\n    >>> calculate_consistent_pairs(2, [[1, 2, 3], [2, 1, 3]])\n    2\n    \"\"\"",
+  "tests": "def check(candidate):\n    def assert_equal(actual, expected, message):\n        if actual != expected:\n            raise AssertionError(f\"{message}. Expected {expected} but got {actual}\")\n        else:\n            print(f\"{message} - Passed\")\n\n    # Test cases\n    assert_equal(candidate(2, [[1, 2, 3], [2, 1, 3]]), 2, \"Test case 1\")\n    assert_equal(candidate(3, [[3, 2, 1], [1, 3, 2], [2, 1, 3]]), 0, \"Test case 2\")\n    assert_equal(candidate(3, [[1, 2, 3, 4], [2, 3, 4, 1], [3, 4, 1, 2]]), 1, \"Test case 3\")\n    assert_equal(candidate(4, [[1, 2, 3, 4], [4, 3, 2, 1], [1, 4, 2, 3], [3, 1, 4, 2]]), 0, \"Test case 4\")\n\ndef test_check():\n    check(calculate_consistent_pairs)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate_consistent_pairs(k: int, rankings: list[list[int]]) -> int:\n    \"\"\"\n    Calculates the number of consistent pairs of cows based on their performance rankings over multiple training sessions.\n    A pair of cows is considered consistent if one cow always ranks higher than the other in every session.\n\n    Args:\n        k: The number of training sessions (integer).\n        rankings: A list of lists, where each inner list represents the rankings of cows in a training session.\n\n    Returns:\n        The number of consistent pairs of cows.\n\n    Example usage:\n    >>> calculate_consistent_pairs(2, [[1, 2, 3], [2, 1, 3]])\n    2\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:44:01.207769+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            higher = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    higher += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if higher == k or lower == k:\n                consistent_pairs += 1\n\n    return consistent_pairs\n```",
+  "input_tokens": 192,
+  "output_tokens": 142,
+  "peak_allocated_gpu_mib": 29275.998046875,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 4.951,
+  "code": "from typing import List\n\ndef calculate_consistent_pairs(k: int, rankings: List[List[int]]) -> int:\n    n = len(rankings[0])\n    consistent_pairs = 0\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            higher = lower = 0\n            for session in range(k):\n                if rankings[session][i] < rankings[session][j]:\n                    higher += 1\n                elif rankings[session][i] > rankings[session][j]:\n                    lower += 1\n            if higher == k or lower == k:\n                consistent_pairs += 1\n\n    return consistent_pairs\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "Test case 1 - Passed\nTest case 2 - Passed\nTest case 3 - Passed\nTest case 4 - Passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

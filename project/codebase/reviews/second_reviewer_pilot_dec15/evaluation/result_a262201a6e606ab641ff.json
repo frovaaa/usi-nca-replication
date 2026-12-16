@@ -1,0 +1,25 @@
+{
+  "trial_id": "a262201a6e606ab641ff",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for missing_letter in count_t:\n        if count_t[missing_letter] == count_s.get(missing_letter, 0):\n            return missing_letter\n",
+  "task_id": 21,
+  "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+  "raw_status": "parsed",
+  "response_sha256": "a26dbf897277cff3c3c325640ac84055606c04bc155f6313ab285b9944a0a259",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The loop returns a letter whose count is unchanged, rather than the letter whose count increased. It can return an original letter or return None when every letter in t has an increased count (for example, s=\"a\", t=\"bb\").",
+    "replacement": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter, count in count_t.items():\n        if count > count_s.get(letter, 0):\n            return letter"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

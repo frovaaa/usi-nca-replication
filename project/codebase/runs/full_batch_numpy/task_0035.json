@@ -1,0 +1,29 @@
+{
+  "task_id": 35,
+  "original_mceval_id": "Common Lisp/36",
+  "prompt": "from typing import List\nimport itertools\n\ndef count_prime_sums(numbers: List[int], k: int) -> int:\n    \"\"\"This function counts the number of ways to select 'k' integers from a list of 'n' integers such that their sum is a prime number.\n    It considers all possible combinations of 'k' integers from the list and checks if their sum is prime.\n    Example:\n    >>> count_prime_sums([1, 2, 3, 4], 2)\n    2 # (1+2) and (3+4) are prime\n    >>> count_prime_sums([1, 2, 3, 4, 5, 6], 3)\n    1 # Only (1+2+5) is prime\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([3, 7, 12, 19], 3) == 1\n    assert candidate([1, 2, 3, 4], 2) == 4\n    assert candidate([1, 2, 3, 4, 5, 6], 3) == 6\n    assert candidate([10, 20, 30, 40], 2) == 0\n    assert candidate([11, 13, 17, 19, 23, 29], 3) == 12\n\ndef test_check():\n    check(count_prime_sums)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\nimport itertools\n\ndef count_prime_sums(numbers: List[int], k: int) -> int:\n    \"\"\"This function counts the number of ways to select 'k' integers from a list of 'n' integers such that their sum is a prime number.\n    It considers all possible combinations of 'k' integers from the list and checks if their sum is prime.\n    Example:\n    >>> count_prime_sums([1, 2, 3, 4], 2)\n    2 # (1+2) and (3+4) are prime\n    >>> count_prime_sums([1, 2, 3, 4, 5, 6], 3)\n    1 # Only (1+2+5) is prime\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:23:25.933833+00:00",
+  "raw_response": "```python\nfrom typing import List\nimport itertools\nimport math\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Helper function to check if a number is prime.\"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef count_prime_sums(numbers: List[int], k: int) -> int:\n    \"\"\"This function counts the number of ways to select 'k' integers from a list of 'n' integers such that their sum is a prime number.\n    It considers all possible combinations of 'k' integers from the list and checks if their sum is prime.\n    Example:\n    >>> count_prime_sums([1, 2, 3, 4], 2)\n    2 # (1+2) and (3+4) are prime\n    >>> count_prime_sums([1, 2, 3, 4, 5, 6], 3)\n    1 # Only (1+2+5) is prime\n    \"\"\"\n    count = 0\n    for combination in itertools.combinations(numbers, k):\n        if is_prime(sum(combination)):\n            count += 1\n    return count\n```",
+  "input_tokens": 212,
+  "output_tokens": 323,
+  "peak_allocated_gpu_mib": 29285.66064453125,
+  "peak_reserved_gpu_mib": 29494.0,
+  "generation_seconds": 11.15,
+  "code": "from typing import List\nimport itertools\nimport math\n\ndef is_prime(n: int) -> bool:\n    \"\"\"Helper function to check if a number is prime.\"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef count_prime_sums(numbers: List[int], k: int) -> int:\n    \"\"\"This function counts the number of ways to select 'k' integers from a list of 'n' integers such that their sum is a prime number.\n    It considers all possible combinations of 'k' integers from the list and checks if their sum is prime.\n    Example:\n    >>> count_prime_sums([1, 2, 3, 4], 2)\n    2 # (1+2) and (3+4) are prime\n    >>> count_prime_sums([1, 2, 3, 4, 5, 6], 3)\n    1 # Only (1+2+5) is prime\n    \"\"\"\n    count = 0\n    for combination in itertools.combinations(numbers, k):\n        if is_prime(sum(combination)):\n            count += 1\n    return count\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.132,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

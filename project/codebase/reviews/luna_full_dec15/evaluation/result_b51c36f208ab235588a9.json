@@ -1,0 +1,20 @@
+{
+  "trial_id": "b51c36f208ab235588a9",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    interval_end = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_end == nums[i - 1]:\n                intervals.append(f\"{interval_end}\")\n            else:\n                intervals.append(f\"{interval_end}->{nums[i - 1]}\")\n            interval_end = nums[i]\n    \n    if interval_end == nums[-1]:\n        intervals.append(f\"{interval_end}\")\n    else:\n        intervals.append(f\"{interval_end}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "2b19e67b0a2ccd7fe5542bb795c7e9a6e95cf770c4a1675b4f6136f30dc68317",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation correctly groups consecutive integers into intervals, emits single numbers without an arrow, and handles empty and singleton inputs.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

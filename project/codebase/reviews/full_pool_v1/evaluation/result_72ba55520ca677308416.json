@@ -1,0 +1,25 @@
+{
+  "trial_id": "72ba55520ca677308416",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    sum_of_non_divisible_numbers = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            sum_of_non_divisible_numbers += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = sum_of_non_divisible_numbers / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)\n",
+  "task_id": 93,
+  "case_sha256": "cb54174233f794aa89e259ab5b191640568a86e83d30cc4cf6c9e37e3e1e88c9",
+  "raw_status": "parsed",
+  "response_sha256": "01cb64f0a57be64a0b00b4d687894ac712b6d33bcedf7a688a941bb8c8ce7787",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation incorrectly calculates the sum of non-divisible numbers and the count of divisible numbers. It should calculate the sum of divisible numbers and the count of non-divisible numbers.",
+    "replacement": "from typing import Tuple\n\ndef average_of_divisible_and_non_divisible(n: int, k: int) -> Tuple[float, float]:\n    sum_of_divisible_numbers = 0\n    divisible_count = 0\n    non_divisible_sum = 0\n    non_divisible_count = 0\n\n    for i in range(1, n + 1):\n        if i % k == 0:\n            sum_of_divisible_numbers += i\n            divisible_count += 1\n        else:\n            non_divisible_sum += i\n            non_divisible_count += 1\n\n    if divisible_count == 0:\n        divisible_average = 0.0\n    else:\n        divisible_average = sum_of_divisible_numbers / divisible_count\n\n    if non_divisible_count == 0:\n        non_divisible_average = 0.0\n    else:\n        non_divisible_average = non_divisible_sum / non_divisible_count\n\n    return (divisible_average, non_divisible_average)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "Input: (10, 2), Expected A: 6.0, Result A: 6.0, Expected B: 5.0, Result B: 5.0 (Pass)\nInput: (15, 5), Expected A: 10.0, Result A: 10.0, Expected B: 7.5, Result B: 7.5 (Pass)\nInput: (20, 4), Expected A: 12.0, Result A: 12.0, Expected B: 10.0, Result B: 10.0 (Pass)\nInput: (9, 3), Expected A: 6.0, Result A: 6.0, Expected B: 4.5, Result B: 4.5 (Pass)\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

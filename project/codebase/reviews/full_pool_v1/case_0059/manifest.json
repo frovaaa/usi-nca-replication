@@ -1,0 +1,52 @@
+{
+  "task_id": 213,
+  "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "49f70f7b8365a49dace8b0ea79787e682a0069c8f2496ef9f487a2b4205b03a8",
+  "order_seed": 20261120,
+  "specification": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(100, 10) == \"07:40\"\n    assert candidate(50, 25) == \"07:48\"\n    assert candidate(120, 60) == \"07:48\"\n    assert candidate(80, 20) == \"07:46\"\n    assert candidate(200, 40) == \"07:45\"\n    assert candidate(90, 30) == \"07:47\"\n\ndef test_check():\n    check(latest_departure_time)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "arithmetic_operator",
+    "original": "distance / speed + 10",
+    "replacement": "distance / speed - 10"
+  },
+  "trials": [
+    {
+      "trial_id": "c398798555c518b241ec",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_including_garbage = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_including_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    },
+    {
+      "trial_id": "d56ba004b00c13c84f93",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    value_1 = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=value_1)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    },
+    {
+      "trial_id": "969060070e2b2eba18e4",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_excluding_garbage = distance / speed + 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_excluding_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    },
+    {
+      "trial_id": "2c8467d080b1da5d2886",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_including_garbage = distance / speed - 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_including_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    },
+    {
+      "trial_id": "51ad7e233f27d32f44d2",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    value_1 = distance / speed - 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=value_1)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    },
+    {
+      "trial_id": "69d9b7369961f2e0ad4c",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from datetime import datetime, timedelta\n\ndef latest_departure_time(distance: int, speed: int) -> str:\n    \"\"\"\n    Calculates the latest time yyy can leave for school without being late.\n    The school is 'distance' meters away, and yyy walks at a speed of 'speed' meters per minute.\n    Additionally, yyy spends an extra 10 minutes for garbage sorting on the way.\n\n    The school requires arrival by 08:00 AM. This function returns the latest departure time in HH:MM format.\n\n    Examples:\n    >>> latest_departure_time(100, 10)\n    '07:40'\n    \"\"\"\n    # Calculate the total time required to reach the school including garbage sorting\n    time_to_school_excluding_garbage = distance / speed - 10  # in minutes\n    # Calculate the latest departure time by subtracting the travel time from 08:00 AM\n    latest_departure = datetime.strptime('08:00', '%H:%M') - timedelta(minutes=time_to_school_excluding_garbage)\n    # Format the latest departure time as HH:MM\n    return latest_departure.strftime('%H:%M')\n"
+    }
+  ]
+}

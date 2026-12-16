@@ -1,0 +1,29 @@
+{
+  "task_id": 31,
+  "original_mceval_id": "Common Lisp/20",
+  "prompt": "from typing import List\n\ndef move_first_instance_to_front(object, queue: List) -> List:\n    \"\"\"Define a function that takes two input parameters, object and queue (a list), and can destructively move the first instance of object (using == equivalence) to the beginning of the queue.\n\n    Example:\n    >>> move_first_instance_to_front('b', ['a', 'b', 'c', 'd'])\n    ['b', 'a', 'c', 'd']\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate('b', ['a', 'b', 'c', 'd']) == ['b', 'a', 'c', 'd']\n    assert candidate('a', ['a', 'b', 'c', 'd']) == ['a', 'b', 'c', 'd']\n    assert candidate('e', ['a', 'b', 'c', 'd']) == ['a', 'b', 'c', 'd']\n    assert candidate('d', ['a', 'b', 'c', 'd']) == ['d', 'a', 'b', 'c']\n\ndef test_check():\n    check(move_first_instance_to_front)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef move_first_instance_to_front(object, queue: List) -> List:\n    \"\"\"Define a function that takes two input parameters, object and queue (a list), and can destructively move the first instance of object (using == equivalence) to the beginning of the queue.\n\n    Example:\n    >>> move_first_instance_to_front('b', ['a', 'b', 'c', 'd'])\n    ['b', 'a', 'c', 'd']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:23:07.392608+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef move_first_instance_to_front(object, queue: List) -> List:\n    if object in queue:\n        queue.remove(object)\n        queue.insert(0, object)\n    return queue\n```",
+  "input_tokens": 147,
+  "output_tokens": 48,
+  "peak_allocated_gpu_mib": 29257.63232421875,
+  "peak_reserved_gpu_mib": 29434.0,
+  "generation_seconds": 1.809,
+  "code": "from typing import List\n\ndef move_first_instance_to_front(object, queue: List) -> List:\n    if object in queue:\n        queue.remove(object)\n        queue.insert(0, object)\n    return queue\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,41 @@
+{
+  "trial_id": "440074e729b8287b7889",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef maximum_swap(num: int) -> int:\n    \"\"\"\n    Given a non-negative integer, you can swap at most one digit. Return the maximum value you can get.\n\n    :param num: A non-negative integer.\n    :return: The maximum value after at most one digit swap.\n\n    Examples:\n    >>> maximum_swap(2736) # Swap the digit 2 and the digit 7.\n    7236\n    >>> maximum_swap(9973) # No swap is needed.\n    9973\n    \n    Note:\n    The given number is in the range [0, 10^8].\n    \"\"\"\n\nIMPLEMENTATION:\ndef maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    first_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        first_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if first_index_of_max_digit[j] < i:\n                digits[i], digits[first_index_of_max_digit[j]] = digits[first_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_6b4e767126da460fa178502608a398d2",
+  "raw_response": "{\"has_bug\":true,\"explanation\":\"The implementation overwrites each digit\u2019s index while scanning, so it stores the last occurrence rather than the rightmost usable occurrence for the swap logic. It can therefore miss the best swap; for example, maximum_swap(1993) returns 1993 instead of 9913.\",\"replacement\":\"def maximum_swap(num: int) -> int:\\n    digits = list(str(num))\\n    last_index = [-1] * 10\\n    for i, digit in enumerate(digits):\\n        last_index[int(digit)] = i\\n\\n    for i, digit in enumerate(digits):\\n        current = int(digit)\\n        for larger in range(9, current, -1):\\n            if last_index[larger] > i:\\n                digits[i], digits[last_index[larger]] = digits[last_index[larger]], digits[i]\\n                return int(''.join(digits))\\n\\n    return num\"}",
+  "response_id": "resp_06bd9c20546b96f2016b21878b3f8087d2b1938dcbb672b05f",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 363,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 211,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 574
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation overwrites each digit\u2019s index while scanning, so it stores the last occurrence rather than the rightmost usable occurrence for the swap logic. It can therefore miss the best swap; for example, maximum_swap(1993) returns 1993 instead of 9913.",
+    "replacement": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index = [-1] * 10\n    for i, digit in enumerate(digits):\n        last_index[int(digit)] = i\n\n    for i, digit in enumerate(digits):\n        current = int(digit)\n        for larger in range(9, current, -1):\n            if last_index[larger] > i:\n                digits[i], digits[last_index[larger]] = digits[last_index[larger]], digits[i]\n                return int(''.join(digits))\n\n    return num"
+  },
+  "inconsistent": false,
+  "seconds": 4.414
+}

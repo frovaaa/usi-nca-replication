@@ -1,0 +1,31 @@
+{
+  "task_id": 48,
+  "original_mceval_id": "Elixir/28",
+  "prompt": "from typing import List, Tuple\n\ndef count_monster_spawns(n: int, torch_positions: List[Tuple[int, int]], glowstone_positions: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Counts the number of points in an n x n grid that will spawn monsters\n    given the positions of torches and glowstones. Torches illuminate a specific pattern\n    around them, while glowstones illuminate all surrounding cells.\n    The function takes the size of the grid (n), a list of torch positions, and a list of glowstone positions.\n    Each position is a tuple (x, y).\n    It returns the count of points where monsters will spawn.\n\n    Examples:\n    >>> count_monster_spawns(5, [(3, 3)], [])\n    12\n    \"\"\"",
+  "tests": "def check(candidate):\n    # counts monster spawn points with only torches\n    assert candidate(5, [(3, 3)], []) == 12\n\n    # counts monster spawn points with torches and glowstones\n    assert candidate(5, [(2, 2)], [(4, 4)]) == 4\n\n    # counts monster spawn points in small grid\n    assert candidate(3, [(2, 2)], []) == 0\n\ndef test_check():\n    check(count_monster_spawns)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef count_monster_spawns(n: int, torch_positions: List[Tuple[int, int]], glowstone_positions: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Counts the number of points in an n x n grid that will spawn monsters\n    given the positions of torches and glowstones. Torches illuminate a specific pattern\n    around them, while glowstones illuminate all surrounding cells.\n    The function takes the size of the grid (n), a list of torch positions, and a list of glowstone positions.\n    Each position is a tuple (x, y).\n    It returns the count of points where monsters will spawn.\n\n    Examples:\n    >>> count_monster_spawns(5, [(3, 3)], [])\n    12\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:25:05.802789+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef count_monster_spawns(n: int, torch_positions: List[Tuple[int, int]], glowstone_positions: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Counts the number of points in an n x n grid that will spawn monsters\n    given the positions of torches and glowstones. Torches illuminate a specific pattern\n    around them, while glowstones illuminate all surrounding cells.\n    The function takes the size of the grid (n), a list of torch positions, and a list of glowstone positions.\n    Each position is a tuple (x, y).\n    It returns the count of points where monsters will spawn.\n\n    Examples:\n    >>> count_monster_spawns(5, [(3, 3)], [])\n    12\n    \"\"\"\n    illuminated = set()\n\n    # Define the pattern for torches\n    torch_pattern = [\n        (-1, -1), (-1, 0), (-1, 1),\n        (0, -1),         (0, 1),\n        (1, -1), (1, 0), (1, 1)\n    ]\n\n    # Illuminate cells with torches\n    for x, y in torch_positions:\n        for dx, dy in torch_pattern:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < n and 0 <= ny < n:\n                illuminated.add((nx, ny))\n\n    # Illuminate all surrounding cells with glowstones\n    for x, y in glowstone_positions:\n        for dx in range(-1, 2):\n            for dy in range(-1, 2):\n                nx, ny = x + dx, y + dy\n                if 0 <= nx < n and 0 <= ny < n:\n                    illuminated.add((nx, ny))\n\n    # Count the number of unique illuminated cells\n    return len(illuminated)\n```",
+  "input_tokens": 213,
+  "output_tokens": 404,
+  "peak_allocated_gpu_mib": 29286.41748046875,
+  "peak_reserved_gpu_mib": 29496.0,
+  "generation_seconds": 13.928,
+  "code": "from typing import List, Tuple\n\ndef count_monster_spawns(n: int, torch_positions: List[Tuple[int, int]], glowstone_positions: List[Tuple[int, int]]) -> int:\n    \"\"\"\n    Counts the number of points in an n x n grid that will spawn monsters\n    given the positions of torches and glowstones. Torches illuminate a specific pattern\n    around them, while glowstones illuminate all surrounding cells.\n    The function takes the size of the grid (n), a list of torch positions, and a list of glowstone positions.\n    Each position is a tuple (x, y).\n    It returns the count of points where monsters will spawn.\n\n    Examples:\n    >>> count_monster_spawns(5, [(3, 3)], [])\n    12\n    \"\"\"\n    illuminated = set()\n\n    # Define the pattern for torches\n    torch_pattern = [\n        (-1, -1), (-1, 0), (-1, 1),\n        (0, -1),         (0, 1),\n        (1, -1), (1, 0), (1, 1)\n    ]\n\n    # Illuminate cells with torches\n    for x, y in torch_positions:\n        for dx, dy in torch_pattern:\n            nx, ny = x + dx, y + dy\n            if 0 <= nx < n and 0 <= ny < n:\n                illuminated.add((nx, ny))\n\n    # Illuminate all surrounding cells with glowstones\n    for x, y in glowstone_positions:\n        for dx in range(-1, 2):\n            for dy in range(-1, 2):\n                nx, ny = x + dx, y + dy\n                if 0 <= nx < n and 0 <= ny < n:\n                    illuminated.add((nx, ny))\n\n    # Count the number of unique illuminated cells\n    return len(illuminated)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 14, in <module>\n  File \"supplied_tests.py\", line 12, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 14, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

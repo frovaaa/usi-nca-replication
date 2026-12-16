@@ -1,0 +1,12 @@
+Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.
+
+Use valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.
+
+Example output format:
+{{"original": "max_length", "descriptive": "longest_run_length", "misleading": "shortest_run_length"}}
+
+SPECIFICATION:
+{specification}
+
+IMPLEMENTATION:
+{code}

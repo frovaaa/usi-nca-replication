@@ -1,0 +1,31 @@
+{
+  "task_id": 157,
+  "original_mceval_id": "R/4",
+  "prompt": "from typing import List, Optional\n\ndef second_smallest_number(numbers: List[int]) -> Optional[int]:\n    \"\"\"\n    This function second_smallest_number computes the second smallest unique number in a given list of integers, considering each integer separately, even if there are duplicates. The function iterates through the list, identifying the smallest and the second smallest numbers. Sorting of integers is not allowed!\n\n    For example:\n    >>> second_smallest_number([1, 1, 3])\n    1\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([1, 1, 3]) == 1\n    assert candidate([2, 3, 4]) == 3\n    assert candidate([5, 7, 8, 9]) == 7\n    assert candidate([3, 3, 3, 3]) == 3\n    assert candidate([15, 10]) == 15\n\ndef test_check():\n    check(second_smallest_number)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Optional\n\ndef second_smallest_number(numbers: List[int]) -> Optional[int]:\n    \"\"\"\n    This function second_smallest_number computes the second smallest unique number in a given list of integers, considering each integer separately, even if there are duplicates. The function iterates through the list, identifying the smallest and the second smallest numbers. Sorting of integers is not allowed!\n\n    For example:\n    >>> second_smallest_number([1, 1, 3])\n    1\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:37:01.315645+00:00",
+  "raw_response": "```python\nfrom typing import List, Optional\n\ndef second_smallest_number(numbers: List[int]) -> Optional[int]:\n    if len(numbers) < 2:\n        return None\n    \n    smallest = second_smallest = float('inf')\n    \n    for number in numbers:\n        if number < smallest:\n            second_smallest = smallest\n            smallest = number\n        elif smallest < number < second_smallest:\n            second_smallest = number\n    \n    return second_smallest if second_smallest != float('inf') else None\n```",
+  "input_tokens": 150,
+  "output_tokens": 109,
+  "peak_allocated_gpu_mib": 29258.78125,
+  "peak_reserved_gpu_mib": 29448.0,
+  "generation_seconds": 3.849,
+  "code": "from typing import List, Optional\n\ndef second_smallest_number(numbers: List[int]) -> Optional[int]:\n    if len(numbers) < 2:\n        return None\n    \n    smallest = second_smallest = float('inf')\n    \n    for number in numbers:\n        if number < smallest:\n            second_smallest = smallest\n            smallest = number\n        elif smallest < number < second_smallest:\n            second_smallest = number\n    \n    return second_smallest if second_smallest != float('inf') else None\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.183,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

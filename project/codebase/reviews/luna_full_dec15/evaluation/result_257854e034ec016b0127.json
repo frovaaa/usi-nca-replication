@@ -1,0 +1,25 @@
+{
+  "trial_id": "257854e034ec016b0127",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    current_index = 0\n    while current_index < len(encoded_sequence):\n        if current_index + 1 < len(encoded_sequence) and int(encoded_sequence[current_index:current_index+2]) <= 26:\n            result.append(chr(int(encoded_sequence[current_index:current_index+2]) + 64))\n            current_index += 2\n        else:\n            result.append(chr(int(encoded_sequence[current_index]) + 64))\n            current_index += 1\n    return ''.join(result)\n",
+  "task_id": 182,
+  "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+  "raw_status": "parsed",
+  "response_sha256": "d8cbf6c9736593b7ccd81cef36aab23fffdcad3d1e9a5f08e1dc2d8ac1569fbb",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation greedily takes any two-digit value at most 26, without checking whether that choice leaves the rest of the sequence decodable. For example, \"101\" is interpreted as \"JA\", dropping the trailing 1 from any valid decoding; the valid interpretation is \"JA\" only if zero is allowed as a standalone value, which it is not. More generally, leading or standalone zeroes are converted to invalid characters, and the function does not ensure a valid interpretation. It also fails to maximize lexicographic order in cases where a valid two-digit choice is worse than taking a single digit first, such as \"111\" (greedy gives \"KA\", while \"KAA\" is not valid either); the specification's examples imply digits must be grouped into values 1\u201326, but do not define behavior for invalid sequences.",
+    "replacement": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    # Choose the lexicographically greatest valid decoding, where each group\n    # is a decimal number from 1 through 26.\n    n = len(encoded_sequence)\n    best = [None] * (n + 1)\n    best[n] = \"\"\n\n    for i in range(n - 1, -1, -1):\n        candidates = []\n        if encoded_sequence[i] != \"0\" and best[i + 1] is not None:\n            value = int(encoded_sequence[i])\n            candidates.append(chr(value + 64) + best[i + 1])\n        if i + 1 < n and encoded_sequence[i] != \"0\":\n            value = int(encoded_sequence[i:i + 2])\n            if value <= 26 and best[i + 2] is not None:\n                candidates.append(chr(value + 64) + best[i + 2])\n        if candidates:\n            best[i] = max(candidates)\n\n    return best[0] if best[0] is not None else \"\""
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

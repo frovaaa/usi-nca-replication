@@ -1,0 +1,29 @@
+{
+  "task_id": 205,
+  "original_mceval_id": "Shell/21",
+  "prompt": "def find_substring_index(haystack: str, needle: str) -> int:\n    \"\"\"\n    This function finds the first occurrence of the substring 'needle' in the string 'haystack'.\n    It returns the index of the first character of the first occurrence of 'needle'.\n    If 'needle' is not a part of 'haystack', it returns -1.\n    Example Usage:\n    >>> find_substring_index(\"hello\", \"ll\")\n    2\n    >>> find_substring_index(\"abcd\", \"e\")\n    -1\n    >>> find_substring_index(\"openai\", \"ai\")\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"hello\", \"ll\") == 2\n    assert candidate(\"abcd\", \"e\") == -1\n    assert candidate(\"openai\", \"ai\") == 4\n    assert candidate(\"apple\", \"pp\") == 1\n    assert candidate(\"banana\", \"na\") == 2\n    assert candidate(\"teststring\", \"string\") == 4\n\n\ndef test_check():\n    check(find_substring_index)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef find_substring_index(haystack: str, needle: str) -> int:\n    \"\"\"\n    This function finds the first occurrence of the substring 'needle' in the string 'haystack'.\n    It returns the index of the first character of the first occurrence of 'needle'.\n    If 'needle' is not a part of 'haystack', it returns -1.\n    Example Usage:\n    >>> find_substring_index(\"hello\", \"ll\")\n    2\n    >>> find_substring_index(\"abcd\", \"e\")\n    -1\n    >>> find_substring_index(\"openai\", \"ai\")\n    4\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:42:33.576900+00:00",
+  "raw_response": "```python\ndef find_substring_index(haystack: str, needle: str) -> int:\n    return haystack.find(needle)\n```",
+  "input_tokens": 178,
+  "output_tokens": 30,
+  "peak_allocated_gpu_mib": 29270.45849609375,
+  "peak_reserved_gpu_mib": 29458.0,
+  "generation_seconds": 1.204,
+  "code": "def find_substring_index(haystack: str, needle: str) -> int:\n    return haystack.find(needle)\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

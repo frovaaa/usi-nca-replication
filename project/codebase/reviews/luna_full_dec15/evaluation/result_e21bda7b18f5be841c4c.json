@@ -1,0 +1,25 @@
+{
+  "trial_id": "e21bda7b18f5be841c4c",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        last_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if last_index_of_max_digit[j] < i:\n                digits[i], digits[last_index_of_max_digit[j]] = digits[last_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n",
+  "task_id": 20,
+  "case_sha256": "ea1dc4d110b2c0dea2a27a993cbec811010cbde3c3d53edf65727f9632bcd367",
+  "raw_status": "parsed",
+  "response_sha256": "5823bc5cd9e8518bd1348d83ea86a9ac49bc43aa5ca7b41d9abeb207e4afad21",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "When a larger digit exists only before the current position, its last index is nonnegative but less than i. The code then swaps with that earlier digit, potentially reducing the number. For example, maximum_swap(9836) returns 3869 instead of 9863.",
+    "replacement": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index_of_digit = [-1] * 10\n    for i, digit in enumerate(digits):\n        last_index_of_digit[int(digit)] = i\n\n    for i, digit in enumerate(digits):\n        current = int(digit)\n        for larger in range(9, current, -1):\n            j = last_index_of_digit[larger]\n            if j > i:\n                digits[i], digits[j] = digits[j], digits[i]\n                return int(''.join(digits))\n\n    return num"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

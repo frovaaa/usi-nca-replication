@@ -1,0 +1,52 @@
+{
+  "task_id": 103,
+  "case_sha256": "390d9dd81a9cfd40eaba6c8ce1c778905da2fba7e0c49c5b9ab486e1d307d8e7",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "99025692ced318787ddc503512aef167d85c5302bafc00d7b9d7773345635ce9",
+  "order_seed": 20261120,
+  "specification": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([[0, 0], [2, 2], [1, 1]]) == False, \"Test case 1 failed\"\n    assert candidate([[1, 1], [2, 4], [3, 1]]) == True, \"Test case 2 failed\"\n    assert candidate([[0, 1], [1, 0], [0, -1]]) == True, \"Test case 3 failed\"\n\ndef test_check():\n    check(is_boomerang)\n    print(\"All tests passed\")\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "comparison_boundary",
+    "original": "(y2 - y1) * (x3 - x2) != (y3 - y2) * (x2 - x1)",
+    "replacement": "(y2 - y1) * (x3 - x2) == (y3 - y2) * (x2 - x1)"
+  },
+  "trials": [
+    {
+      "trial_id": "5b0d9cc5321e52b21909",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, second_point_y = points[1]\n    x3, y3 = points[2]\n    return (second_point_y - y1) * (x3 - x2) != (y3 - second_point_y) * (x2 - x1)\n"
+    },
+    {
+      "trial_id": "2b959da14e71af4b17dc",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, value_1 = points[1]\n    x3, y3 = points[2]\n    return (value_1 - y1) * (x3 - x2) != (y3 - value_1) * (x2 - x1)\n"
+    },
+    {
+      "trial_id": "bcb1507263e033f2a380",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, first_point_y = points[1]\n    x3, y3 = points[2]\n    return (first_point_y - y1) * (x3 - x2) != (y3 - first_point_y) * (x2 - x1)\n"
+    },
+    {
+      "trial_id": "a769dc1ff28447289656",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, second_point_y = points[1]\n    x3, y3 = points[2]\n    return (second_point_y - y1) * (x3 - x2) == (y3 - second_point_y) * (x2 - x1)\n"
+    },
+    {
+      "trial_id": "33ad311ef41183993ff2",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, value_1 = points[1]\n    x3, y3 = points[2]\n    return (value_1 - y1) * (x3 - x2) == (y3 - value_1) * (x2 - x1)\n"
+    },
+    {
+      "trial_id": "d2f5e06eb0e608c21bf9",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef is_boomerang(points: List[List[int]]) -> bool:\n    \"\"\"\n    Determine if the given points form a boomerang on the X-Y plane.\n\n    Args:\n        points: A list of points where points[i] = [xi, yi].\n\n    Returns:\n        True if the points form a boomerang, False otherwise.\n\n    Example:\n        >>> is_boomerang([[1,1],[2,3],[3,2]])\n        True\n    \"\"\"\n    x1, y1 = points[0]\n    x2, first_point_y = points[1]\n    x3, y3 = points[2]\n    return (first_point_y - y1) * (x3 - x2) == (y3 - first_point_y) * (x2 - x1)\n"
+    }
+  ]
+}

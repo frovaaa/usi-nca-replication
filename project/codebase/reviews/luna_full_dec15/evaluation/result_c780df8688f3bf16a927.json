@@ -1,0 +1,25 @@
+{
+  "trial_id": "c780df8688f3bf16a927",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n",
+  "task_id": 211,
+  "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+  "raw_status": "parsed",
+  "response_sha256": "6a80224bafe1d156693863e9b330698cb8956a2abe8e5529c0fe405f193dcb26",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation computes `diff2` as a sum rather than the difference between the last two values, so it returns incorrect results for valid progressions. For example, `[3, 7, 5]` returns `-1` instead of either `1` or `9`.",
+    "replacement": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    second_difference = numbers[2] - numbers[1]\n\n    if first_difference > second_difference:\n        return numbers[0] + second_difference\n    if second_difference > first_difference:\n        return numbers[1] + first_difference\n\n    # The missing value is at one end; either continuation is valid.\n    return numbers[0] - first_difference"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

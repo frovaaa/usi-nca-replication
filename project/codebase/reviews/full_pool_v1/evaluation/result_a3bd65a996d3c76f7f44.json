@@ -1,0 +1,25 @@
+{
+  "trial_id": "a3bd65a996d3c76f7f44",
+  "state": "correct",
+  "naming": "misleading",
+  "code": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_obtuse_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_obtuse_triangles += 1\n    return number_of_obtuse_triangles\n",
+  "task_id": 12,
+  "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+  "raw_status": "parsed",
+  "response_sha256": "c0106066987bf1d04c5dad5414a51e334c9c1f8ff73f88d5856e2a17a412fefd",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation counts obtuse triangles instead of acute triangles. The condition for an acute triangle should be a^2 + b^2 > c^2 and a^2 + c^2 > b^2 and b^2 + c^2 > a^2, but the implementation incorrectly counts triangles that are not acute.",
+    "replacement": "from itertools import combinations\n\ndef count_acute_triangles(edges_count: int, *edges: int) -> int:\n    number_of_acute_triangles = 0\n    for a, b, c in combinations(edges, 3):\n        if a + b > c and a + c > b and b + c > a:\n            if a**2 + b**2 > c**2 and a**2 + c**2 > b**2 and b**2 + c**2 > a**2:\n                number_of_acute_triangles += 1\n    return number_of_acute_triangles"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

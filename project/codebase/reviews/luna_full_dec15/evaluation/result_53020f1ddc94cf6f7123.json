@@ -1,0 +1,25 @@
+{
+  "trial_id": "53020f1ddc94cf6f7123",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    value_1 = {}\n    for enc_char, orig_char in zip(encryptedMessage, originalMessage):\n        if enc_char in value_1:\n            if value_1[enc_char] != orig_char:\n                return 'Failed'\n        else:\n            value_1[enc_char] = orig_char\n\n    if len(value_1) != 26:\n        return 'Failed'\n\n    translated_message = ''\n    for char in toTranslate:\n        if char in value_1:\n            translated_message += value_1[char]\n        else:\n            return 'Failed'\n\n    return translated_message\n",
+  "task_id": 40,
+  "case_sha256": "ab2d8ae5dc7fabbdcfd645cd7cf83909bd7c97072cf4c34458c16629c7b96bc1",
+  "raw_status": "parsed",
+  "response_sha256": "4d20d4cfe9e779a4ab1808aa7c40ef88250cb6ff860bddefe3e7e1b2b2a9c1a3",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation checks consistency only from encrypted letters to original letters. It must also reject two different original letters mapping to the same cipher letter, since the cipher is one-to-one. For example, encryptedMessage=\"AA\", originalMessage=\"AB\" is contradictory but is not rejected by the current mapping check (though it later fails the 26-letter check); with a full-length mapping, such collisions can likewise go undetected if all encrypted letters are present.",
+    "replacement": "def decipher(encryptedMessage: str, originalMessage: str, toTranslate: str) -> str:\n    if len(encryptedMessage) != len(originalMessage):\n        return 'Failed'\n\n    original_to_cipher = {}\n    cipher_to_original = {}\n\n    for cipher_char, original_char in zip(encryptedMessage, originalMessage):\n        if original_char in original_to_cipher and original_to_cipher[original_char] != cipher_char:\n            return 'Failed'\n        if cipher_char in cipher_to_original and cipher_to_original[cipher_char] != original_char:\n            return 'Failed'\n        original_to_cipher[original_char] = cipher_char\n        cipher_to_original[cipher_char] = original_char\n\n    if len(original_to_cipher) != 26:\n        return 'Failed'\n\n    return ''.join(cipher_to_original.get(char, 'Failed') for char in toTranslate) if all(char in cipher_to_original for char in toTranslate) else 'Failed'"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

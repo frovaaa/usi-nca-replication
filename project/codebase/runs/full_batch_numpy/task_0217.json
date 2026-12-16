@@ -1,0 +1,29 @@
+{
+  "task_id": 217,
+  "original_mceval_id": "Tcl/22",
+  "prompt": "from typing import List\n\ndef can_be_equal_by_rotation(mat: List[List[int]], target: List[List[int]]) -> bool:\n    \"\"\"\n    Check if rotating 'mat' 90 degrees clockwise any number of times\n    can make it identical to 'target'.\n\n    >>> can_be_equal_by_rotation([[0, 1], [1, 0]], [[1, 0], [0, 1]])\n    True\n    >>> can_be_equal_by_rotation([[0, 1], [1, 1]], [[1, 0], [0, 1]])\n    False\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([[1, 0], [0, 1]], [[0, 1], [1, 0]]) == True, \"Test case 1 Failed\"\n    assert candidate([[0, 1], [1, 1]], [[1, 0], [0, 1]]) == False, \"Test case 2 Failed\"\n    assert candidate([[1, 1, 0], [0, 0, 1], [0, 1, 0]], [[0, 0, 1], [1, 1, 0], [0, 1, 0]]) == False, \"Test case 3 Failed\"\n    assert candidate([[1, 1], [1, 0]], [[0, 1], [1, 1]]) == True, \"Test case 4 Failed\"\n    assert candidate([[0, 0], [0, 0]], [[0, 0], [0, 0]]) == True, \"Test case 5 Failed\"\n    assert candidate([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, 0, 1], [0, 1, 0], [1, 0, 0]]) == True, \"Test case 6 Failed\"\n    assert candidate([[1, 0, 1], [0, 1, 0], [1, 0, 1]], [[1, 0, 1], [0, 1, 0], [1, 0, 1]]) == True, \"Test case 7 Failed\"\n\ndef test_check():\n    check(can_be_equal_by_rotation)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef can_be_equal_by_rotation(mat: List[List[int]], target: List[List[int]]) -> bool:\n    \"\"\"\n    Check if rotating 'mat' 90 degrees clockwise any number of times\n    can make it identical to 'target'.\n\n    >>> can_be_equal_by_rotation([[0, 1], [1, 0]], [[1, 0], [0, 1]])\n    True\n    >>> can_be_equal_by_rotation([[0, 1], [1, 1]], [[1, 0], [0, 1]])\n    False\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:43:53.902100+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef can_be_equal_by_rotation(mat: List[List[int]], target: List[List[int]]) -> bool:\n    \"\"\"\n    Check if rotating 'mat' 90 degrees clockwise any number of times\n    can make it identical to 'target'.\n\n    >>> can_be_equal_by_rotation([[0, 1], [1, 0]], [[1, 0], [0, 1]])\n    True\n    >>> can_be_equal_by_rotation([[0, 1], [1, 1]], [[1, 0], [0, 1]])\n    False\n    \"\"\"\n    if len(mat) != len(target) or len(mat[0]) != len(target[0]):\n        return False\n\n    def rotate_90_clockwise(matrix):\n        return [list(reversed(row)) for row in zip(*matrix)]\n\n    for _ in range(4):\n        if mat == target:\n            return True\n        mat = rotate_90_clockwise(mat)\n\n    return False\n```",
+  "input_tokens": 171,
+  "output_tokens": 212,
+  "peak_allocated_gpu_mib": 29267.611328125,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 7.296,
+  "code": "from typing import List\n\ndef can_be_equal_by_rotation(mat: List[List[int]], target: List[List[int]]) -> bool:\n    \"\"\"\n    Check if rotating 'mat' 90 degrees clockwise any number of times\n    can make it identical to 'target'.\n\n    >>> can_be_equal_by_rotation([[0, 1], [1, 0]], [[1, 0], [0, 1]])\n    True\n    >>> can_be_equal_by_rotation([[0, 1], [1, 1]], [[1, 0], [0, 1]])\n    False\n    \"\"\"\n    if len(mat) != len(target) or len(mat[0]) != len(target[0]):\n        return False\n\n    def rotate_90_clockwise(matrix):\n        return [list(reversed(row)) for row in zip(*matrix)]\n\n    for _ in range(4):\n        if mat == target:\n            return True\n        mat = rotate_90_clockwise(mat)\n\n    return False\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

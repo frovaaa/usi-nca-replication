@@ -1,0 +1,31 @@
+{
+  "task_id": 36,
+  "original_mceval_id": "Common Lisp/37",
+  "prompt": "from typing import List\n\ndef calculate_table_tennis_scores(record: str) -> List[List[str]]:\n    \"\"\"This function takes a string of table tennis match records (composed of 'W', 'L', and 'E') \n    and calculates the scores under 11-point and 21-point systems.\n    'W' indicates a point won by the player, 'L' indicates a point won by the opponent, and 'E' marks the end of the record.\n    The function returns two lists: the first list contains the scores under the 11-point system, \n    and the second list contains the scores under the 21-point system.\n    \n    Example:\n    >>> calculate_table_tennis_scores(\"WWLLWE\")\n    ([\"2:2\"], [\"2:2\"])\n    >>> calculate_table_tennis_scores(\"WWWWWWWWWWWWLWE\")\n    ([\"11:0\", \"1:1\"], [\"12:1\"])\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"WWLLWE\") == [[\"3:2\"], [\"3:2\"]]\n    assert candidate(\"WWWWWWWWWWWWLWE\") == [[\"11:0\", \"2:1\"], [\"13:1\"]]\n    assert candidate(\"WLWLWLWLWLE\") == [[\"5:5\"], [\"5:5\"]]\n    assert candidate(\"LWE\") == [[\"1:1\"], [\"1:1\"]]\n\ndef test_check():\n    check(calculate_table_tennis_scores)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef calculate_table_tennis_scores(record: str) -> List[List[str]]:\n    \"\"\"This function takes a string of table tennis match records (composed of 'W', 'L', and 'E') \n    and calculates the scores under 11-point and 21-point systems.\n    'W' indicates a point won by the player, 'L' indicates a point won by the opponent, and 'E' marks the end of the record.\n    The function returns two lists: the first list contains the scores under the 11-point system, \n    and the second list contains the scores under the 21-point system.\n    \n    Example:\n    >>> calculate_table_tennis_scores(\"WWLLWE\")\n    ([\"2:2\"], [\"2:2\"])\n    >>> calculate_table_tennis_scores(\"WWWWWWWWWWWWLWE\")\n    ([\"11:0\", \"1:1\"], [\"12:1\"])\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:23:37.087813+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef calculate_table_tennis_scores(record: str) -> List[List[str]]:\n    def calculate_score(points: int, record: str) -> List[str]:\n        score = [0, 0]\n        for point in record:\n            if point == 'W':\n                score[0] += 1\n            elif point == 'L':\n                score[1] += 1\n            if score[0] >= points or score[1] >= points:\n                break\n        return [f\"{score[0]}:{score[1]}\"]\n\n    def calculate_11_point_score(record: str) -> List[str]:\n        return calculate_score(11, record)\n\n    def calculate_21_point_score(record: str) -> List[str]:\n        return calculate_score(21, record)\n\n    end_index = record.find('E')\n    if end_index == -1:\n        end_index = len(record)\n\n    scores_11_point = calculate_11_point_score(record[:end_index])\n    scores_21_point = calculate_21_point_score(record[:end_index])\n\n    return [scores_11_point, scores_21_point]\n```",
+  "input_tokens": 248,
+  "output_tokens": 249,
+  "peak_allocated_gpu_mib": 29296.5087890625,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 8.643,
+  "code": "from typing import List\n\ndef calculate_table_tennis_scores(record: str) -> List[List[str]]:\n    def calculate_score(points: int, record: str) -> List[str]:\n        score = [0, 0]\n        for point in record:\n            if point == 'W':\n                score[0] += 1\n            elif point == 'L':\n                score[1] += 1\n            if score[0] >= points or score[1] >= points:\n                break\n        return [f\"{score[0]}:{score[1]}\"]\n\n    def calculate_11_point_score(record: str) -> List[str]:\n        return calculate_score(11, record)\n\n    def calculate_21_point_score(record: str) -> List[str]:\n        return calculate_score(21, record)\n\n    end_index = record.find('E')\n    if end_index == -1:\n        end_index = len(record)\n\n    scores_11_point = calculate_11_point_score(record[:end_index])\n    scores_21_point = calculate_21_point_score(record[:end_index])\n\n    return [scores_11_point, scores_21_point]\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 3, in check\nAssertionError\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 3, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

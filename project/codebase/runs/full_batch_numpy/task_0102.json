@@ -1,0 +1,29 @@
+{
+  "task_id": 102,
+  "original_mceval_id": "Java/45",
+  "prompt": "def find_smallest_integer(n: int) -> int:\n    \"\"\"\n    Find the smallest integer that can be formed by rearranging the digits of the given positive integer n, which is greater than n.\n\n    Args:\n        n: The input positive integer.\n\n    Returns:\n        The smallest rearranged integer greater than n, or -1 if not possible.\n\n    Example:\n        >>> find_smallest_integer(12)\n        21\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(123) == 132\n    assert candidate(531) == -1\n    assert candidate(2071) == 2107\n\ndef test_check():\n    check(find_smallest_integer)\n\ntest_check()\nprint(\"All tests passed\")\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef find_smallest_integer(n: int) -> int:\n    \"\"\"\n    Find the smallest integer that can be formed by rearranging the digits of the given positive integer n, which is greater than n.\n\n    Args:\n        n: The input positive integer.\n\n    Returns:\n        The smallest rearranged integer greater than n, or -1 if not possible.\n\n    Example:\n        >>> find_smallest_integer(12)\n        21\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:30:48.326530+00:00",
+  "raw_response": "```python\nfrom typing import *\nfrom collections import *\n\ndef find_smallest_integer(n: int) -> int:\n    digits = list(str(n))\n    for i in range(len(digits) - 2, -1, -1):\n        if digits[i] < digits[i + 1]:\n            right_part = digits[i:]\n            min_greater_digit = min(filter(lambda x: x > right_part[0], right_part))\n            right_part.remove(min_greater_digit)\n            right_part.sort()\n            digits[i:] = [min_greater_digit] + right_part\n            return int(''.join(digits))\n    return -1\n```",
+  "input_tokens": 139,
+  "output_tokens": 129,
+  "peak_allocated_gpu_mib": 29254.86767578125,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 4.57,
+  "code": "from typing import *\nfrom collections import *\n\ndef find_smallest_integer(n: int) -> int:\n    digits = list(str(n))\n    for i in range(len(digits) - 2, -1, -1):\n        if digits[i] < digits[i + 1]:\n            right_part = digits[i:]\n            min_greater_digit = min(filter(lambda x: x > right_part[0], right_part))\n            right_part.remove(min_greater_digit)\n            right_part.sort()\n            digits[i:] = [min_greater_digit] + right_part\n            return int(''.join(digits))\n    return -1\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.122,
+    "stdout": "All tests passed\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

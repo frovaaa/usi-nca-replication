@@ -1,0 +1,41 @@
+{
+  "trial_id": "de5afcc276128af0727e",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n\n\nIMPLEMENTATION:\nfrom typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n    # Convert lists to numpy arrays for efficient computation\n    img1 = np.array(image1)\n    img2 = np.array(image2)\n    \n    # Calculate the number of matching pixels\n    value_1 = np.sum(img1 == img2)\n    \n    # Calculate the total number of pixels\n    total_pixels = img1.size\n    \n    # Calculate the similarity percentage\n    similarity_percentage = (value_1 / total_pixels) * 100\n    \n    return similarity_percentage\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_7a1cbe3a593649b9a901d6e493e8abfa",
+  "raw_response": "{\"has_bug\":true,\"explanation\":\"The implementation does not verify that the images have the same shape. With differently shaped inputs, NumPy may broadcast them and count comparisons that are not between corresponding pixels, or raise an error. Empty images also cause division by zero.\",\"replacement\":\"from typing import List\\nimport numpy as np\\n\\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\\n    img1 = np.asarray(image1)\\n    img2 = np.asarray(image2)\\n\\n    if img1.shape != img2.shape:\\n        raise ValueError(\\\"Images must have the same shape\\\")\\n\\n    total_pixels = img1.size\\n    if total_pixels == 0:\\n        return 0.0\\n\\n    matching_pixels = np.count_nonzero(img1 == img2)\\n    return (matching_pixels / total_pixels) * 100\"}",
+  "response_id": "resp_04193486274df384016b218776765887d286651ab1dde5aafa",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 699,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 194,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 893
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not verify that the images have the same shape. With differently shaped inputs, NumPy may broadcast them and count comparisons that are not between corresponding pixels, or raise an error. Empty images also cause division by zero.",
+    "replacement": "from typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    img1 = np.asarray(image1)\n    img2 = np.asarray(image2)\n\n    if img1.shape != img2.shape:\n        raise ValueError(\"Images must have the same shape\")\n\n    total_pixels = img1.size\n    if total_pixels == 0:\n        return 0.0\n\n    matching_pixels = np.count_nonzero(img1 == img2)\n    return (matching_pixels / total_pixels) * 100"
+  },
+  "inconsistent": false,
+  "seconds": 1.813
+}

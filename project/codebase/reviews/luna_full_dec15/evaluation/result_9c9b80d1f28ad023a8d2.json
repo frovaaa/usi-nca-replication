@@ -1,0 +1,20 @@
+{
+  "trial_id": "9c9b80d1f28ad023a8d2",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = min(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference\n",
+  "task_id": 214,
+  "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+  "raw_status": "parsed",
+  "response_sha256": "d3e73618ea0df09bdf43649b0d17f8e0dbd483b5bfdc915c9cdff93d7e21cb44",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation checks every nonempty ingredient combination, multiplies sourness values, sums bitterness values, and returns the smallest absolute difference as specified. If the input is empty, there is no valid nonempty combination; that case is not defined by the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

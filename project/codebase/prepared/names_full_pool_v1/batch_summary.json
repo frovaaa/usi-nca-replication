@@ -1,0 +1,1483 @@
+{
+  "created_utc": "2026-11-20T02:22:00.036555+00:00",
+  "status": "automatic_preparation_complete_semantic_audit_pending",
+  "passing_pool_size": 129,
+  "unsupported_scope_skips": 62,
+  "model_requests": 67,
+  "schema_parsed_responses": 67,
+  "non_null_proposals": 59,
+  "null_suggestions": 8,
+  "prepared_cases": 46,
+  "prepared_task_ids": [
+    1,
+    2,
+    12,
+    17,
+    19,
+    20,
+    21,
+    24,
+    40,
+    46,
+    59,
+    68,
+    81,
+    93,
+    103,
+    104,
+    105,
+    109,
+    136,
+    141,
+    143,
+    144,
+    147,
+    153,
+    154,
+    168,
+    174,
+    178,
+    182,
+    193,
+    197,
+    199,
+    200,
+    203,
+    204,
+    208,
+    209,
+    211,
+    212,
+    213,
+    214,
+    218,
+    220,
+    222,
+    225,
+    226
+  ],
+  "status_counts": {
+    "prepared_structural_and_test_checks_passed": 46,
+    "rejected_invalid_suggestion_or_source": 11,
+    "rejected_no_assertion_killed_mutation": 10
+  },
+  "rejection_reasons": {
+    "Invalid or colliding misleading names": 1,
+    "Invalid or colliding descriptive names": 1,
+    "Model returned null: no suitable variable": 8,
+    "Selected names must be distinct eligible locals": 1
+  },
+  "variants": 276,
+  "correct_variants_passed": 138,
+  "buggy_variants_assertion_failure": 138,
+  "mutation_rules": {
+    "increment_one_to_two": 11,
+    "range_stop_minus_one": 3,
+    "reverse_comparison": 1,
+    "comparison_boundary": 21,
+    "arithmetic_operator": 3,
+    "range_stop_plus_one": 2,
+    "swap_min_max": 5
+  },
+  "generation_seconds_excluding_loading": 101.339,
+  "test_images": [
+    "sha256:dd7879d8f213afe15a238a0653994532a0cc67f7f989bd1907dee7dca7e76679"
+  ],
+  "test_runner_hashes": [
+    "eafdb296d21bc58daa9751ef61f1b14f6302d1598845b5aca74566fdd131d5d2"
+  ],
+  "review_requests_in_this_batch": 0,
+  "notes": [
+    "These are structural/test passes, not proof of baseline correctness or semantic name quality.",
+    "Earlier manual review results do not apply to these new case versions; do not join by task_id alone.",
+    "Prior preparation runs were retained; do not combine their yields as independent samples.",
+    "Task42 known oracle contradiction remains outside experimental acceptance."
+  ],
+  "cases": [
+    {
+      "task_id": 1,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "a044004ff53cb942502f31d8d940e38107512c012b8565b9d945cb4aec97156d",
+      "response_file": "runs/names_full_pool_v1/task_0001/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0000",
+      "mutation_attempts": 2,
+      "case_sha256": "f52ef1a57949734b98c9f4f49fc096192c8269f78102462400658276577eb6ba",
+      "name_mapping": {
+        "descriptive": {
+          "score_a": "player_a_score"
+        },
+        "neutral": {
+          "score_a": "value_1"
+        },
+        "misleading": {
+          "score_a": "player_b_score"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "score_b += 1",
+        "replacement": "score_b += 2"
+      }
+    },
+    {
+      "task_id": 2,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "3e2ae2c5a18323b0514f7b9b85b4068481cbb7ff1c16a81f648ebe6bdb9e6976",
+      "response_file": "runs/names_full_pool_v1/task_0002/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0001",
+      "mutation_attempts": 5,
+      "case_sha256": "5d6175f33c3e1288376ad06a7cad53a678504731b8a19045c635ec900b08640d",
+      "name_mapping": {
+        "descriptive": {
+          "sum_ascii": "total_ascii_value"
+        },
+        "neutral": {
+          "sum_ascii": "value_1"
+        },
+        "misleading": {
+          "sum_ascii": "average_ascii_value"
+        }
+      },
+      "mutation": {
+        "rule": "range_stop_minus_one",
+        "original": "range(len(input_string) - 1)",
+        "replacement": "range(len(input_string) - 1 - 1)"
+      }
+    },
+    {
+      "task_id": 3,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Invalid or colliding misleading names",
+      "response_sha256": "f66f742b5c3ee1cd9939c70b6e998253c7d8d1ae0a679be9d534148b6c593799",
+      "response_file": "runs/names_full_pool_v1/task_0003/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0002",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 12,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "4a227ba125cd9b2ff69c041005ad68d69ef1e04b1deab05b73127ee50458c240",
+      "response_file": "runs/names_full_pool_v1/task_0012/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0003",
+      "mutation_attempts": 1,
+      "case_sha256": "95f0b8b3ace6d563c682156e73284640dfed89cd9d68936767ac4b4c6232aec3",
+      "name_mapping": {
+        "descriptive": {
+          "acute_count": "number_of_acute_triangles"
+        },
+        "neutral": {
+          "acute_count": "value_1"
+        },
+        "misleading": {
+          "acute_count": "number_of_obtuse_triangles"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "acute_count += 1",
+        "replacement": "acute_count += 2"
+      }
+    },
+    {
+      "task_id": 17,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "9809aefd496e2a515db8a6e582bf07692e19d80426bffa8e572a3da7581db619",
+      "response_file": "runs/names_full_pool_v1/task_0017/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0004",
+      "mutation_attempts": 1,
+      "case_sha256": "6654318588ea632a4c46c037eae62743d03a5b0ab2b683a522c6513e67049c45",
+      "name_mapping": {
+        "descriptive": {
+          "count": "valid_triplet_count"
+        },
+        "neutral": {
+          "count": "value_1"
+        },
+        "misleading": {
+          "count": "invalid_triplet_count"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "count += 1",
+        "replacement": "count += 2"
+      }
+    },
+    {
+      "task_id": 19,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "ad94cfeacd8cd9e5b31fd905f155df938e27e56b0a9c21d5b4740c0b4904a682",
+      "response_file": "runs/names_full_pool_v1/task_0019/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0005",
+      "mutation_attempts": 1,
+      "case_sha256": "06341e203370fee5aa863c2a5e63e5af8dba58ad12a5ba209b68615e49103aa0",
+      "name_mapping": {
+        "descriptive": {
+          "max_length": "longest_run_length"
+        },
+        "neutral": {
+          "max_length": "value_1"
+        },
+        "misleading": {
+          "max_length": "shortest_run_length"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "current_length += 1",
+        "replacement": "current_length += 2"
+      }
+    },
+    {
+      "task_id": 20,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "1fc72ebabd7d84cec40d905a5d3fa3a8c3c283bc185dede27786508792f65531",
+      "response_file": "runs/names_full_pool_v1/task_0020/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0006",
+      "mutation_attempts": 5,
+      "case_sha256": "ea1dc4d110b2c0dea2a27a993cbec811010cbde3c3d53edf65727f9632bcd367",
+      "name_mapping": {
+        "descriptive": {
+          "max_idx": "last_index_of_max_digit"
+        },
+        "neutral": {
+          "max_idx": "value_1"
+        },
+        "misleading": {
+          "max_idx": "first_index_of_max_digit"
+        }
+      },
+      "mutation": {
+        "rule": "reverse_comparison",
+        "original": "max_idx[j] > i",
+        "replacement": "max_idx[j] < i"
+      }
+    },
+    {
+      "task_id": 21,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "a0d66590c5f6283ed42feb712c9a5ac4ac5c03dcc865e7f13592c482beba586a",
+      "response_file": "runs/names_full_pool_v1/task_0021/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0007",
+      "mutation_attempts": 1,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+      "name_mapping": {
+        "descriptive": {
+          "letter": "added_letter"
+        },
+        "neutral": {
+          "letter": "value_1"
+        },
+        "misleading": {
+          "letter": "missing_letter"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "count_t[letter] != count_s.get(letter, 0)",
+        "replacement": "count_t[letter] == count_s.get(letter, 0)"
+      }
+    },
+    {
+      "task_id": 24,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "05790919e14c850dcc563c0d2b4b00a54ab68874a8b37d838f9c971cb4aeb7eb",
+      "response_file": "runs/names_full_pool_v1/task_0024/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0008",
+      "mutation_attempts": 2,
+      "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+      "name_mapping": {
+        "descriptive": {
+          "total_possibilities": "distinct_sequences"
+        },
+        "neutral": {
+          "total_possibilities": "value_1"
+        },
+        "misleading": {
+          "total_possibilities": "duplicate_sequences"
+        }
+      },
+      "mutation": {
+        "rule": "range_stop_minus_one",
+        "original": "range(1, len(tiles) + 1)",
+        "replacement": "range(1, len(tiles) + 1 - 1)"
+      }
+    },
+    {
+      "task_id": 25,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Invalid or colliding descriptive names",
+      "response_sha256": "9cc5b9a6c40437d97bd2eea090945337f726cec8c24d8abf9716339e8b0cc2f9",
+      "response_file": "runs/names_full_pool_v1/task_0025/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0009",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 28,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "10aa410d7e229a2be97597fcc1f4ef9b36cc2d3185c30e025a59477f84281f29",
+      "response_file": "runs/names_full_pool_v1/task_0028/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0010",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 29,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "41f7c8bfa6e38fdcbcfea3c84b7aafc735b13fa64a1132870e876d7788251362",
+      "response_file": "runs/names_full_pool_v1/task_0029/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0011",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 34,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "be73cd9356f720e10e209cffaf8d594d5d0d501b3ae406f7139bf706984e24b6",
+      "response_file": "runs/names_full_pool_v1/task_0034/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0012",
+      "mutation_attempts": 3
+    },
+    {
+      "task_id": 40,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "d13b1d73af4d531bdd53bc45b4bafaf15e050a7de1a3911b4926fce31d6b8351",
+      "response_file": "runs/names_full_pool_v1/task_0040/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0013",
+      "mutation_attempts": 1,
+      "case_sha256": "ab2d8ae5dc7fabbdcfd645cd7cf83909bd7c97072cf4c34458c16629c7b96bc1",
+      "name_mapping": {
+        "descriptive": {
+          "cipher_map": "decryption_dictionary"
+        },
+        "neutral": {
+          "cipher_map": "value_1"
+        },
+        "misleading": {
+          "cipher_map": "encryption_dictionary"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "len(encryptedMessage) != len(originalMessage)",
+        "replacement": "len(encryptedMessage) == len(originalMessage)"
+      }
+    },
+    {
+      "task_id": 45,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "dad9ba45d757b8c36d89e10261b3a320eb7ff8a74bc1904d9d1e5d24c8b307d4",
+      "response_file": "runs/names_full_pool_v1/task_0045/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0014",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 46,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "2f673be1d312cb1c9a71f360ba62ae00ca9040301160ef1f721c3dbb03df3f3b",
+      "response_file": "runs/names_full_pool_v1/task_0046/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0015",
+      "mutation_attempts": 1,
+      "case_sha256": "65804a0c3de7d67ec37438139ec537eeb661214f4b6ca7e075c49c1387cadb8d",
+      "name_mapping": {
+        "descriptive": {
+          "speed": "initial_speed"
+        },
+        "neutral": {
+          "speed": "value_1"
+        },
+        "misleading": {
+          "speed": "final_speed"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "time += 1",
+        "replacement": "time += 2"
+      }
+    },
+    {
+      "task_id": 52,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "f32f7b4bb150c3c2cca6f85d933ea6af80a4d96889c502b12ff0bef83588f586",
+      "response_file": "runs/names_full_pool_v1/task_0052/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0016",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 59,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "fa8562749a1878d1b663b8ed8e695b7bea65ade6ed184128815497061e5bf37d",
+      "response_file": "runs/names_full_pool_v1/task_0059/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0017",
+      "mutation_attempts": 1,
+      "case_sha256": "d4e1381290487c6c8e206ed4971dd282442f8948d70e8e1bf755148773970071",
+      "name_mapping": {
+        "descriptive": {
+          "new_index": "next_permutation_index"
+        },
+        "neutral": {
+          "new_index": "value_1"
+        },
+        "misleading": {
+          "new_index": "previous_permutation_index"
+        }
+      },
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "current_index + m",
+        "replacement": "current_index - m"
+      }
+    },
+    {
+      "task_id": 65,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "783a224024196a11f2864bcd6e0e72d5d209e4ad8676bdaae5632389d0b4d12b",
+      "response_file": "runs/names_full_pool_v1/task_0065/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0018",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 68,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "b0fe3e1aadf97d756d3edc0a3177c1dfdc427258910516969b400efb3001737e",
+      "response_file": "runs/names_full_pool_v1/task_0068/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0019",
+      "mutation_attempts": 1,
+      "case_sha256": "373b5a873733c75fd1685612ba5923d4e90ea72c1e2581e8a1a73617f730b638",
+      "name_mapping": {
+        "descriptive": {
+          "i": "current_time_step"
+        },
+        "neutral": {
+          "i": "value_1"
+        },
+        "misleading": {
+          "i": "time_remaining"
+        }
+      },
+      "mutation": {
+        "rule": "range_stop_plus_one",
+        "original": "range(time)",
+        "replacement": "range(time + 1)"
+      }
+    },
+    {
+      "task_id": 74,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "d1b589642cc0adc71d1b2fbd7372f2a4371b2373ecb7daa74109455ad8e39cfd",
+      "response_file": "runs/names_full_pool_v1/task_0074/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0020",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 75,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "c890bc068cc050c3b37a21a9913f4d7c0e07d26608884d9ea01054fc02fa13f1",
+      "response_file": "runs/names_full_pool_v1/task_0075/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0021",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 81,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "820870f4be3ec38c1b238ae125eeaeb8b8fc56f9371aaba7c70dc7e07fc81aa7",
+      "response_file": "runs/names_full_pool_v1/task_0081/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0022",
+      "mutation_attempts": 1,
+      "case_sha256": "98aa03b0efd2d606e740bd6efb98f8318e7de50cfbc278b3e8b87d73a0729d02",
+      "name_mapping": {
+        "descriptive": {
+          "total": "sum_of_triplet"
+        },
+        "neutral": {
+          "total": "value_1"
+        },
+        "misleading": {
+          "total": "product_of_triplet"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "i > 0",
+        "replacement": "i >= 0"
+      }
+    },
+    {
+      "task_id": 83,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "b867e1b14922b8fa797a64270a92e07aeed1ec26b6f4b2244885472f241cf1c6",
+      "response_file": "runs/names_full_pool_v1/task_0083/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0023",
+      "mutation_attempts": 2
+    },
+    {
+      "task_id": 93,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "360f9cced5ba559a8b6101012c1190e42b2919a919a3097abfdac78332aa8d28",
+      "response_file": "runs/names_full_pool_v1/task_0093/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0024",
+      "mutation_attempts": 1,
+      "case_sha256": "cb54174233f794aa89e259ab5b191640568a86e83d30cc4cf6c9e37e3e1e88c9",
+      "name_mapping": {
+        "descriptive": {
+          "divisible_sum": "sum_of_divisible_numbers"
+        },
+        "neutral": {
+          "divisible_sum": "value_1"
+        },
+        "misleading": {
+          "divisible_sum": "sum_of_non_divisible_numbers"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "non_divisible_count += 1",
+        "replacement": "non_divisible_count += 2"
+      }
+    },
+    {
+      "task_id": 103,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "a6bfb1edef0f7c4161b6f2db379784ba6f19e375ce2cb40e9081c71db4377a23",
+      "response_file": "runs/names_full_pool_v1/task_0103/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0025",
+      "mutation_attempts": 1,
+      "case_sha256": "390d9dd81a9cfd40eaba6c8ce1c778905da2fba7e0c49c5b9ab486e1d307d8e7",
+      "name_mapping": {
+        "descriptive": {
+          "y2": "second_point_y"
+        },
+        "neutral": {
+          "y2": "value_1"
+        },
+        "misleading": {
+          "y2": "first_point_y"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "(y2 - y1) * (x3 - x2) != (y3 - y2) * (x2 - x1)",
+        "replacement": "(y2 - y1) * (x3 - x2) == (y3 - y2) * (x2 - x1)"
+      }
+    },
+    {
+      "task_id": 104,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "417c00082c2eb5449f9d075f93fe422f1c986e50e1eddcd43f8326fb195682df",
+      "response_file": "runs/names_full_pool_v1/task_0104/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0026",
+      "mutation_attempts": 5,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1",
+      "name_mapping": {
+        "descriptive": {
+          "i2": "index_for_multiples_of_two"
+        },
+        "neutral": {
+          "i2": "value_1"
+        },
+        "misleading": {
+          "i2": "index_for_multiples_of_three"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "len(ugly_numbers) < n",
+        "replacement": "len(ugly_numbers) <= n"
+      }
+    },
+    {
+      "task_id": 105,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "283ef755b6c5e55716a1f6302045f83eb1b30c3a0fc690d1715afe33a3538677",
+      "response_file": "runs/names_full_pool_v1/task_0105/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0027",
+      "mutation_attempts": 1,
+      "case_sha256": "73718fa39e55191941ff0394022277d34a58ae0c2f234963b819d6a73fe3c1cd",
+      "name_mapping": {
+        "descriptive": {
+          "max_energy": "longest_repeated_substring_length"
+        },
+        "neutral": {
+          "max_energy": "value_1"
+        },
+        "misleading": {
+          "max_energy": "shortest_repeated_substring_length"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "current_energy += 1",
+        "replacement": "current_energy += 2"
+      }
+    },
+    {
+      "task_id": 109,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "12a4f7c81268002d750078260fd28e283954af36c1d4f9d25e9a15d7e02d26bb",
+      "response_file": "runs/names_full_pool_v1/task_0109/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0028",
+      "mutation_attempts": 1,
+      "case_sha256": "7f5636202ede679407e9a3a1ec2f2443f6c76757179c582d997652c8522d61e4",
+      "name_mapping": {
+        "descriptive": {
+          "matching_pixels": "common_pixel_count"
+        },
+        "neutral": {
+          "matching_pixels": "value_1"
+        },
+        "misleading": {
+          "matching_pixels": "different_pixel_count"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "img1 == img2",
+        "replacement": "img1 != img2"
+      }
+    },
+    {
+      "task_id": 116,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "ef15bf01ab847b8b65e5815b4c0d838ab5f6d2a4b8eaa712fc2a3b9c4b7b47e7",
+      "response_file": "runs/names_full_pool_v1/task_0116/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0029",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 121,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "d955bc3c2519859f4dadb30c2219f98fbda09e0710bf8d74be0afb842bab7acb",
+      "response_file": "runs/names_full_pool_v1/task_0121/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0030",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 122,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "b24003ddf5b926c72e165e654cecaa8a151f56bd6c63e585c2e4323ec05cccee",
+      "response_file": "runs/names_full_pool_v1/task_0122/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0031",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 126,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "3ec0369a945604508d2d5dde90426f1ff0527a11b27d2dcfe0f96e656483b1c7",
+      "response_file": "runs/names_full_pool_v1/task_0126/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0032",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 127,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Selected names must be distinct eligible locals",
+      "response_sha256": "aa2e2d991c173d5dc0a98ad76032c784bcfc94278537dce419e1473a458956ae",
+      "response_file": "runs/names_full_pool_v1/task_0127/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0033",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 135,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "54d508c5dcf1f158f79222993e80027a252a2aaf39c5517e8b3b8ed8cfcb6cd3",
+      "response_file": "runs/names_full_pool_v1/task_0135/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0034",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 136,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "4e075c2facc82de96494f456bca6114c40994e74c17e3e9d83b66ee5e76af691",
+      "response_file": "runs/names_full_pool_v1/task_0136/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0035",
+      "mutation_attempts": 1,
+      "case_sha256": "adc661af705e54ba64b9c63d7368208a599fbbeae7d9b95ad2c9d39d6bd87753",
+      "name_mapping": {
+        "descriptive": {
+          "max_char_count": "most_frequent_char_count"
+        },
+        "neutral": {
+          "max_char_count": "value_1"
+        },
+        "misleading": {
+          "max_char_count": "least_frequent_char_count"
+        }
+      },
+      "mutation": {
+        "rule": "swap_min_max",
+        "original": "max(char_count.values())",
+        "replacement": "min(char_count.values())"
+      }
+    },
+    {
+      "task_id": 141,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "46a5314802906bb83513dc496c9d6aea1b6bcc81d5758c27c94ea8bd46ae7227",
+      "response_file": "runs/names_full_pool_v1/task_0141/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0036",
+      "mutation_attempts": 1,
+      "case_sha256": "443bead0edabee2e6785f7bfa211f3200edd64ca9000c1da85982398f688eef2",
+      "name_mapping": {
+        "descriptive": {
+          "sum_value": "total_sum"
+        },
+        "neutral": {
+          "sum_value": "value_1"
+        },
+        "misleading": {
+          "sum_value": "remaining_sum"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "sum_value == 0",
+        "replacement": "sum_value != 0"
+      }
+    },
+    {
+      "task_id": 143,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "5ed7fc769ab08fd20a0073e1f51e1a706afa5afac75d9c9bad8f3b92633871a0",
+      "response_file": "runs/names_full_pool_v1/task_0143/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0037",
+      "mutation_attempts": 1,
+      "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+      "name_mapping": {
+        "descriptive": {
+          "result": "parsed_integer"
+        },
+        "neutral": {
+          "result": "value_1"
+        },
+        "misleading": {
+          "result": "unparsed_string"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "s[0] == '-'",
+        "replacement": "s[0] != '-'"
+      }
+    },
+    {
+      "task_id": 144,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "52630d591d096867af1aea21b4316324932d07a60b76d259335de98ac22cb1fc",
+      "response_file": "runs/names_full_pool_v1/task_0144/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0038",
+      "mutation_attempts": 1,
+      "case_sha256": "a0e16100ac1eb9673ade4da8583de46ee7d235d3455c3028e850b58a942190e3",
+      "name_mapping": {
+        "descriptive": {
+          "seen_words": "current_word_count"
+        },
+        "neutral": {
+          "seen_words": "value_1"
+        },
+        "misleading": {
+          "seen_words": "remaining_word_count"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "seen_words == word_count",
+        "replacement": "seen_words != word_count"
+      }
+    },
+    {
+      "task_id": 147,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "655b4aa313fc491ef1532da061f9c447047643f3c05b05d0594db124e189bfc5",
+      "response_file": "runs/names_full_pool_v1/task_0147/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0039",
+      "mutation_attempts": 1,
+      "case_sha256": "af89d4165f1932e6e303790864472129a54d9fb0627ab0065a26f40e071c4a45",
+      "name_mapping": {
+        "descriptive": {
+          "total_surface_area": "total_exposed_surface_area"
+        },
+        "neutral": {
+          "total_surface_area": "value_1"
+        },
+        "misleading": {
+          "total_surface_area": "total_hidden_surface_area"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "height > 0",
+        "replacement": "height >= 0"
+      }
+    },
+    {
+      "task_id": 153,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "d2e0b68b52fed2df455c7e8936be3034b4f762fa13acdb463952c9f0abec0d85",
+      "response_file": "runs/names_full_pool_v1/task_0153/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0040",
+      "mutation_attempts": 1,
+      "case_sha256": "5e66b28a542d51b330610a64d82ba6dc8e4cc0c37b028c151edaaa00226c606a",
+      "name_mapping": {
+        "descriptive": {
+          "steps": "transformation_steps"
+        },
+        "neutral": {
+          "steps": "value_1"
+        },
+        "misleading": {
+          "steps": "remaining_steps"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "current == B",
+        "replacement": "current != B"
+      }
+    },
+    {
+      "task_id": 154,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "dd32c86b53f432a2ca1d12980763d6c8d1b23c6d7d26a6c6374c2b2f055303d1",
+      "response_file": "runs/names_full_pool_v1/task_0154/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0041",
+      "mutation_attempts": 1,
+      "case_sha256": "d643f50d4ef4915cca7633afb6b5d753ca4cbfd49c9cc4ae28947d1381ebe2c6",
+      "name_mapping": {
+        "descriptive": {
+          "current": "current_number"
+        },
+        "neutral": {
+          "current": "value_1"
+        },
+        "misleading": {
+          "current": "next_number"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "digit == x",
+        "replacement": "digit != x"
+      }
+    },
+    {
+      "task_id": 168,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "c95e176f736a84f1a0af5c91be0c32cb922d141da306ed039ce48c9c3f2dccdb",
+      "response_file": "runs/names_full_pool_v1/task_0168/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0042",
+      "mutation_attempts": 1,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+      "name_mapping": {
+        "descriptive": {
+          "clockwise_distance": "distance_traveled_clockwise"
+        },
+        "neutral": {
+          "clockwise_distance": "value_1"
+        },
+        "misleading": {
+          "clockwise_distance": "distance_traveled_counterclockwise"
+        }
+      },
+      "mutation": {
+        "rule": "swap_min_max",
+        "original": "min(clockwise_distance, counterclockwise_distance)",
+        "replacement": "max(clockwise_distance, counterclockwise_distance)"
+      }
+    },
+    {
+      "task_id": 174,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "cf23ddb3b95310159ee40ac47c34e496656c062cbf31000e039bd0e7b7d83cd9",
+      "response_file": "runs/names_full_pool_v1/task_0174/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0043",
+      "mutation_attempts": 1,
+      "case_sha256": "2bd1387aca0cd743b578134fdf625bc6ac6917d57c535519c63cb83350847275",
+      "name_mapping": {
+        "descriptive": {
+          "dp": "max_value_table"
+        },
+        "neutral": {
+          "dp": "value_1"
+        },
+        "misleading": {
+          "dp": "time_constraint_array"
+        }
+      },
+      "mutation": {
+        "rule": "swap_min_max",
+        "original": "max(dp[t], dp[t - time] + value)",
+        "replacement": "min(dp[t], dp[t - time] + value)"
+      }
+    },
+    {
+      "task_id": 178,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "bcce6c36f33ebc6ee4af23bc6728823900bf93c0dad73677debdb3b32b128996",
+      "response_file": "runs/names_full_pool_v1/task_0178/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0044",
+      "mutation_attempts": 1,
+      "case_sha256": "7f29ac24019366584b73563cd0e90f741a4d1a0942d34f2e02d3e3d5887c2eea",
+      "name_mapping": {
+        "descriptive": {
+          "lightest": "smallest_fish_weight"
+        },
+        "neutral": {
+          "lightest": "value_1"
+        },
+        "misleading": {
+          "lightest": "largest_fish_weight"
+        }
+      },
+      "mutation": {
+        "rule": "range_stop_plus_one",
+        "original": "range(m)",
+        "replacement": "range(m + 1)"
+      }
+    },
+    {
+      "task_id": 182,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "ce04246de55b7a37d237e279b32f3caeac55c9f6444c799c9883bf0519075cab",
+      "response_file": "runs/names_full_pool_v1/task_0182/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0045",
+      "mutation_attempts": 1,
+      "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+      "name_mapping": {
+        "descriptive": {
+          "i": "current_index"
+        },
+        "neutral": {
+          "i": "value_1"
+        },
+        "misleading": {
+          "i": "next_index"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "i += 1",
+        "replacement": "i += 2"
+      }
+    },
+    {
+      "task_id": 193,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "9db5deb6717e8d088532a6a81367d5249a8498a07888a390db5288af8cabaaca",
+      "response_file": "runs/names_full_pool_v1/task_0193/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0046",
+      "mutation_attempts": 1,
+      "case_sha256": "ba626b1802a4b230c50fd2c23d6735f6e020705fa1dc6721cb94d0f70f901fb5",
+      "name_mapping": {
+        "descriptive": {
+          "prev_value": "previous_symbol_value"
+        },
+        "neutral": {
+          "prev_value": "value_1"
+        },
+        "misleading": {
+          "prev_value": "current_symbol_value"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "value < prev_value",
+        "replacement": "value <= prev_value"
+      }
+    },
+    {
+      "task_id": 194,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "736fc304d654ff1c8227ebd55a1c40f2b28d721010b9a8b11574c93a4a8c9fc4",
+      "response_file": "runs/names_full_pool_v1/task_0194/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0047",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 195,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "8261e78445263a4e7d5e52b307607c6759196a543d70e69b96fb98b85bc66c68",
+      "response_file": "runs/names_full_pool_v1/task_0195/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0048",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 197,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "67d748565b56c22d50d40af6312f7951d36e235fa9919e6f0724d429ff307010",
+      "response_file": "runs/names_full_pool_v1/task_0197/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0049",
+      "mutation_attempts": 1,
+      "case_sha256": "03d5567596987b41b0133742cbcf462806a0c182847fa5a6245749bf1117b77f",
+      "name_mapping": {
+        "descriptive": {
+          "max_apples": "total_apples_collected"
+        },
+        "neutral": {
+          "max_apples": "value_1"
+        },
+        "misleading": {
+          "max_apples": "apples_remaining"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "max_apples += 1",
+        "replacement": "max_apples += 2"
+      }
+    },
+    {
+      "task_id": 199,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "63e0361b93a5bbe82642ee78a227fc5e17788f3d503b006daba141034a619831",
+      "response_file": "runs/names_full_pool_v1/task_0199/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0050",
+      "mutation_attempts": 1,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+      "name_mapping": {
+        "descriptive": {
+          "correct_answers": "list_of_correct_options"
+        },
+        "neutral": {
+          "correct_answers": "value_1"
+        },
+        "misleading": {
+          "correct_answers": "list_of_incorrect_options"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "student_answer[0] == question",
+        "replacement": "student_answer[0] != question"
+      }
+    },
+    {
+      "task_id": 200,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "7b97734754c4c6dfed04751ae7a6cd8b45ba4c41c1a0f5fe8d3b881b81893f54",
+      "response_file": "runs/names_full_pool_v1/task_0200/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0051",
+      "mutation_attempts": 1,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+      "name_mapping": {
+        "descriptive": {
+          "A": "individual_A_preference"
+        },
+        "neutral": {
+          "A": "value_1"
+        },
+        "misleading": {
+          "A": "individual_D_preference"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "x % 2 == 0",
+        "replacement": "x % 2 != 0"
+      }
+    },
+    {
+      "task_id": 203,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "c0ffb6acb7ba8e8c7baa7f310f2bc961095f31da2ebc2c071f22857c72ed6c54",
+      "response_file": "runs/names_full_pool_v1/task_0203/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0052",
+      "mutation_attempts": 1,
+      "case_sha256": "5aeb057c838dbfd18ec86edce6c6ab7d9436014b850d5c81956fba1cb1e143ea",
+      "name_mapping": {
+        "descriptive": {
+          "j": "rightmost_larger_index"
+        },
+        "neutral": {
+          "j": "value_1"
+        },
+        "misleading": {
+          "j": "leftmost_smaller_index"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "i == -1",
+        "replacement": "i != -1"
+      }
+    },
+    {
+      "task_id": 204,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "b84ab591e8e46b95ab30c5acf06cb85440b770ad9820724b6f7c7cd7d796af8e",
+      "response_file": "runs/names_full_pool_v1/task_0204/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0053",
+      "mutation_attempts": 1,
+      "case_sha256": "35b7bd13160e910420636fe861571738de0ba38c27dab8d5574a3fdaa878a20b",
+      "name_mapping": {
+        "descriptive": {
+          "end": "last_found_position"
+        },
+        "neutral": {
+          "end": "value_1"
+        },
+        "misleading": {
+          "end": "first_found_position"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "nums_list[i] == target",
+        "replacement": "nums_list[i] != target"
+      }
+    },
+    {
+      "task_id": 206,
+      "status": "rejected_invalid_suggestion_or_source",
+      "reason": "Model returned null: no suitable variable",
+      "response_sha256": "5e1b3bd6ea28fddcc33c940b1a6a4876e157e32f3280beff5d20f9390ad2a9ce",
+      "response_file": "runs/names_full_pool_v1/task_0206/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0054",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 208,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "faf331c1cd146cde0b5afead1133f6497b9f6c28ae8d92a2ae0b21103322cdb6",
+      "response_file": "runs/names_full_pool_v1/task_0208/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0055",
+      "mutation_attempts": 1,
+      "case_sha256": "5827b8de742c827542375764c417736d3b5e5e7e448df3172c8af472257686b2",
+      "name_mapping": {
+        "descriptive": {
+          "i": "suffix_start_index"
+        },
+        "neutral": {
+          "i": "value_1"
+        },
+        "misleading": {
+          "i": "prefix_end_index"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "i <= 0",
+        "replacement": "i < 0"
+      }
+    },
+    {
+      "task_id": 209,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "2982ac76abe0da0f9a3b36e592547a7139cd3c9e14d0fbf96369ff8edfb22ad0",
+      "response_file": "runs/names_full_pool_v1/task_0209/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0056",
+      "mutation_attempts": 1,
+      "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+      "name_mapping": {
+        "descriptive": {
+          "target_counts": "counts_of_targets_after_key"
+        },
+        "neutral": {
+          "target_counts": "value_1"
+        },
+        "misleading": {
+          "target_counts": "counts_of_keys_before_target"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "nums[i] == key",
+        "replacement": "nums[i] != key"
+      }
+    },
+    {
+      "task_id": 211,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "57203939b7a7b903aea855ea6b7d78d4ea118388b2bc6ccd34a0b8a4ca028094",
+      "response_file": "runs/names_full_pool_v1/task_0211/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0057",
+      "mutation_attempts": 4,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+      "name_mapping": {
+        "descriptive": {
+          "diff1": "first_difference"
+        },
+        "neutral": {
+          "diff1": "value_1"
+        },
+        "misleading": {
+          "diff1": "second_difference"
+        }
+      },
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "numbers[2] - numbers[1]",
+        "replacement": "numbers[2] + numbers[1]"
+      }
+    },
+    {
+      "task_id": 212,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "9f93c8e8f8edb34853c7c6e54388c921c69e43cb321cd02482ac3f7ccc559fc8",
+      "response_file": "runs/names_full_pool_v1/task_0212/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0058",
+      "mutation_attempts": 1,
+      "case_sha256": "64bc093dd757689ef1a3ac04490bebf364918b56725f23981ca41a6a3bfe12c8",
+      "name_mapping": {
+        "descriptive": {
+          "min_distance": "shortest_distance_between_points"
+        },
+        "neutral": {
+          "min_distance": "value_1"
+        },
+        "misleading": {
+          "min_distance": "longest_distance_between_points"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "len(points) < 2",
+        "replacement": "len(points) <= 2"
+      }
+    },
+    {
+      "task_id": 213,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "69645a409bd9f698410bba622ff851478067f299e72ca7a78fd835d63efde681",
+      "response_file": "runs/names_full_pool_v1/task_0213/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0059",
+      "mutation_attempts": 1,
+      "case_sha256": "68d39ed37f4e2e76901948ced40b92ca360015b295099ed56c1f58ba00d448d7",
+      "name_mapping": {
+        "descriptive": {
+          "travel_time": "time_to_school_including_garbage"
+        },
+        "neutral": {
+          "travel_time": "value_1"
+        },
+        "misleading": {
+          "travel_time": "time_to_school_excluding_garbage"
+        }
+      },
+      "mutation": {
+        "rule": "arithmetic_operator",
+        "original": "distance / speed + 10",
+        "replacement": "distance / speed - 10"
+      }
+    },
+    {
+      "task_id": 214,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "ef07496f94920927e2113311f07fe6d01c51b08cacdd3997b6152e8c86585469",
+      "response_file": "runs/names_full_pool_v1/task_0214/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0060",
+      "mutation_attempts": 1,
+      "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+      "name_mapping": {
+        "descriptive": {
+          "min_diff": "smallest_taste_difference"
+        },
+        "neutral": {
+          "min_diff": "value_1"
+        },
+        "misleading": {
+          "min_diff": "largest_taste_difference"
+        }
+      },
+      "mutation": {
+        "rule": "swap_min_max",
+        "original": "min(min_diff, abs(sourness - bitterness))",
+        "replacement": "max(min_diff, abs(sourness - bitterness))"
+      }
+    },
+    {
+      "task_id": 215,
+      "status": "rejected_no_assertion_killed_mutation",
+      "reason": null,
+      "response_sha256": "293dc60bf1918d3967dc2203070457228bde8cc35d9f009c85ba4af4eea8383e",
+      "response_file": "runs/names_full_pool_v1/task_0215/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0061",
+      "mutation_attempts": 0
+    },
+    {
+      "task_id": 218,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "d15c671555eed9f3e32d3f8d5b664a2c96484a24690736a33f0df1d164624ba8",
+      "response_file": "runs/names_full_pool_v1/task_0218/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0062",
+      "mutation_attempts": 1,
+      "case_sha256": "81c6fba55789a91bc3b1873ec522bf3041c7673f02cf68669a7bad6155052467",
+      "name_mapping": {
+        "descriptive": {
+          "higher": "number_of_times_first_cow_wins"
+        },
+        "neutral": {
+          "higher": "value_1"
+        },
+        "misleading": {
+          "higher": "number_of_times_first_cow_loses"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "consistent_pairs += 1",
+        "replacement": "consistent_pairs += 2"
+      }
+    },
+    {
+      "task_id": 220,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "88dab3eb3fc29c417dffe3700112b54d3cf0e516af6383c65e19a6406a5f1266",
+      "response_file": "runs/names_full_pool_v1/task_0220/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0063",
+      "mutation_attempts": 1,
+      "case_sha256": "b23a550d5801f8f94e06ca6d3aa953cb28870ca1b1829692bbbbd1ddff68b795",
+      "name_mapping": {
+        "descriptive": {
+          "budget": "remaining_budget"
+        },
+        "neutral": {
+          "budget": "value_1"
+        },
+        "misleading": {
+          "budget": "total_spent"
+        }
+      },
+      "mutation": {
+        "rule": "swap_min_max",
+        "original": "max(dp[budget], dp[budget - price] + price * importance)",
+        "replacement": "min(dp[budget], dp[budget - price] + price * importance)"
+      }
+    },
+    {
+      "task_id": 222,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "920734e59aeef4c6e00d304c4aea6e60dacac6c2dc89bcb7f4cd163bce4eaa4b",
+      "response_file": "runs/names_full_pool_v1/task_0222/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0064",
+      "mutation_attempts": 2,
+      "case_sha256": "7ea47fe636957445a2cc328d6d4b6c8d189dc8afb90cf7978b2c2eb4204d4cc9",
+      "name_mapping": {
+        "descriptive": {
+          "current_xor": "subarray_xor"
+        },
+        "neutral": {
+          "current_xor": "value_1"
+        },
+        "misleading": {
+          "current_xor": "overall_xor"
+        }
+      },
+      "mutation": {
+        "rule": "range_stop_minus_one",
+        "original": "range(n)",
+        "replacement": "range(n - 1)"
+      }
+    },
+    {
+      "task_id": 225,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "27d188e803dc5674f81370fefe2be2235f695259d83e706755fa3a30d9205833",
+      "response_file": "runs/names_full_pool_v1/task_0225/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0065",
+      "mutation_attempts": 1,
+      "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+      "name_mapping": {
+        "descriptive": {
+          "start": "interval_start"
+        },
+        "neutral": {
+          "start": "value_1"
+        },
+        "misleading": {
+          "start": "interval_end"
+        }
+      },
+      "mutation": {
+        "rule": "comparison_boundary",
+        "original": "start == nums[-1]",
+        "replacement": "start != nums[-1]"
+      }
+    },
+    {
+      "task_id": 226,
+      "status": "prepared_structural_and_test_checks_passed",
+      "reason": null,
+      "response_sha256": "d3184c2540153f61a886595cdee3675ea879300e70f97ba0c8ff20efd44b3879",
+      "response_file": "runs/names_full_pool_v1/task_0226/response.json",
+      "output_folder": "prepared/names_full_pool_v1/case_0066",
+      "mutation_attempts": 1,
+      "case_sha256": "e142a294aff9153c2e45395f74d695358fd263d9edceeca21471d0f24f1ca0e1",
+      "name_mapping": {
+        "descriptive": {
+          "non_zero_index": "next_non_zero_position"
+        },
+        "neutral": {
+          "non_zero_index": "value_1"
+        },
+        "misleading": {
+          "non_zero_index": "current_zero_position"
+        }
+      },
+      "mutation": {
+        "rule": "increment_one_to_two",
+        "original": "non_zero_index += 1",
+        "replacement": "non_zero_index += 2"
+      }
+    }
+  ]
+}

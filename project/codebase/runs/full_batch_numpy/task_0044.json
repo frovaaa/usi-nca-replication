@@ -1,0 +1,31 @@
+{
+  "task_id": 44,
+  "original_mceval_id": "Dart/51",
+  "prompt": "from typing import List\n\ndef find_original_stick_length(n: int, lengths: List[int]) -> int:\n    \"\"\"\n    BB had some sticks of the same length, which he cut into smaller pieces such that no piece was longer than 50 units.\n    Now he wants to reassemble the sticks to their original lengths but has forgotten the number of original sticks and their lengths.\n    Given the lengths of the smaller pieces, determine the smallest possible original length of the sticks.\n\n    Args:\n        n (int): The number of small stick pieces.\n        lengths (List[int]): The lengths of the small stick pieces.\n\n    Returns:\n        int: The smallest possible original length of the sticks.\n\n    Example:\n        >>> find_original_stick_length(9, [5, 2, 1, 5, 2, 1, 5, 2, 1])\n        6\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(9, [5, 2, 1, 5, 2, 1, 5, 2, 1]) == 6\n    assert candidate(4, [10, 10, 10, 10]) == 10\n    assert candidate(6, [15, 15, 15, 15, 30, 30]) == 30\n\ndef test_check():\n    check(find_original_stick_length)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_original_stick_length(n: int, lengths: List[int]) -> int:\n    \"\"\"\n    BB had some sticks of the same length, which he cut into smaller pieces such that no piece was longer than 50 units.\n    Now he wants to reassemble the sticks to their original lengths but has forgotten the number of original sticks and their lengths.\n    Given the lengths of the smaller pieces, determine the smallest possible original length of the sticks.\n\n    Args:\n        n (int): The number of small stick pieces.\n        lengths (List[int]): The lengths of the small stick pieces.\n\n    Returns:\n        int: The smallest possible original length of the sticks.\n\n    Example:\n        >>> find_original_stick_length(9, [5, 2, 1, 5, 2, 1, 5, 2, 1])\n        6\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:24:40.659237+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_original_stick_length(n: int, lengths: List[int]) -> int:\n    \"\"\"\n    BB had some sticks of the same length, which he cut into smaller pieces such that no piece was longer than 50 units.\n    Now he wants to reassemble the sticks to their original lengths but has forgotten the number of original sticks and their lengths.\n    Given the lengths of the smaller pieces, determine the smallest possible original length of the sticks.\n\n    Args:\n        n (int): The number of small stick pieces.\n        lengths (List[int]): The lengths of the small stick pieces.\n\n    Returns:\n        int: The smallest possible original length of the sticks.\n\n    Example:\n        >>> find_original_stick_length(9, [5, 2, 1, 5, 2, 1, 5, 2, 1])\n        6\n    \"\"\"\n    from math import gcd\n    from functools import reduce\n\n    def find_gcd(num_list):\n        x = reduce(gcd, num_list)\n        return x\n\n    total_length = sum(lengths)\n    possible_lengths = [i for i in range(1, total_length + 1) if total_length % i == 0]\n    possible_lengths.sort()\n\n    for length in possible_lengths:\n        if all(length % l == 0 for l in lengths):\n            return length\n\n    return total_length\n```",
+  "input_tokens": 234,
+  "output_tokens": 297,
+  "peak_allocated_gpu_mib": 29290.98095703125,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 10.263,
+  "code": "from typing import List\n\ndef find_original_stick_length(n: int, lengths: List[int]) -> int:\n    \"\"\"\n    BB had some sticks of the same length, which he cut into smaller pieces such that no piece was longer than 50 units.\n    Now he wants to reassemble the sticks to their original lengths but has forgotten the number of original sticks and their lengths.\n    Given the lengths of the smaller pieces, determine the smallest possible original length of the sticks.\n\n    Args:\n        n (int): The number of small stick pieces.\n        lengths (List[int]): The lengths of the small stick pieces.\n\n    Returns:\n        int: The smallest possible original length of the sticks.\n\n    Example:\n        >>> find_original_stick_length(9, [5, 2, 1, 5, 2, 1, 5, 2, 1])\n        6\n    \"\"\"\n    from math import gcd\n    from functools import reduce\n\n    def find_gcd(num_list):\n        x = reduce(gcd, num_list)\n        return x\n\n    total_length = sum(lengths)\n    possible_lengths = [i for i in range(1, total_length + 1) if total_length % i == 0]\n    possible_lengths.sort()\n\n    for length in possible_lengths:\n        if all(length % l == 0 for l in lengths):\n            return length\n\n    return total_length\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

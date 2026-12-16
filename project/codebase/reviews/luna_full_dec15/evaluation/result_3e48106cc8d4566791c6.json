@@ -1,0 +1,25 @@
+{
+  "trial_id": "3e48106cc8d4566791c6",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] != '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    value_1 = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        value_1 = value_1 * 10 + int(char)\n    \n    value_1 = sign * value_1\n    value_1 = max(-2**31, min(value_1, 2**31 - 1))\n    \n    return value_1\n",
+  "task_id": 143,
+  "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+  "raw_status": "parsed",
+  "response_sha256": "446f4e6aa8d5362d21e510f96c0e0bfae74bbb22964edc1203b1bb0cd43d1a68",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The sign handling is reversed for negative inputs and treats unsigned inputs as negative. It also fails to accept a leading minus sign correctly.",
+    "replacement": "def my_atoi(s: str) -> int:\n    s = s.lstrip()\n    if not s:\n        return 0\n\n    sign = 1\n    if s[0] in ('+', '-'):\n        if s[0] == '-':\n            sign = -1\n        s = s[1:]\n\n    value = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        value = value * 10 + int(char)\n\n    value *= sign\n    return max(-(2**31), min(value, 2**31 - 1))"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

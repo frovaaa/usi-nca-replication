@@ -1,0 +1,31 @@
+{
+  "task_id": 107,
+  "original_mceval_id": "Julia/22",
+  "prompt": "def longest_common_substring_in_rings(ring1: str, ring2: str) -> int:\n    \"\"\"\n    Determines the length of the longest continuous common substring in two character rings.\n    A character ring is a string where the end connects back to the beginning, forming a loop.\n    The function takes two strings representing the rings and returns the length of the longest common substring.\n\n    Examples:\n    >>> longest_common_substring_in_rings(\"ABCDEFABC\", \"FABCDE\")\n    6\n    >>> longest_common_substring_in_rings(\"XYZABCDXYZ\", \"ABCD\")\n    4\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"ABCEFAGADEGKABUVKLM\", \"MADJKLUVKL\") == 6\n    assert candidate(\"ABCDEFABC\", \"FABCDE\") == 6\n\ndef test_check():\n    check(longest_common_substring_in_rings)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef longest_common_substring_in_rings(ring1: str, ring2: str) -> int:\n    \"\"\"\n    Determines the length of the longest continuous common substring in two character rings.\n    A character ring is a string where the end connects back to the beginning, forming a loop.\n    The function takes two strings representing the rings and returns the length of the longest common substring.\n\n    Examples:\n    >>> longest_common_substring_in_rings(\"ABCDEFABC\", \"FABCDE\")\n    6\n    >>> longest_common_substring_in_rings(\"XYZABCDXYZ\", \"ABCD\")\n    4\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:31:14.183373+00:00",
+  "raw_response": "```python\ndef longest_common_substring_in_rings(ring1: str, ring2: str) -> int:\n    def find_longest_common_substring(s1: str, s2: str) -> int:\n        m, n = len(s1), len(s2)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        max_length = 0\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if s1[i - 1] == s2[j - 1]:\n                    dp[i][j] = dp[i - 1][j - 1] + 1\n                    max_length = max(max_length, dp[i][j])\n        return max_length\n\n    return max(find_longest_common_substring(ring1, ring2), find_longest_common_substring(ring2, ring1))\n```",
+  "input_tokens": 175,
+  "output_tokens": 202,
+  "peak_allocated_gpu_mib": 29269.2373046875,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 6.964,
+  "code": "def longest_common_substring_in_rings(ring1: str, ring2: str) -> int:\n    def find_longest_common_substring(s1: str, s2: str) -> int:\n        m, n = len(s1), len(s2)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        max_length = 0\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if s1[i - 1] == s2[j - 1]:\n                    dp[i][j] = dp[i - 1][j - 1] + 1\n                    max_length = max(max_length, dp[i][j])\n        return max_length\n\n    return max(find_longest_common_substring(ring1, ring2), find_longest_common_substring(ring2, ring1))\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 8, in <module>\n  File \"supplied_tests.py\", line 6, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 6, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

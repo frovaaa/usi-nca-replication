@@ -1,0 +1,9 @@
+{
+  "task_id": 104,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nimport math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n\nIMPLEMENTATION:\nimport math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    i2 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[i2] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[i2] * 2:\n            i2 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n\n"
+    }
+  ]
+}

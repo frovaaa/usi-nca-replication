@@ -1,0 +1,31 @@
+{
+  "task_id": 50,
+  "original_mceval_id": "Elixir/30",
+  "prompt": "from typing import List, Tuple\n\ndef calculate_level_and_exp(operations: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Calculates the final level and remaining experience points after a series of operations.\n    Each operation consists of life points spent and experience points gained.\n    The initial life points are 10, and life points can be gained or spent in each operation.\n    If life points drop to 0 or below, the remaining operations are ignored.\n    Experience points are accumulated to calculate the final level.\n    Leveling up requires 2^m points where m is the current level.\n    Returns a tuple with the final level and remaining experience points.\n\n    >>> calculate_level_and_exp([(3, 5), (-2, 8)])\n    (3, 6)\n    \"\"\"",
+  "tests": "def check(candidate):\n    # calculates final level and experience with valid operations\n    assert candidate([(3, 5), (-2, 8)]) == (3, 6)\n    # handles operations resulting in death\n    assert candidate([(10, 10), (10, 20)]) == (0, 0)\n    # handles operations with life recovery\n    assert candidate([(-5, 5), (-4, 10), (2, 3)]) == (4, 3)\n\ndef test_check():\n    check(calculate_level_and_exp)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef calculate_level_and_exp(operations: List[Tuple[int, int]]) -> Tuple[int, int]:\n    \"\"\"\n    Calculates the final level and remaining experience points after a series of operations.\n    Each operation consists of life points spent and experience points gained.\n    The initial life points are 10, and life points can be gained or spent in each operation.\n    If life points drop to 0 or below, the remaining operations are ignored.\n    Experience points are accumulated to calculate the final level.\n    Leveling up requires 2^m points where m is the current level.\n    Returns a tuple with the final level and remaining experience points.\n\n    >>> calculate_level_and_exp([(3, 5), (-2, 8)])\n    (3, 6)\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:25:28.330305+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef calculate_level_and_exp(operations: List[Tuple[int, int]]) -> Tuple[int, int]:\n    life_points = 10\n    exp_points = 0\n    level = 0\n\n    for life_change, exp_gain in operations:\n        life_points += life_change\n        if life_points <= 0:\n            break\n        exp_points += exp_gain\n        while exp_points >= 2 ** level:\n            exp_points -= 2 ** level\n            level += 1\n\n    return level, exp_points\n```",
+  "input_tokens": 212,
+  "output_tokens": 121,
+  "peak_allocated_gpu_mib": 29284.78564453125,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 4.325,
+  "code": "from typing import List, Tuple\n\ndef calculate_level_and_exp(operations: List[Tuple[int, int]]) -> Tuple[int, int]:\n    life_points = 10\n    exp_points = 0\n    level = 0\n\n    for life_change, exp_gain in operations:\n        life_points += life_change\n        if life_points <= 0:\n            break\n        exp_points += exp_gain\n        while exp_points >= 2 ** level:\n            exp_points -= 2 ** level\n            level += 1\n\n    return level, exp_points\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 5, in check\nAssertionError\n",
+    "seconds": 0.132,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 5, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

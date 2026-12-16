@@ -1,0 +1,29 @@
+{
+  "task_id": 42,
+  "original_mceval_id": "Dart/42",
+  "prompt": "from typing import List\n\ndef sort_students_by_birthday(input_list: List[List[str]]) -> List[str]:\n    \"\"\"\n    CJF wishes to survey the birthdays of each student in the school's OI (Olympiad in Informatics) group and sort them in descending order by age. However, CJF is currently overwhelmed with homework and lacks the time, thus your assistance is requested for the sorting task.\n\n    Args:\n        input_list: a list of lists, where each inner list contains the name of a student and their birthday in the format of [name, year, month, day].\n\n    Returns:\n        The output should consist of n lines, representing the names of the n students sorted from the oldest to the youngest birthday. (If two students share the same birthday, the one whose information was entered later should be output first.)\n\n    Examples\n    --------\n    >>> sort_students_by_birthday([[\"Yangchu\", \"1992\", \"4\", \"23\"], [\"Qiujingya\", \"1993\", \"10\", \"13\"], [\"Luowen\", \"1991\", \"8\", \"1\"]])\n    ['Luowen', 'Yangchu', 'Qiujingya']\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert \",\".join(candidate([\n        [\"Alice\", \"1990\", \"5\", \"12\"],\n        [\"Bob\", \"1989\", \"1\", \"15\"],\n        [\"Charlie\", \"1990\", \"5\", \"12\"],\n    ])) == \"Alice,Charlie,Bob\"\n\n    assert \",\".join(candidate([\n        [\"David\", \"1991\", \"3\", \"11\"],\n        [\"Eve\", \"1992\", \"7\", \"30\"],\n        [\"Frank\", \"1991\", \"3\", \"11\"],\n    ])) == \"Eve,David,Frank\"\n\n    assert \",\".join(candidate([\n        [\"George\", \"1990\", \"4\", \"22\"],\n        [\"Hannah\", \"1992\", \"10\", \"13\"],\n        [\"Ian\", \"1991\", \"8\", \"1\"],\n    ])) == \"Hannah,Ian,George\"\n\ndef test_check():\n    check(sort_students_by_birthday)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef sort_students_by_birthday(input_list: List[List[str]]) -> List[str]:\n    \"\"\"\n    CJF wishes to survey the birthdays of each student in the school's OI (Olympiad in Informatics) group and sort them in descending order by age. However, CJF is currently overwhelmed with homework and lacks the time, thus your assistance is requested for the sorting task.\n\n    Args:\n        input_list: a list of lists, where each inner list contains the name of a student and their birthday in the format of [name, year, month, day].\n\n    Returns:\n        The output should consist of n lines, representing the names of the n students sorted from the oldest to the youngest birthday. (If two students share the same birthday, the one whose information was entered later should be output first.)\n\n    Examples\n    --------\n    >>> sort_students_by_birthday([[\"Yangchu\", \"1992\", \"4\", \"23\"], [\"Qiujingya\", \"1993\", \"10\", \"13\"], [\"Luowen\", \"1991\", \"8\", \"1\"]])\n    ['Luowen', 'Yangchu', 'Qiujingya']\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:24:32.510396+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom datetime import datetime\n\ndef sort_students_by_birthday(input_list: List[List[str]]) -> List[str]:\n    # Convert the input list into a list of tuples with datetime objects for sorting\n    students = [(name, datetime(int(year), int(month), int(day))) for name, year, month, day in input_list]\n    \n    # Sort the students by their birthday in descending order\n    sorted_students = sorted(students, key=lambda x: x[1], reverse=True)\n    \n    # Extract the names from the sorted list\n    sorted_names = [student[0] for student in sorted_students]\n    \n    return sorted_names\n```",
+  "input_tokens": 303,
+  "output_tokens": 141,
+  "peak_allocated_gpu_mib": 29317.7822265625,
+  "peak_reserved_gpu_mib": 29532.0,
+  "generation_seconds": 5.107,
+  "code": "from typing import List\nfrom datetime import datetime\n\ndef sort_students_by_birthday(input_list: List[List[str]]) -> List[str]:\n    # Convert the input list into a list of tuples with datetime objects for sorting\n    students = [(name, datetime(int(year), int(month), int(day))) for name, year, month, day in input_list]\n    \n    # Sort the students by their birthday in descending order\n    sorted_students = sorted(students, key=lambda x: x[1], reverse=True)\n    \n    # Extract the names from the sorted list\n    sorted_names = [student[0] for student in sorted_students]\n    \n    return sorted_names\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

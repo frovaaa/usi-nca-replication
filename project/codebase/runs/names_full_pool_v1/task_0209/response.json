@@ -1,0 +1,39 @@
+{
+  "task_id": 209,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nfrom typing import List\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    \"\"\"\n    Finds the integer 'target' that most frequently appears immediately after the specified 'key' in the list 'nums'.\n\n    >>> most_frequent_target_after_key([1, 2, 1, 2, 3, 1, 2, 3], 1)\n    2 # The number 2 appears twice after 1, more frequently than any other number.\n    >>> most_frequent_target_after_key([1, 1, 1, 2, 2, 2, 1, 3, 3], 1)\n    1 # The number 1 appears once after 1, which is the most frequent.\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    target_counts = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            target_counts[nums[i + 1]] += 1\n    return target_counts.most_common(1)[0][0] if target_counts else None\n\n"
+    }
+  ],
+  "status": "suggestion_parsed_awaiting_review",
+  "timestamp_utc": "2026-11-20T02:18:40.495592+00:00",
+  "config": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "dtype": "float32",
+    "attention": "eager",
+    "do_sample": false,
+    "max_new_tokens": 1024,
+    "suggestion_schema": "one_variable_three_names_v3",
+    "request_sha256": "93ac34b7f6ebef06471c4cf417e86ffbf027f44d68c9c6cef99ed0ccad6a73e2",
+    "script_sha256": "5b4fa940a6cc967185c04fda1fdc932ddfa8d3e8f57af65919c88020e5f06cdb",
+    "gpu": "Tesla V100S-PCIE-32GB",
+    "versions": {
+      "torch": "2.5.1+cu121",
+      "transformers": "4.46.3",
+      "accelerate": "1.1.1",
+      "numpy": "1.26.4"
+    }
+  },
+  "raw_response": "```json\n{\"original\": \"target_counts\", \"descriptive\": \"counts_of_targets_after_key\", \"misleading\": \"counts_of_keys_before_target\"}\n```",
+  "input_tokens": 391,
+  "output_tokens": 34,
+  "generation_seconds": 1.622,
+  "suggestion": {
+    "original": "target_counts",
+    "descriptive": "counts_of_targets_after_key",
+    "misleading": "counts_of_keys_before_target"
+  },
+  "json_fence_removed": true
+}

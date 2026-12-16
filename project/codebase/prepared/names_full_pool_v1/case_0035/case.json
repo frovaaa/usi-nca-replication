@@ -1,0 +1,42 @@
+{
+  "task_id": 136,
+  "specification": "def min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate('aab') == 1\n    assert candidate('abc') == 2\n    assert candidate('aaa') == 0\n    assert candidate('zzzzz') == 0\n\ndef test_check():\n    check(min_rounds_to_same_char)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "swap_min_max",
+    "original": "max(char_count.values())",
+    "replacement": "min(char_count.values())"
+  },
+  "variants": [
+    {
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    most_frequent_char_count = max(char_count.values())\n    return len(s) - most_frequent_char_count\n"
+    },
+    {
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    value_1 = max(char_count.values())\n    return len(s) - value_1\n"
+    },
+    {
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    least_frequent_char_count = max(char_count.values())\n    return len(s) - least_frequent_char_count\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    most_frequent_char_count = min(char_count.values())\n    return len(s) - most_frequent_char_count\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    value_1 = min(char_count.values())\n    return len(s) - value_1\n"
+    },
+    {
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from collections import Counter\n\ndef min_rounds_to_same_char(s: str) -> int:\n    \"\"\"\n    Given a string consisting of lowercase English letters, this function\n    calculates the minimum number of rounds needed to modify the string so\n    that all of its characters are the same. In each round, you can change\n    one character to another character.\n\n    Examples:\n        >>> min_rounds_to_same_char('aab')\n        1\n    \"\"\"\n    char_count = Counter(s)\n    least_frequent_char_count = min(char_count.values())\n    return len(s) - least_frequent_char_count\n"
+    }
+  ]
+}

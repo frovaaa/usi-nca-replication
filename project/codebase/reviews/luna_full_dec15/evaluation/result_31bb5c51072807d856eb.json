@@ -1,0 +1,25 @@
+{
+  "trial_id": "31bb5c51072807d856eb",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n",
+  "task_id": 211,
+  "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+  "raw_status": "parsed",
+  "response_sha256": "72800eeeed3e6bcc21ca4335ceb21783bcdc964dd69a2439f04d033e7207ba3d",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "When the missing value is between the three observed values, the unequal gaps identify it directly. The implementation instead returns an endpoint extrapolation. For example, [1, 5, 7] should return 3, but returns -3.",
+    "replacement": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    ordered = sorted(numbers)\n    first_difference = ordered[1] - ordered[0]\n    second_difference = ordered[2] - ordered[1]\n\n    if first_difference == second_difference:\n        # The missing value may be just before or after the observed progression.\n        return ordered[0] - first_difference\n    if first_difference < second_difference:\n        return ordered[0] + first_difference\n    return ordered[1] + second_difference"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.179,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

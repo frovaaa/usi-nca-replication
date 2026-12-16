@@ -1,0 +1,25 @@
+{
+  "trial_id": "f4d3af00403e6a7e8e05",
+  "state": "buggy",
+  "naming": "neutral",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] != question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n    return value_1\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "ed3ffb2f5d95931e60a6fdbcf6792230307a065f4e803e15db2ed46ab46940ed",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly match the student's answers with the exam data. It iterates over all student answers for each question in the exam data, which is incorrect. It should only check the student's answer for the current question.",
+    "replacement": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n                break\n    return value_1"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.178,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

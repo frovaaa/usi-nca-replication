@@ -1,0 +1,29 @@
+{
+  "task_id": 126,
+  "original_mceval_id": "PHP/8",
+  "prompt": "def compare_cards(trump_suit: str, card1: str, card2: str) -> int:\n    \"\"\"\n    Compares two playing cards to determine which one is higher based on a given trump suit.\n    In this game, each card is represented by its suit and rank (e.g., '8D', 'QS').\n    The trump suit is one of the four suits: Spades (S), Hearts (H), Diamonds (D), or Clubs (C).\n    The rules for comparison are as follows:\n    - If neither card is of the trump suit, the card with the higher rank wins.\n    - If both cards are of the trump suit, the card with the higher rank wins.\n    - If one card is of the trump suit and the other is not, the trump suit card wins regardless of rank.\n    - If both cards have the same rank, the result is a draw.\n    \n    Args:\n        trump_suit: The trump suit\n        card1: Card string\n        card2: Card string\n        \n    Returns:\n        1 if the first card wins, -1 if the second card wins, and 0 for a draw.\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate('S', '8D', '3S') == -1\n    assert candidate('S', '8D', '9S') == -1  # Non-trump vs trump\n    assert candidate('H', '8H', '7H') == 1   # Both trump, first higher\n    assert candidate('D', '9C', '9S') == 0   # Same rank, non-trump\n    assert candidate('C', 'QH', 'JS') == 1   # Neither trump, first higher\n    assert candidate('D', 'KD', 'AD') == -1  # Both trump, second higher\n\ndef test_check():\n    check(compare_cards)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef compare_cards(trump_suit: str, card1: str, card2: str) -> int:\n    \"\"\"\n    Compares two playing cards to determine which one is higher based on a given trump suit.\n    In this game, each card is represented by its suit and rank (e.g., '8D', 'QS').\n    The trump suit is one of the four suits: Spades (S), Hearts (H), Diamonds (D), or Clubs (C).\n    The rules for comparison are as follows:\n    - If neither card is of the trump suit, the card with the higher rank wins.\n    - If both cards are of the trump suit, the card with the higher rank wins.\n    - If one card is of the trump suit and the other is not, the trump suit card wins regardless of rank.\n    - If both cards have the same rank, the result is a draw.\n    \n    Args:\n        trump_suit: The trump suit\n        card1: Card string\n        card2: Card string\n        \n    Returns:\n        1 if the first card wins, -1 if the second card wins, and 0 for a draw.\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:33:33.981786+00:00",
+  "raw_response": "```python\ndef compare_cards(trump_suit: str, card1: str, card2: str) -> int:\n    ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']\n    suit1, rank1 = card1[1], card1[:-1]\n    suit2, rank2 = card2[1], card2[:-1]\n    \n    rank_index1 = ranks.index(rank1)\n    rank_index2 = ranks.index(rank2)\n    \n    if suit1 == trump_suit and suit2 == trump_suit:\n        return 1 if rank_index1 > rank_index2 else -1 if rank_index1 < rank_index2 else 0\n    elif suit1 == trump_suit:\n        return 1\n    elif suit2 == trump_suit:\n        return -1\n    else:\n        return 1 if rank_index1 > rank_index2 else -1 if rank_index1 < rank_index2 else 0\n```",
+  "input_tokens": 289,
+  "output_tokens": 228,
+  "peak_allocated_gpu_mib": 29312.09423828125,
+  "peak_reserved_gpu_mib": 29532.0,
+  "generation_seconds": 8.048,
+  "code": "def compare_cards(trump_suit: str, card1: str, card2: str) -> int:\n    ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']\n    suit1, rank1 = card1[1], card1[:-1]\n    suit2, rank2 = card2[1], card2[:-1]\n    \n    rank_index1 = ranks.index(rank1)\n    rank_index2 = ranks.index(rank2)\n    \n    if suit1 == trump_suit and suit2 == trump_suit:\n        return 1 if rank_index1 > rank_index2 else -1 if rank_index1 < rank_index2 else 0\n    elif suit1 == trump_suit:\n        return 1\n    elif suit2 == trump_suit:\n        return -1\n    else:\n        return 1 if rank_index1 > rank_index2 else -1 if rank_index1 < rank_index2 else 0\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.123,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

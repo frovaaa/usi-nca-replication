@@ -1,0 +1,25 @@
+{
+  "trial_id": "7a11575025ad91551cc3",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def calculate_energy(s: str) -> int:\n    shortest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 2\n        else:\n            shortest_repeated_substring_length = max(shortest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(shortest_repeated_substring_length, current_energy)\n",
+  "task_id": 105,
+  "case_sha256": "73718fa39e55191941ff0394022277d34a58ae0c2f234963b819d6a73fe3c1cd",
+  "raw_status": "parsed",
+  "response_sha256": "18325bba4b8cf4724448c69d9a2534b9025cb30004a823ed927112a98e9f2f68",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the energy based on the length of the longest non-empty substring containing only one character, but it incorrectly adds 2 to the current energy when the current character is the same as the previous one. It should add 1 instead.",
+    "replacement": "def calculate_energy(s: str) -> int:\n    longest_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            longest_substring_length = max(longest_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_substring_length, current_energy)"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "All tests passed\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

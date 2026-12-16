@@ -1,0 +1,10 @@
+{
+  "task_id": 194,
+  "source_sha256": "4cdeda24cda7322c18b5a7e1cd01be52548796390159420fc9b24b8437e6db56",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "cf034e113fc17f0dacb75998730210f309460298c2a0e4ee46a26a71ff3b0ff8",
+  "specification": "def length_of_last_word(s: str) -> int:\n    \"\"\"\n    Returns the length of the last word in a string 's'.\n    A word is defined as a maximum substring consisting only of letters and not containing any space characters.\n    Examples:\n    >>> length_of_last_word(\"Hello World\")\n    5\n    >>> length_of_last_word(\" fly me to the moon \")\n    4\n    >>> length_of_last_word(\"luffy is still joyboy\")\n    6\n    \"\"\"",
+  "code": "def length_of_last_word(s: str) -> int:\n    s = s.strip()\n    words = s.split()\n    return len(words[-1]) if words else 0\n",
+  "tests": "def check(candidate):\n    assert candidate(\"Hello World\") == 5\n    assert candidate(\" fly me to the moon \") == 4\n    assert candidate(\"luffy is still joyboy\") == 6\n    assert candidate(\"single\") == 6\n    assert candidate(\" \") == 0\n    assert candidate(\"\") == 0\n\ndef test_check():\n    check(length_of_last_word)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

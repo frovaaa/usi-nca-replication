@@ -1,0 +1,25 @@
+{
+  "trial_id": "6452dd731e226d7e9195",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "def generate_close_friend_string(input_string: str) -> str:\n    if not (2 <= len(input_string) <= 100):\n        raise ValueError(\"Input string length should be between 2 and 100 characters.\")\n    \n    close_friend_string = \"\"\n    for i in range(len(input_string) - 1 - 1):\n        total_ascii_value = ord(input_string[i]) + ord(input_string[i + 1])\n        close_friend_string += chr(total_ascii_value)\n    \n    last_char_ascii = ord(input_string[-1]) + ord(input_string[0])\n    close_friend_string += chr(last_char_ascii)\n    \n    return close_friend_string\n",
+  "task_id": 2,
+  "case_sha256": "5d6175f33c3e1288376ad06a7cad53a678504731b8a19045c635ec900b08640d",
+  "raw_status": "parsed",
+  "response_sha256": "ff27f77ad9b05494f5627f43ea0cb6c4c9eca49f517cd4d5f983e1a90a9414e1",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The loop stops two positions before the end, so it omits adjacent-character sums. For example, \"1234\" produces only \"ce\" instead of \"cege\". It also fails to enforce the specification\u2019s maximum ASCII value of 63 for each input character.",
+    "replacement": "def generate_close_friend_string(input_string: str) -> str:\n    if not (2 <= len(input_string) <= 100):\n        raise ValueError(\"Input string length should be between 2 and 100 characters.\")\n    if any(ord(char) > 63 for char in input_string):\n        raise ValueError(\"Each character's ASCII value should not exceed 63.\")\n\n    close_friend_string = \"\"\n    for i in range(len(input_string) - 1):\n        total_ascii_value = ord(input_string[i]) + ord(input_string[i + 1])\n        close_friend_string += chr(total_ascii_value)\n\n    last_char_ascii = ord(input_string[-1]) + ord(input_string[0])\n    close_friend_string += chr(last_char_ascii)\n\n    return close_friend_string"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.18,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

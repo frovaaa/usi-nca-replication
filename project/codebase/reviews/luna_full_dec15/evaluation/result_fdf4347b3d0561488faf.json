@@ -1,0 +1,25 @@
+{
+  "trial_id": "fdf4347b3d0561488faf",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    result = []\n    value_1 = 0\n    while value_1 < len(encoded_sequence):\n        if value_1 + 1 < len(encoded_sequence) and int(encoded_sequence[value_1:value_1+2]) <= 26:\n            result.append(chr(int(encoded_sequence[value_1:value_1+2]) + 64))\n            value_1 += 2\n        else:\n            result.append(chr(int(encoded_sequence[value_1]) + 64))\n            value_1 += 1\n    return ''.join(result)\n",
+  "task_id": 182,
+  "case_sha256": "af4dc74851d5aee56503d399b51135ced283f7bda8e60319a98da4d39789b8ab",
+  "raw_status": "parsed",
+  "response_sha256": "40d55535bf46eca59c87dbea15fb3edabda161631823fad12a0fe4238d3e2c89",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation greedily consumes any two-digit value at most 26, but that does not always produce the lexicographically largest result. For example, \"111\" becomes \"KA\", while choosing one digit at a time gives \"AAA\", which is lexicographically larger. It also treats \"0\" as a valid letter and can raise an error for inputs whose chosen single digit is zero.",
+    "replacement": "def max_lexicographic_string(encoded_sequence: str) -> str:\n    n = len(encoded_sequence)\n    best = [None] * (n + 1)\n    best[n] = \"\"\n\n    for i in range(n - 1, -1, -1):\n        candidates = []\n        digit = int(encoded_sequence[i])\n        if 1 <= digit <= 9:\n            candidates.append(chr(digit + 64) + best[i + 1])\n\n        if i + 1 < n:\n            number = int(encoded_sequence[i:i + 2])\n            if 10 <= number <= 26:\n                candidates.append(chr(number + 64) + best[i + 2])\n\n        best[i] = max(candidates) if candidates else \"\"\n\n    return best[0]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.133,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

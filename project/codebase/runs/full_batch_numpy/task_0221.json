@@ -1,0 +1,31 @@
+{
+  "task_id": 221,
+  "original_mceval_id": "TypeScript/25",
+  "prompt": "def shift_characters(text: str) -> str:\n    \"\"\"\n    Shifts all characters by 5 positions in alphabetical order. Only letters\n    are replaced, and all letters are in uppercase.\n\n    Args:\n        text: The input text to be processed.\n\n    Returns:\n        The transformed text with characters shifted by 5 positions.\n\n    Example:\n    >>> shift_characters(\"NS BFW, JAJSYX TK NRUTWYFSHJ FWJ YMJ WJXZQY TK YWNANFQ HFZXJX\")\n    'IN WAR, EVENTS OF IMPORTANCE ARE THE RESULT OF TRIVIAL CAUSES'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    test1 = \"NS BFW, JAJSYX TK NRUTWYFSHJ FWJ YMJ WJXZQY TK YWNANFQ HFZXJX\"\n    test2 = \"N BTZQI WFYMJW GJ KNWXY NS F QNYYQJ NGJWNFS ANQQFLJ YMFS XJHTSI NS WTRJ\"\n    test3 = \"IFSLJW PSTBX KZQQ BJQQ YMFY HFJXFW NX RTWJ IFSLJWTZX YMFS MJ\"\n\n    assert candidate(test1) == \"IN WAR, EVENTS OF IMPORTANCE ARE THE RESULT OF TRIVIAL CAUSES\", \"Test 1 failed\"\n    assert candidate(test2) == \"I WOULD RATHER BE FIRST IN A LITTLE IBERIAN VILLAGE THAN SECOND IN ROME\", \"Test 2 failed\"\n    assert candidate(test3) == \"DANGER KNOWS FULL WELL THAT CAESAR IS MORE DANGEROUS THAN HE\", \"Test 3 failed\"\n\ndef test_check():\n    check(shift_characters)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef shift_characters(text: str) -> str:\n    \"\"\"\n    Shifts all characters by 5 positions in alphabetical order. Only letters\n    are replaced, and all letters are in uppercase.\n\n    Args:\n        text: The input text to be processed.\n\n    Returns:\n        The transformed text with characters shifted by 5 positions.\n\n    Example:\n    >>> shift_characters(\"NS BFW, JAJSYX TK NRUTWYFSHJ FWJ YMJ WJXZQY TK YWNANFQ HFZXJX\")\n    'IN WAR, EVENTS OF IMPORTANCE ARE THE RESULT OF TRIVIAL CAUSES'\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:44:17.959094+00:00",
+  "raw_response": "```python\ndef shift_characters(text: str) -> str:\n    \"\"\"\n    Shifts all characters by 5 positions in alphabetical order. Only letters\n    are replaced, and all letters are in uppercase.\n\n    Args:\n        text: The input text to be processed.\n\n    Returns:\n        The transformed text with characters shifted by 5 positions.\n\n    Example:\n    >>> shift_characters(\"NS BFW, JAJSYX TK NRUTWYFSHJ FWJ YMJ WJXZQY TK YWNANFQ HFZXJX\")\n    'IN WAR, EVENTS OF IMPORTANCE ARE THE RESULT OF TRIVIAL CAUSES'\n    \"\"\"\n    result = []\n    for char in text:\n        if 'A' <= char <= 'Z':\n            result.append(chr((ord(char) - ord('A') + 5) % 26 + ord('A')))\n        else:\n            result.append(char)\n    return ''.join(result)\n```",
+  "input_tokens": 180,
+  "output_tokens": 199,
+  "peak_allocated_gpu_mib": 29274.2509765625,
+  "peak_reserved_gpu_mib": 29486.0,
+  "generation_seconds": 6.884,
+  "code": "def shift_characters(text: str) -> str:\n    \"\"\"\n    Shifts all characters by 5 positions in alphabetical order. Only letters\n    are replaced, and all letters are in uppercase.\n\n    Args:\n        text: The input text to be processed.\n\n    Returns:\n        The transformed text with characters shifted by 5 positions.\n\n    Example:\n    >>> shift_characters(\"NS BFW, JAJSYX TK NRUTWYFSHJ FWJ YMJ WJXZQY TK YWNANFQ HFZXJX\")\n    'IN WAR, EVENTS OF IMPORTANCE ARE THE RESULT OF TRIVIAL CAUSES'\n    \"\"\"\n    result = []\n    for char in text:\n        if 'A' <= char <= 'Z':\n            result.append(chr((ord(char) - ord('A') + 5) % 26 + ord('A')))\n        else:\n            result.append(char)\n    return ''.join(result)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 13, in <module>\n  File \"supplied_tests.py\", line 11, in test_check\n  File \"supplied_tests.py\", line 6, in check\nAssertionError: Test 1 failed\n",
+    "seconds": 0.124,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 13, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in test_check\\n  File \\\"supplied_tests.py\\\", line 6, in check\\nAssertionError: Test 1 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

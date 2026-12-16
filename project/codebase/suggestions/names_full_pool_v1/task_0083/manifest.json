@@ -1,0 +1,10 @@
+{
+  "task_id": 83,
+  "source_sha256": "707ae9623dc36014ea3f4db434073d2a9926cffea4f9f94be3e4692d9f27b3a2",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "4db90fbb7fa1d7d40b51e55383960d062d26c087272c4d2b5f1a127b24fa95b1",
+  "specification": "from typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Given an m x n matrix, return all elements of the matrix in spiral order.\n    >>> spiral_order([[1,2,3],[4,5,6],[7,8,9]])\n    [1, 2, 3, 6, 9, 8, 7, 4, 5]\n    >>> spiral_order([[1,2,3,4],[5,6,7,8],[9,10,11,12]])\n    [1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]\n    \"\"\"\n",
+  "code": "from typing import List\n\ndef spiral_order(matrix: List[List[int]]) -> List[int]:\n    result = []\n    while matrix:\n        result += matrix.pop(0)\n        if matrix and matrix[0]:\n            for row in matrix:\n                result.append(row.pop())\n        if matrix:\n            result += matrix.pop()[::-1]\n        if matrix and matrix[0]:\n            for row in matrix[::-1]:\n                result.append(row.pop(0))\n    return result\n",
+  "tests": "def check(candidate):\n    assert candidate([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]\n    assert candidate([[1,2,3,4],[5,6,7,8],[9,10,11,12]]) == [1,2,3,4,8,12,11,10,9,5,6,7]\n    assert candidate([[1,2],[3,4]]) == [1,2,4,3]\n    assert candidate([[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15]]) == [1,2,3,4,5,10,15,14,13,12,11,6,7,8,9]\n    assert candidate([[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]) == [1,2,3,4,8,12,16,15,14,13,9,5,6,7,11,10]\n    assert candidate([[1,2,3],[4,5,6],[7,8,9],[10,11,12]]) == [1,2,3,6,9,12,11,10,7,4,5,8]\n    assert candidate([[1,2,3,4,5]]) == [1,2,3,4,5]\n    assert candidate([[1],[2],[3],[4],[5]]) == [1,2,3,4,5]\n\ndef test_check():\n    check(spiral_order)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

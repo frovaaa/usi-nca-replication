@@ -1,0 +1,25 @@
+{
+  "trial_id": "37651c20dc3b88a9647d",
+  "state": "correct",
+  "naming": "descriptive",
+  "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_correct_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_correct_options.append(chr(64 + i))\n                        break\n    return list_of_correct_options\n",
+  "task_id": 199,
+  "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+  "raw_status": "parsed",
+  "response_sha256": "d111b16bf39dfbf46f13ba4270c1b271a048b060d87ab8211e44a28edf236630",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly match the student's answers with the correct answers from the exam data. It iterates over all student answers for each question, which is unnecessary and incorrect. The correct approach is to find the correct answer for each question directly from the exam data and compare it with the student's answer.",
+    "replacement": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_correct_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question and student_answer[1] == correct_answer:\n                list_of_correct_options.append('A')\n                break\n            elif student_answer[0] == question and student_answer[2] == correct_answer:\n                list_of_correct_options.append('B')\n                break\n            elif student_answer[0] == question and student_answer[3] == correct_answer:\n                list_of_correct_options.append('C')\n                break\n            elif student_answer[0] == question and student_answer[4] == correct_answer:\n                list_of_correct_options.append('D')\n                break\n    return list_of_correct_options"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.126,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

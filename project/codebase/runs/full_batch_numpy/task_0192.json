@@ -1,0 +1,29 @@
+{
+  "task_id": 192,
+  "original_mceval_id": "Scala/18",
+  "prompt": "def number_to_words(num: int) -> str:\n    \"\"\"\n    Convert a non-negative integer to its English representation.\n\n    Args:\n        num: The number to be converted.\n\n    Returns:\n        The English representation of the number.\n\n    Examples:\n        >>> number_to_words(123)\n        'One Hundred Twenty Three'\n\n        >>> number_to_words(12345)\n        'Twelve Thousand Three Hundred Forty Five'\n\n        >>> number_to_words(1234567)\n        'One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven'\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(567) == \"Five Hundred Sixty Seven\"\n    assert candidate(123456) == \"One Hundred Twenty Three Thousand Four Hundred Fifty Six\"\n    assert candidate(987654321) == \"Nine Hundred Eighty Seven Million Six Hundred Fifty Four Thousand Three Hundred Twenty One\"\n\ndef test_check():\n    check(number_to_words)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef number_to_words(num: int) -> str:\n    \"\"\"\n    Convert a non-negative integer to its English representation.\n\n    Args:\n        num: The number to be converted.\n\n    Returns:\n        The English representation of the number.\n\n    Examples:\n        >>> number_to_words(123)\n        'One Hundred Twenty Three'\n\n        >>> number_to_words(12345)\n        'Twelve Thousand Three Hundred Forty Five'\n\n        >>> number_to_words(1234567)\n        'One Million Two Hundred Thirty Four Thousand Five Hundred Sixty Seven'\n    \"\"\"\n"
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:40:58.301523+00:00",
+  "raw_response": "```python\ndef number_to_words(num: int) -> str:\n    if num == 0:\n        return \"Zero\"\n\n    belowTwenty = [\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"]\n    tens = [\"\", \"\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"]\n    thousands = [\"\", \"Thousand\", \"Million\", \"Billion\"]\n\n    def two(num):\n        if num < 20:\n            return belowTwenty[num]\n        else:\n            return tens[num // 10] + (\" \" + belowTwenty[num % 10] if num % 10 != 0 else \"\")\n\n    def three(num):\n        if num < 100:\n            return two(num)\n        else:\n            return belowTwenty[num // 100] + \" Hundred\" + (\" \" + two(num % 100) if num % 100 != 0 else \"\")\n\n    def numberToWords(num):\n        if num == 0:\n            return \"\"\n        elif num < 1000:\n            return three(num)\n        else:\n            for i, word in enumerate(thousands):\n                if num < 1000 ** (i + 1):\n                    return three(num // (1000 ** i)) + \" \" + word + (\" \" + numberToWords(num % (1000 ** i)) if num % (1000 ** i) != 0 else \"\")\n\n    return numberToWords(num).strip()\n```",
+  "input_tokens": 167,
+  "output_tokens": 395,
+  "peak_allocated_gpu_mib": 29285.96337890625,
+  "peak_reserved_gpu_mib": 29490.0,
+  "generation_seconds": 13.511,
+  "code": "def number_to_words(num: int) -> str:\n    if num == 0:\n        return \"Zero\"\n\n    belowTwenty = [\"\", \"One\", \"Two\", \"Three\", \"Four\", \"Five\", \"Six\", \"Seven\", \"Eight\", \"Nine\", \"Ten\", \"Eleven\", \"Twelve\", \"Thirteen\", \"Fourteen\", \"Fifteen\", \"Sixteen\", \"Seventeen\", \"Eighteen\", \"Nineteen\"]\n    tens = [\"\", \"\", \"Twenty\", \"Thirty\", \"Forty\", \"Fifty\", \"Sixty\", \"Seventy\", \"Eighty\", \"Ninety\"]\n    thousands = [\"\", \"Thousand\", \"Million\", \"Billion\"]\n\n    def two(num):\n        if num < 20:\n            return belowTwenty[num]\n        else:\n            return tens[num // 10] + (\" \" + belowTwenty[num % 10] if num % 10 != 0 else \"\")\n\n    def three(num):\n        if num < 100:\n            return two(num)\n        else:\n            return belowTwenty[num // 100] + \" Hundred\" + (\" \" + two(num % 100) if num % 100 != 0 else \"\")\n\n    def numberToWords(num):\n        if num == 0:\n            return \"\"\n        elif num < 1000:\n            return three(num)\n        else:\n            for i, word in enumerate(thousands):\n                if num < 1000 ** (i + 1):\n                    return three(num // (1000 ** i)) + \" \" + word + (\" \" + numberToWords(num % (1000 ** i)) if num % (1000 ** i) != 0 else \"\")\n\n    return numberToWords(num).strip()\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

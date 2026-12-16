@@ -1,0 +1,9 @@
+{
+  "task_id": 105,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    max_energy = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            max_energy = max(max_energy, current_energy)\n            current_energy = 1\n\n    return max(max_energy, current_energy)\n\n"
+    }
+  ]
+}

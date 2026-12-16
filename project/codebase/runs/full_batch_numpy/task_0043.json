@@ -1,0 +1,31 @@
+{
+  "task_id": 43,
+  "original_mceval_id": "Dart/50",
+  "prompt": "def count_excellent_splits(s: str) -> int:\n    \"\"\"\n    Given a string, determine the number of substrings with excellent decomposition. A decomposition is considered excellent if it can be written in the form \"AABB\", where \"A\" and \"B\" are non-empty substrings.\n\n    >>> count_excellent_splits(\"abcdabc\")\n    0\n    >>> count_excellent_splits(\"aaabaaa\")\n    2\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"abcdabc\") == 0\n    assert candidate(\"aabbbb\") == 3\n    assert candidate(\"cccccc\") == 4\n\ndef test_check():\n    check(count_excellent_splits)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef count_excellent_splits(s: str) -> int:\n    \"\"\"\n    Given a string, determine the number of substrings with excellent decomposition. A decomposition is considered excellent if it can be written in the form \"AABB\", where \"A\" and \"B\" are non-empty substrings.\n\n    >>> count_excellent_splits(\"abcdabc\")\n    0\n    >>> count_excellent_splits(\"aaabaaa\")\n    2\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:24:37.621839+00:00",
+  "raw_response": "```python\ndef count_excellent_splits(s: str) -> int:\n    count = 0\n    n = len(s)\n    for i in range(1, n-1):\n        for j in range(i+1, n):\n            if s[:i] == s[j:] and s[i:j] == s[i:j][::-1]:\n                count += 1\n    return count\n```",
+  "input_tokens": 138,
+  "output_tokens": 85,
+  "peak_allocated_gpu_mib": 29254.58056640625,
+  "peak_reserved_gpu_mib": 29436.0,
+  "generation_seconds": 3.034,
+  "code": "def count_excellent_splits(s: str) -> int:\n    count = 0\n    n = len(s)\n    for i in range(1, n-1):\n        for j in range(i+1, n):\n            if s[:i] == s[j:] and s[i:j] == s[i:j][::-1]:\n                count += 1\n    return count\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 7, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 7, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "requests": [
+    {
+      "trial_id": "14038320b8553ac371df",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    shortest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            shortest_repeated_substring_length = max(shortest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(shortest_repeated_substring_length, current_energy)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "0788ac8e921a634cddf1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    longest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_repeated_substring_length, current_energy)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "685290cfbffe0566cece",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    value_1 = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 1\n        else:\n            value_1 = max(value_1, current_energy)\n            current_energy = 1\n\n    return max(value_1, current_energy)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "7a11575025ad91551cc3",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    shortest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 2\n        else:\n            shortest_repeated_substring_length = max(shortest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(shortest_repeated_substring_length, current_energy)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "772315541142d4af4292",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    value_1 = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 2\n        else:\n            value_1 = max(value_1, current_energy)\n            current_energy = 1\n\n    return max(value_1, current_energy)\n\n"
+        }
+      ]
+    },
+    {
+      "trial_id": "f696b23a06f33d755edb",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\ndef calculate_energy(s: str) -> int:\n    \"\"\"\n    Calculate the energy of the string, which is defined as the length of the longest non-empty substring containing only one character.\n\n    Args:\n        s: The input string.\n\n    Returns:\n        The energy of the string.\n\n    Example:\n        >>> calculate_energy(\"aabbccdd\")\n        2\n    \"\"\"\n\nIMPLEMENTATION:\ndef calculate_energy(s: str) -> int:\n    longest_repeated_substring_length = 0\n    current_energy = 1\n\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            current_energy += 2\n        else:\n            longest_repeated_substring_length = max(longest_repeated_substring_length, current_energy)\n            current_energy = 1\n\n    return max(longest_repeated_substring_length, current_energy)\n\n"
+        }
+      ]
+    }
+  ]
+}

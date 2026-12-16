@@ -1,0 +1,25 @@
+{
+  "trial_id": "440074e729b8287b7889",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    first_index_of_max_digit = [-1] * 10\n    for i, d in enumerate(digits):\n        first_index_of_max_digit[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if first_index_of_max_digit[j] < i:\n                digits[i], digits[first_index_of_max_digit[j]] = digits[first_index_of_max_digit[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n",
+  "task_id": 20,
+  "case_sha256": "ea1dc4d110b2c0dea2a27a993cbec811010cbde3c3d53edf65727f9632bcd367",
+  "raw_status": "parsed",
+  "response_sha256": "2c92821f16a1a0a82d6ceb5bb0253af38c98f670a03097f3b570a9ab41090d19",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation overwrites each digit\u2019s index while scanning, so it stores the last occurrence rather than the rightmost usable occurrence for the swap logic. It can therefore miss the best swap; for example, maximum_swap(1993) returns 1993 instead of 9913.",
+    "replacement": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    last_index = [-1] * 10\n    for i, digit in enumerate(digits):\n        last_index[int(digit)] = i\n\n    for i, digit in enumerate(digits):\n        current = int(digit)\n        for larger in range(9, current, -1):\n            if last_index[larger] > i:\n                digits[i], digits[last_index[larger]] = digits[last_index[larger]], digits[i]\n                return int(''.join(digits))\n\n    return num"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.124,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

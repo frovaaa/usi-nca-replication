@@ -1,0 +1,330 @@
+{
+  "case_count": 6,
+  "request_count": 36,
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "order_seed": 20261120,
+  "request_file_sha256": "4fbb4b2620a7cdf2c39249feffc911e5af49ff1e479006c63f97e45b74c1f988",
+  "selection": "Seed 20261215; 2 same-line and 4 separate-line cases, sampled within sorted task IDs without using verdicts.",
+  "cases": [
+    {
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc",
+      "manifest": "case_0007/manifest.json"
+    },
+    {
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1",
+      "manifest": "case_0026/manifest.json"
+    },
+    {
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85",
+      "manifest": "case_0042/manifest.json"
+    },
+    {
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52",
+      "manifest": "case_0050/manifest.json"
+    },
+    {
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6",
+      "manifest": "case_0051/manifest.json"
+    },
+    {
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+      "manifest": "case_0057/manifest.json"
+    }
+  ],
+  "trials": [
+    {
+      "trial_id": "57b9f40ff038f44c68d1",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for added_letter in count_t:\n        if count_t[added_letter] != count_s.get(added_letter, 0):\n            return added_letter\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "f030032c32eb67a8bb0d",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for value_1 in count_t:\n        if count_t[value_1] != count_s.get(value_1, 0):\n            return value_1\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "aca14d8b672f5a00707e",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for missing_letter in count_t:\n        if count_t[missing_letter] != count_s.get(missing_letter, 0):\n            return missing_letter\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "fbfb05c1c55fe7dd5907",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for added_letter in count_t:\n        if count_t[added_letter] == count_s.get(added_letter, 0):\n            return added_letter\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "822f3015e664126fda37",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for value_1 in count_t:\n        if count_t[value_1] == count_s.get(value_1, 0):\n            return value_1\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "a262201a6e606ab641ff",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for missing_letter in count_t:\n        if count_t[missing_letter] == count_s.get(missing_letter, 0):\n            return missing_letter\n",
+      "task_id": 21,
+      "case_sha256": "988a52469c8055e049eb43df29614e6389d9602f0426f5ecd330aa8d8279edcc"
+    },
+    {
+      "trial_id": "7fd213a62775187540b6",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_two = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_two] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_two] * 2:\n            index_for_multiples_of_two += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "3e5a58c71445abdf2bdf",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    value_1 = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[value_1] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[value_1] * 2:\n            value_1 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "8334838b0eff31e8c66e",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_three = i3 = i5 = 0\n    \n    while len(ugly_numbers) < n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_three] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_three] * 2:\n            index_for_multiples_of_three += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "a74d2f435b73a3d69fc1",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_two = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_two] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_two] * 2:\n            index_for_multiples_of_two += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "6b397ee7109180f17202",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    value_1 = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[value_1] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[value_1] * 2:\n            value_1 += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "5ffc94ca5d551c6a8f4f",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "import math\n\ndef find_nth_ugly_number(n: int) -> int:\n    \"\"\"\n    Find and return the nth ugly number.\n\n    Args:\n        n: The index of the ugly number to find.\n\n    Returns:\n        The nth ugly number.\n\n    Example:\n        >>> find_nth_ugly_number(10)\n        12\n    \"\"\"\n    if n <= 0:\n        return 0\n    \n    ugly_numbers = [1]\n    index_for_multiples_of_three = i3 = i5 = 0\n    \n    while len(ugly_numbers) <= n:\n        next_ugly = min(ugly_numbers[index_for_multiples_of_three] * 2, ugly_numbers[i3] * 3, ugly_numbers[i5] * 5)\n        ugly_numbers.append(next_ugly)\n        \n        if next_ugly == ugly_numbers[index_for_multiples_of_three] * 2:\n            index_for_multiples_of_three += 1\n        if next_ugly == ugly_numbers[i3] * 3:\n            i3 += 1\n        if next_ugly == ugly_numbers[i5] * 5:\n            i5 += 1\n    \n    return ugly_numbers[-1]\n",
+      "task_id": 104,
+      "case_sha256": "a8a70909b28bcd70a57897208aec113e13008f6b35aa4d37c498721e442c48a1"
+    },
+    {
+      "trial_id": "fdd99cdc9c68bb4ad7b6",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_clockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_clockwise\n    return min(distance_traveled_clockwise, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "5126c7f2ef95ff627ed4",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    value_1 = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - value_1\n    return min(value_1, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "ae7ed07201d85d71e611",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_counterclockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_counterclockwise\n    return min(distance_traveled_counterclockwise, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "ea006aab8a0fae2b459c",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_clockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_clockwise\n    return max(distance_traveled_clockwise, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "a575ccc38f59c8e5099d",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    value_1 = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - value_1\n    return max(value_1, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "4b33cefca4beccf2ce31",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef shortest_distance_in_bus_route(distance: List[int], start: int, destination: int) -> int:\n    n = len(distance)\n    distance_traveled_counterclockwise = sum(distance[min(start, destination):max(start, destination)])\n    counterclockwise_distance = sum(distance) - distance_traveled_counterclockwise\n    return max(distance_traveled_counterclockwise, counterclockwise_distance)\n",
+      "task_id": 168,
+      "case_sha256": "aff536aade01ff435e6212d110268f1cc50d827d0e9184b14cc2072bbdcdaa85"
+    },
+    {
+      "trial_id": "37651c20dc3b88a9647d",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_correct_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_correct_options.append(chr(64 + i))\n                        break\n    return list_of_correct_options\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "0015a91b1325c96fa281",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n    return value_1\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "d84fcc5d1c5bca91f97e",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_incorrect_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] == question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_incorrect_options.append(chr(64 + i))\n                        break\n    return list_of_incorrect_options\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "60d75baa8914a0e6479d",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_correct_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] != question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_correct_options.append(chr(64 + i))\n                        break\n    return list_of_correct_options\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "f4d3af00403e6a7e8e05",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    value_1 = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] != question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        value_1.append(chr(64 + i))\n                        break\n    return value_1\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "36389578b9fe281ece9b",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List, Tuple\n\ndef find_test_answers(exam_data: List[Tuple[str, str]], student_answers: List[List[str]]) -> List[str]:\n    list_of_incorrect_options = []\n    for question, correct_answer in exam_data:\n        for student_answer in student_answers:\n            if student_answer[0] != question:\n                for i in range(1, 5):\n                    if student_answer[i] == correct_answer:\n                        list_of_incorrect_options.append(chr(64 + i))\n                        break\n    return list_of_incorrect_options\n",
+      "task_id": 199,
+      "case_sha256": "20e2a922c1bf4a0e519fa971ed4ee71dcb200699e0c2801357a75ef0f15b3e52"
+    },
+    {
+      "trial_id": "34b73580ec2ec774acec",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "65e3acdbafb3001eff14",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "999d331f8213bea89f2b",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 == 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "e26bb97bf2d3a6d625bc",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_A_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_A_preference), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "4371d79e7b4907989c73",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    value_1 = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(value_1), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "4ac7a13a1a3b300d9ae2",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "def check_integer_preferences(x: int) -> list[int]:\n    even = x % 2 != 0\n    in_range = 5 <= x <= 12\n    individual_D_preference = even and in_range\n    B = even or in_range\n    C = (even and in_range) ^ (even or in_range)\n    D = not (even or in_range)\n    return [int(individual_D_preference), int(B), int(C), int(D)]\n",
+      "task_id": 200,
+      "case_sha256": "beae350983bc87ca60e1b785b418796f7adf3cb5d0dcfe8dbdfe92bbbfc13fd6"
+    },
+    {
+      "trial_id": "31bb5c51072807d856eb",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    },
+    {
+      "trial_id": "00dc2a0cc27f14ee9f40",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    value_1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if value_1 == diff2:\n        return numbers[0] - value_1\n    \n    if value_1 < diff2:\n        return numbers[0] - value_1\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    },
+    {
+      "trial_id": "54e98201280c309981e5",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    },
+    {
+      "trial_id": "c780df8688f3bf16a927",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    },
+    {
+      "trial_id": "352b1a1c850c951fbfd8",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    value_1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if value_1 == diff2:\n        return numbers[0] - value_1\n    \n    if value_1 < diff2:\n        return numbers[0] - value_1\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    },
+    {
+      "trial_id": "75ac8a2f8cd91c193df7",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n",
+      "task_id": 211,
+      "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8"
+    }
+  ]
+}

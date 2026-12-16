@@ -1,0 +1,25 @@
+{
+  "trial_id": "b3957ae4e298920f737f",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = max(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference\n",
+  "task_id": 214,
+  "case_sha256": "bbf1eb55428f6827a869fae55b45ddb071ae289a326e6372e18fb7a3ca0ff129",
+  "raw_status": "parsed",
+  "response_sha256": "a04c3c3f90407d16058d785fdb3b495c0f6c318c046ba160085ec83e75cdfbc1",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation uses `max` instead of `min`, so it returns the largest difference among ingredient combinations rather than the minimum. It also returns infinity for an empty input, where no valid combination exists.",
+    "replacement": "from typing import List, Tuple\nfrom itertools import combinations\n\ndef minimum_taste_difference(ingredients: List[Tuple[int, int]]) -> int:\n    smallest_taste_difference = float('inf')\n    for r in range(1, len(ingredients) + 1):\n        for combo in combinations(ingredients, r):\n            sourness = 1\n            bitterness = 0\n            for s, b in combo:\n                sourness *= s\n                bitterness += b\n            smallest_taste_difference = min(smallest_taste_difference, abs(sourness - bitterness))\n    return smallest_taste_difference"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.177,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

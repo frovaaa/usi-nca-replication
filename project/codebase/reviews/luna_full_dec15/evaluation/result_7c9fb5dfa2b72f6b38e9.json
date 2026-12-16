@@ -1,0 +1,25 @@
+{
+  "trial_id": "7c9fb5dfa2b72f6b38e9",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    value_1 = Counter()\n    for i in range(len(nums) - 1):\n        if nums[i] == key:\n            value_1[nums[i + 1]] += 1\n    return value_1.most_common(1)[0][0] if value_1 else None\n",
+  "task_id": 209,
+  "case_sha256": "613b01eeb245f701c055d3b1657f3e4a103ebad236f76fe14c5648ab53d8496d",
+  "raw_status": "parsed",
+  "response_sha256": "a610514fb17cb8da8d10deeb89a6b8bc29cdf85ddb58c9429f2afa13950c58de",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation returns None when no key has a following element, but the specification requires an integer result and does not define None as a valid outcome. For example, an empty list or a list containing only the key triggers this case.",
+    "replacement": "from typing import List\nfrom collections import Counter\n\ndef most_frequent_target_after_key(nums: List[int], key: int) -> int:\n    counts = Counter(\n        nums[i + 1]\n        for i in range(len(nums) - 1)\n        if nums[i] == key\n    )\n    return counts.most_common(1)[0][0]"
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.128,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

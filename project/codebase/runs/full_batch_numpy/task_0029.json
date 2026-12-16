@@ -1,0 +1,29 @@
+{
+  "task_id": 29,
+  "original_mceval_id": "Common Lisp/3",
+  "prompt": "from typing import List\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"16 Aug 1980\") == [16, 8, 1980]\n    assert candidate(\"1 Jan 2023\") == [1, 1, 2023]\n    assert candidate(\"25 Dec 1999\") == [25, 12, 1999]\n    assert candidate(\"31 Oct 2025\") == [31, 10, 2025]\n    assert candidate(\"20 Feb 2010\") == [20, 2, 2010]\n\ndef test_check():\n    check(parse_date)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:22:52.534243+00:00",
+  "raw_response": "```python\nfrom typing import List\nfrom datetime import datetime\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"\n    date_obj = datetime.strptime(date_str, '%d %b %Y')\n    return [date_obj.day, date_obj.month, date_obj.year]\n```",
+  "input_tokens": 122,
+  "output_tokens": 116,
+  "peak_allocated_gpu_mib": 29249.0546875,
+  "peak_reserved_gpu_mib": 29436.0,
+  "generation_seconds": 3.966,
+  "code": "from typing import List\nfrom datetime import datetime\n\ndef parse_date(date_str: str) -> List[int]:\n    \"\"\"Parse a date string in the format 'DD MMM YYYY' and return a list [day, month, year].\n\n    Example:\n    >>> parse_date(\"16 Aug 1980\")\n    [16, 8, 1980]\n    \"\"\"\n    date_obj = datetime.strptime(date_str, '%d %b %Y')\n    return [date_obj.day, date_obj.month, date_obj.year]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.185,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

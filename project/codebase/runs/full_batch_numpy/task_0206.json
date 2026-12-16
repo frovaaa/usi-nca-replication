@@ -1,0 +1,29 @@
+{
+  "task_id": 206,
+  "original_mceval_id": "Shell/24",
+  "prompt": "def calculate_sine(a: int, b: int, c: int) -> str:\n    \"\"\"\n    This function calculates the sine of the smaller acute angle in a Pythagorean triplet (a, b, c).\n    It outputs the sine value in reduced fraction format.\n    The Pythagorean triplet is provided as three positive integers, which represent the sides of a right-angled triangle.\n    The function assumes that the input numbers form a valid Pythagorean triplet.\n    \n    Example Usage:\n    >>> calculate_sine(3, 5, 4)\n    '3/5'\n    >>> calculate_sine(5, 12, 13)\n    '5/13'\n    >>> calculate_sine(8, 15, 17)\n    '8/17'\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(3, 5, 4) == \"3/5\"\n    assert candidate(5, 12, 13) == \"5/13\"\n    assert candidate(8, 15, 17) == \"8/17\"\n    assert candidate(7, 24, 25) == \"7/25\"\n    assert candidate(9, 40, 41) == \"9/41\"\n\ndef test_check():\n    check(calculate_sine)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef calculate_sine(a: int, b: int, c: int) -> str:\n    \"\"\"\n    This function calculates the sine of the smaller acute angle in a Pythagorean triplet (a, b, c).\n    It outputs the sine value in reduced fraction format.\n    The Pythagorean triplet is provided as three positive integers, which represent the sides of a right-angled triangle.\n    The function assumes that the input numbers form a valid Pythagorean triplet.\n    \n    Example Usage:\n    >>> calculate_sine(3, 5, 4)\n    '3/5'\n    >>> calculate_sine(5, 12, 13)\n    '5/13'\n    >>> calculate_sine(8, 15, 17)\n    '8/17'\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:42:34.789460+00:00",
+  "raw_response": "```python\nfrom fractions import Fraction\n\ndef calculate_sine(a: int, b: int, c: int) -> str:\n    sides = sorted([a, b, c])\n    if sides[2]**2 == sides[0]**2 + sides[1]**2:\n        return str(sides[0]) + '/' + str(sides[2])\n    else:\n        raise ValueError(\"The input numbers do not form a valid Pythagorean triplet.\")\n```",
+  "input_tokens": 216,
+  "output_tokens": 97,
+  "peak_allocated_gpu_mib": 29285.3427734375,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.521,
+  "code": "from fractions import Fraction\n\ndef calculate_sine(a: int, b: int, c: int) -> str:\n    sides = sorted([a, b, c])\n    if sides[2]**2 == sides[0]**2 + sides[1]**2:\n        return str(sides[0]) + '/' + str(sides[2])\n    else:\n        raise ValueError(\"The input numbers do not form a valid Pythagorean triplet.\")\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.185,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": 28,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nfrom typing import List\n\ndef single_number(nums: List[int]) -> int:\n    \"\"\"\n    Given an integer list nums where every element appears three times except for one, which appears only once. Find and return the element that appears only once.\n\n    :param nums: An integer list where every element appears three times except for one.\n    :return: The element that appears only once.\n\n    Examples:\n    >>> single_number([2, 2, 3, 2])\n    3\n\n    >>> single_number([0, 1, 0, 1, 0, 1, 99])\n    99\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List\n\ndef single_number(nums: List[int]) -> int:\n    ones, twos = 0, 0\n    for num in nums:\n        ones = (ones ^ num) & ~twos\n        twos = (twos ^ num) & ~ones\n    return ones\n\n"
+    }
+  ]
+}

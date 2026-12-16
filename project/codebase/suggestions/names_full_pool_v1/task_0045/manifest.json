@@ -1,0 +1,10 @@
+{
+  "task_id": 45,
+  "source_sha256": "fe82a35fcd7a45afcdf51ff667ac54b3c4d0ac1b1220552305cc68209750f960",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "e29f653fe876ddf5895dcccc7e61269d9ef5a700c021e8a87544a39574ab894b",
+  "specification": "from typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\"",
+  "code": "from typing import List, Tuple\n\ndef find_indices(nums: List[int], target: int) -> Tuple[int, int]:\n    \"\"\"\n    Find two numbers in the list `nums` that add up to the target value `target`\n    and return their indices.\n    The function iterates through the list, keeping track of each number's complement\n    (target - nums[i]) and its index. If a number exists in the dictionary, it means its complement\n    was already seen, and we found a pair that adds up to the target.\n\n    Example:\n    >>> find_indices([2, 7, 11, 15], 9)\n    (0, 1)\n    >>> find_indices([3, 2, 4], 6)\n    (1, 2)\n    \"\"\"\n    num_to_index = {}\n    for i, num in enumerate(nums):\n        complement = target - num\n        if complement in num_to_index:\n            return (num_to_index[complement], i)\n        num_to_index[num] = i\n    return (-1, -1)\n",
+  "tests": "def check(candidate):\n    assert candidate([2, 7, 11, 15], 9) == (0, 1)\n    assert candidate([3, 2, 4], 6) == (1, 2)\n    assert candidate([3, 3], 6) == (0, 1)\n\ndef test_check():\n    check(find_indices)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "67afa7686fb99286db45",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n    \n    intervals = []\n    interval_end = nums[0]\n    \n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_end == nums[i - 1]:\n                intervals.append(f\"{interval_end}\")\n            else:\n                intervals.append(f\"{interval_end}->{nums[i - 1]}\")\n            interval_end = nums[i]\n    \n    if interval_end != nums[-1]:\n        intervals.append(f\"{interval_end}\")\n    else:\n        intervals.append(f\"{interval_end}->{nums[-1]}\")\n    \n    return intervals\n",
+  "task_id": 225,
+  "case_sha256": "e4fd72f7d7951feb82825dedbf049051e76fa18c71b71c9927abdf44b3cc64b8",
+  "raw_status": "parsed",
+  "response_sha256": "a4647c66962925deea5facba12c5df0b9e278b92335cb3cf4c0adfbda7868e39",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation does not correctly handle the case where the last interval is a single number. It appends the interval_end twice in this case.",
+    "replacement": "from typing import List\n\ndef find_intervals(nums: List[int]) -> List[str]:\n    if not nums:\n        return []\n\n    intervals = []\n    interval_start = nums[0]\n    interval_end = nums[0]\n\n    for i in range(1, len(nums)):\n        if nums[i] != nums[i - 1] + 1:\n            if interval_start == interval_end:\n                intervals.append(f\"{interval_start}\")\n            else:\n                intervals.append(f\"{interval_start}->{interval_end}\")\n            interval_start = nums[i]\n            interval_end = nums[i]\n        else:\n            interval_end = nums[i]\n\n    if interval_start == interval_end:\n        intervals.append(f\"{interval_start}\")\n    else:\n        intervals.append(f\"{interval_start}->{interval_end}\")\n\n    return intervals"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.174,
+    "stdout": "FindIntervals function passed all tests\n\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

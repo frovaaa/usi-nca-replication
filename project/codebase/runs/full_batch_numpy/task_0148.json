@@ -1,0 +1,31 @@
+{
+  "task_id": 148,
+  "original_mceval_id": "PowerShell/32",
+  "prompt": "from typing import List\n\ndef calculate_water_collection_time(n: int, m: int, water_amounts: List[int]) -> int:\n    \"\"\"\n    Calculates the total time taken for all students to collect water from a set number of taps.\n\n    Parameters:\n    n (int): The number of students.\n    m (int): The number of taps.\n    water_amounts (List[int]): A list representing the amount of water each student needs to collect.\n\n    Returns:\n    int: The total time taken for all students to collect their water.\n\n    Example:\n    >>> calculate_water_collection_time(4, 2, [3, 3, 4, 4])\n    7\n    (Explanation: In the first 2 seconds, two students start collecting water. After 3 seconds, the first two students finish and the next two start. Total time = 3 + 4 = 7 seconds)\n\n    >>> calculate_water_collection_time(3, 1, [2, 3, 4])\n    9\n    (Explanation: Only one tap is available, so students collect water one after another. Total time = 2 + 3 + 4 = 9 seconds)\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(4, 2, [3, 3, 4, 4]) == 7, \"Test case 1 failed\"\n    assert candidate(3, 1, [2, 3, 4]) == 9, \"Test case 2 failed\"\n    assert candidate(6, 3, [1, 2, 2, 3, 1, 4]) == 6, \"Test case 3 failed\"\n    assert candidate(2, 2, [5, 6]) == 6, \"Test case 4 failed\"\n    assert candidate(5, 3, [1, 1, 1, 1, 1]) == 2, \"Test case 5 failed\"\n\ndef test_check():\n    check(calculate_water_collection_time)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef calculate_water_collection_time(n: int, m: int, water_amounts: List[int]) -> int:\n    \"\"\"\n    Calculates the total time taken for all students to collect water from a set number of taps.\n\n    Parameters:\n    n (int): The number of students.\n    m (int): The number of taps.\n    water_amounts (List[int]): A list representing the amount of water each student needs to collect.\n\n    Returns:\n    int: The total time taken for all students to collect their water.\n\n    Example:\n    >>> calculate_water_collection_time(4, 2, [3, 3, 4, 4])\n    7\n    (Explanation: In the first 2 seconds, two students start collecting water. After 3 seconds, the first two students finish and the next two start. Total time = 3 + 4 = 7 seconds)\n\n    >>> calculate_water_collection_time(3, 1, [2, 3, 4])\n    9\n    (Explanation: Only one tap is available, so students collect water one after another. Total time = 2 + 3 + 4 = 9 seconds)\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:35:49.857810+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef calculate_water_collection_time(n: int, m: int, water_amounts: List[int]) -> int:\n    water_amounts.sort()\n    total_time = 0\n    current_time = 0\n    students = 0\n\n    while students < n:\n        if students < m:\n            current_time += water_amounts[students]\n            students += 1\n        else:\n            total_time += current_time\n            current_time = water_amounts[students]\n            students += 1\n\n    total_time += current_time\n    return total_time\n```",
+  "input_tokens": 296,
+  "output_tokens": 125,
+  "peak_allocated_gpu_mib": 29316.61083984375,
+  "peak_reserved_gpu_mib": 29530.0,
+  "generation_seconds": 4.588,
+  "code": "from typing import List\n\ndef calculate_water_collection_time(n: int, m: int, water_amounts: List[int]) -> int:\n    water_amounts.sort()\n    total_time = 0\n    current_time = 0\n    students = 0\n\n    while students < n:\n        if students < m:\n            current_time += water_amounts[students]\n            students += 1\n        else:\n            total_time += current_time\n            current_time = water_amounts[students]\n            students += 1\n\n    total_time += current_time\n    return total_time\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test case 1 failed\n",
+    "seconds": 0.125,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test case 1 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

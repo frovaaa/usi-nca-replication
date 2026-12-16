@@ -1,0 +1,10 @@
+{
+  "task_id": 20,
+  "source_sha256": "a5b1985ba4803a81f8f2c1d4f709cde62ca45f704a96a623391842d39f2a183a",
+  "prompt_sha256": "4960dee4c8237faef31b5a94cce81ecf1fb992db449b578aa5f61c3394a40e8e",
+  "request_sha256": "26f6e33b190031fdb49c54792369278659acc102bba675ed902131054d9fb6c0",
+  "specification": "def maximum_swap(num: int) -> int:\n    \"\"\"\n    Given a non-negative integer, you can swap at most one digit. Return the maximum value you can get.\n\n    :param num: A non-negative integer.\n    :return: The maximum value after at most one digit swap.\n\n    Examples:\n    >>> maximum_swap(2736) # Swap the digit 2 and the digit 7.\n    7236\n    >>> maximum_swap(9973) # No swap is needed.\n    9973\n    \n    Note:\n    The given number is in the range [0, 10^8].\n    \"\"\"",
+  "code": "def maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    max_idx = [-1] * 10\n    for i, d in enumerate(digits):\n        max_idx[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if max_idx[j] > i:\n                digits[i], digits[max_idx[j]] = digits[max_idx[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n",
+  "tests": "def check(candidate):\n    assert candidate(2736) == 7236, 'Test Case 1 Failed'\n    assert candidate(9973) == 9973, 'Test Case 2 Failed'\n    assert candidate(1234) == 4231, 'Test Case 3 Failed'\n\ndef test_check():\n    check(maximum_swap)\n\ntest_check()\n",
+  "status": "awaiting_suggestion_and_human_review"
+}

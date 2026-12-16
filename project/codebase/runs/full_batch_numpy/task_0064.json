@@ -1,0 +1,31 @@
+{
+  "task_id": 64,
+  "original_mceval_id": "F#/6",
+  "prompt": "from typing import List\n\ndef find_lucky_numbers(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Finds all lucky numbers in an m x n matrix. A lucky number is the smallest in its row and the largest in its column.\n    >>> find_lucky_numbers([[3, 7, 8], [9, 11, 13], [15, 16, 17]])\n    [15]\n    >>> find_lucky_numbers([[1, 10, 4, 2], [9, 3, 8, 7], [15, 16, 17, 12]])\n    [12]\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([[3, 7, 8], [9, 11, 13], [15, 16, 17]]) == [15], \"Test Case 1 failed\"\n    assert candidate([[1, 10, 4, 2], [9, 3, 8, 7], [15, 16, 17, 12]]) == [12], \"Test Case 2 failed\"\n    assert candidate([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [7], \"Test Case 3 failed\"\n    assert candidate([[7, 8], [1, 6]]) == [7], \"Test Case 4 failed\"\n    assert candidate([[11, 17, 4, 3], [9, 5, 8, 7], [15, 2, 16, 12]]) == [], \"Test Case 5 failed\"\n\ndef test_check():\n    check(find_lucky_numbers)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef find_lucky_numbers(matrix: List[List[int]]) -> List[int]:\n    \"\"\"\n    Finds all lucky numbers in an m x n matrix. A lucky number is the smallest in its row and the largest in its column.\n    >>> find_lucky_numbers([[3, 7, 8], [9, 11, 13], [15, 16, 17]])\n    [15]\n    >>> find_lucky_numbers([[1, 10, 4, 2], [9, 3, 8, 7], [15, 16, 17, 12]])\n    [12]\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:26:51.220708+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef find_lucky_numbers(matrix: List[List[int]]) -> List[int]:\n    lucky_numbers = []\n    for row in matrix:\n        min_row = min(row)\n        for col in range(len(matrix[0])):\n            if matrix[row.index(min_row)][col] == min_row and all(matrix[i][col] <= min_row for i in range(len(matrix))):\n                lucky_numbers.append(min_row)\n                break\n    return lucky_numbers\n```",
+  "input_tokens": 194,
+  "output_tokens": 98,
+  "peak_allocated_gpu_mib": 29276.337890625,
+  "peak_reserved_gpu_mib": 29474.0,
+  "generation_seconds": 3.545,
+  "code": "from typing import List\n\ndef find_lucky_numbers(matrix: List[List[int]]) -> List[int]:\n    lucky_numbers = []\n    for row in matrix:\n        min_row = min(row)\n        for col in range(len(matrix[0])):\n            if matrix[row.index(min_row)][col] == min_row and all(matrix[i][col] <= min_row for i in range(len(matrix))):\n                lucky_numbers.append(min_row)\n                break\n    return lucky_numbers\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 11, in <module>\n  File \"supplied_tests.py\", line 9, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError: Test Case 1 failed\n",
+    "seconds": 0.13,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 11, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError: Test Case 1 failed\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

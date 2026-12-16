@@ -1,0 +1,29 @@
+{
+  "task_id": 46,
+  "original_mceval_id": "Elixir/18",
+  "prompt": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    \"\"\"\n    Determines whether the fish will be in danger given the distance to the detector (s)\n    and the range of the detector (x). The fish swims at 7 meters in the first second\n    and then at 98% of the previous second's speed subsequently.\n    Returns 'y' if the fish will be in danger, 'n' otherwise.\n\n    Examples:\n    >>> will_fish_be_in_danger(50, 5)\n    'n'\n    >>> will_fish_be_in_danger(13, 2)\n    'n'\n    \"\"\"",
+  "tests": "def check(candidate):\n    # fish escapes the danger zone\n    assert candidate(14, 1) == 'n'\n    assert candidate(20, 1.5) == 'n'\n\n    # fish does not escape the danger zone\n    assert candidate(13, 2) == 'y'\n\n    # edge cases\n    assert candidate(15, 0.5) == 'n'\n    assert candidate(50, 5) == 'n'\n\ndef test_check():\n    check(will_fish_be_in_danger)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef will_fish_be_in_danger(s: float, x: float) -> str:\n    \"\"\"\n    Determines whether the fish will be in danger given the distance to the detector (s)\n    and the range of the detector (x). The fish swims at 7 meters in the first second\n    and then at 98% of the previous second's speed subsequently.\n    Returns 'y' if the fish will be in danger, 'n' otherwise.\n\n    Examples:\n    >>> will_fish_be_in_danger(50, 5)\n    'n'\n    >>> will_fish_be_in_danger(13, 2)\n    'n'\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:24:58.960807+00:00",
+  "raw_response": "```python\ndef will_fish_be_in_danger(s: float, x: float) -> str:\n    speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 1\n        if time == 1:\n            distance += speed\n        else:\n            speed *= 0.98\n            distance += speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n```",
+  "input_tokens": 187,
+  "output_tokens": 106,
+  "peak_allocated_gpu_mib": 29275.302734375,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 3.743,
+  "code": "def will_fish_be_in_danger(s: float, x: float) -> str:\n    speed = 7.0\n    distance = 0.0\n    time = 0.0\n\n    while distance < s:\n        time += 1\n        if time == 1:\n            distance += speed\n        else:\n            speed *= 0.98\n            distance += speed\n\n    return 'y' if distance >= s and time <= x else 'n'\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.182,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

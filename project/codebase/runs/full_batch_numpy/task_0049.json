@@ -1,0 +1,31 @@
+{
+  "task_id": 49,
+  "original_mceval_id": "Elixir/29",
+  "prompt": "from typing import List, Tuple\n\ndef analyze_bombings(\n    bomb_coords: List[Tuple[int, int, int, int]],\n    target_coords: List[Tuple[int, int]]\n) -> List[Tuple[bool, int, int]]:\n    \"\"\"\n    Analyzes a set of bombing coordinates and checks if target points have been hit.\n    The function takes a list of bombing coordinates, each represented by a tuple of\n    four integers (left upper and right lower corner of the bombed area), and a list\n    of target coordinates, each represented by a tuple of two integers (point coordinates).\n    It returns a list of tuples, each containing a boolean (hit or not), the number of times\n    hit, and the round number of the last hit (if applicable).\n\n    Examples:\n    >>> analyze_bombings([(1, 1, 5, 5), (5, 5, 10, 10)], [(3, 2), (5, 5), (7, 1)])\n    [(True, 1, 1), (True, 2, 2), (False, 0, 0)]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\n        [(1, 1, 5, 5), (5, 5, 10, 10)], [(3, 2), (5, 5), (7, 1)]\n    ) == [(True, 1, 1), (True, 2, 2), (False, 0, 0)]\n    assert candidate(\n        [(2, 2, 4, 4)], [(1, 1), (3, 3)]\n    ) == [(False, 0, 0), (True, 1, 1)]\n\ndef test_check():\n    check(analyze_bombings)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef analyze_bombings(\n    bomb_coords: List[Tuple[int, int, int, int]],\n    target_coords: List[Tuple[int, int]]\n) -> List[Tuple[bool, int, int]]:\n    \"\"\"\n    Analyzes a set of bombing coordinates and checks if target points have been hit.\n    The function takes a list of bombing coordinates, each represented by a tuple of\n    four integers (left upper and right lower corner of the bombed area), and a list\n    of target coordinates, each represented by a tuple of two integers (point coordinates).\n    It returns a list of tuples, each containing a boolean (hit or not), the number of times\n    hit, and the round number of the last hit (if applicable).\n\n    Examples:\n    >>> analyze_bombings([(1, 1, 5, 5), (5, 5, 10, 10)], [(3, 2), (5, 5), (7, 1)])\n    [(True, 1, 1), (True, 2, 2), (False, 0, 0)]\n    \"\"\""
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:25:19.736186+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef analyze_bombings(\n    bomb_coords: List[Tuple[int, int, int, int]],\n    target_coords: List[Tuple[int, int]]\n) -> List[Tuple[bool, int, int]]:\n    results = []\n    hit_count = [0] * len(target_coords)\n    last_hit_round = [0] * len(target_coords)\n\n    for round_num, (x1, y1, x2, y2) in enumerate(bomb_coords, start=1):\n        for i, (tx, ty) in enumerate(target_coords):\n            if x1 <= tx <= x2 and y1 <= ty <= y2:\n                results.append((True, hit_count[i] + 1, round_num))\n                hit_count[i] += 1\n                last_hit_round[i] = round_num\n            else:\n                if results and results[-1][0] and results[-1][1] == hit_count[i]:\n                    results[-1] = (True, hit_count[i], last_hit_round[i])\n                else:\n                    results.append((False, hit_count[i], 0))\n\n    return results\n```",
+  "input_tokens": 290,
+  "output_tokens": 244,
+  "peak_allocated_gpu_mib": 29312.478515625,
+  "peak_reserved_gpu_mib": 29534.0,
+  "generation_seconds": 8.589,
+  "code": "from typing import List, Tuple\n\ndef analyze_bombings(\n    bomb_coords: List[Tuple[int, int, int, int]],\n    target_coords: List[Tuple[int, int]]\n) -> List[Tuple[bool, int, int]]:\n    results = []\n    hit_count = [0] * len(target_coords)\n    last_hit_round = [0] * len(target_coords)\n\n    for round_num, (x1, y1, x2, y2) in enumerate(bomb_coords, start=1):\n        for i, (tx, ty) in enumerate(target_coords):\n            if x1 <= tx <= x2 and y1 <= ty <= y2:\n                results.append((True, hit_count[i] + 1, round_num))\n                hit_count[i] += 1\n                last_hit_round[i] = round_num\n            else:\n                if results and results[-1][0] and results[-1][1] == hit_count[i]:\n                    results[-1] = (True, hit_count[i], last_hit_round[i])\n                else:\n                    results.append((False, hit_count[i], 0))\n\n    return results\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 12, in <module>\n  File \"supplied_tests.py\", line 10, in test_check\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.132,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 12, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

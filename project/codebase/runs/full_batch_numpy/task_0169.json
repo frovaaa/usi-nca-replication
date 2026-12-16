@@ -1,0 +1,29 @@
+{
+  "task_id": 169,
+  "original_mceval_id": "Racket/12",
+  "prompt": "import re\nfrom typing import List\n\ndef extract_numbers_from_string(s: str) -> List[int]:\n    \"\"\"Given a string, this function extracts all the numbers from the string and returns them as a list.\n    It considers consecutive digits as a single number.\n\n    Examples:\n    >>> extract_numbers_from_string(\"abc123def456\")\n    [123, 456]\n    >>> extract_numbers_from_string(\"123abc45def\")\n    [123, 45]\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"abc123def456\") == [123, 456]\n    assert candidate(\"123abc45def\") == [123, 45]\n    assert candidate(\"no numbers\") == []\n    assert candidate(\"100 300\") == [100, 300]\n    assert candidate(\"abc123xyz\") == [123]\n\ndef test_check():\n    check(extract_numbers_from_string)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nimport re\nfrom typing import List\n\ndef extract_numbers_from_string(s: str) -> List[int]:\n    \"\"\"Given a string, this function extracts all the numbers from the string and returns them as a list.\n    It considers consecutive digits as a single number.\n\n    Examples:\n    >>> extract_numbers_from_string(\"abc123def456\")\n    [123, 456]\n    >>> extract_numbers_from_string(\"123abc45def\")\n    [123, 45]\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:38:21.800241+00:00",
+  "raw_response": "```python\nimport re\nfrom typing import List\n\ndef extract_numbers_from_string(s: str) -> List[int]:\n    \"\"\"Given a string, this function extracts all the numbers from the string and returns them as a list.\n    It considers consecutive digits as a single number.\n\n    Examples:\n    >>> extract_numbers_from_string(\"abc123def456\")\n    [123, 456]\n    >>> extract_numbers_from_string(\"123abc45def\")\n    [123, 45]\n    \"\"\"\n    return [int(num) for num in re.findall(r'\\d+', s)]\n```",
+  "input_tokens": 157,
+  "output_tokens": 132,
+  "peak_allocated_gpu_mib": 29263.30029296875,
+  "peak_reserved_gpu_mib": 29450.0,
+  "generation_seconds": 4.616,
+  "code": "import re\nfrom typing import List\n\ndef extract_numbers_from_string(s: str) -> List[int]:\n    \"\"\"Given a string, this function extracts all the numbers from the string and returns them as a list.\n    It considers consecutive digits as a single number.\n\n    Examples:\n    >>> extract_numbers_from_string(\"abc123def456\")\n    [123, 456]\n    >>> extract_numbers_from_string(\"123abc45def\")\n    [123, 45]\n    \"\"\"\n    return [int(num) for num in re.findall(r'\\d+', s)]\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.129,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

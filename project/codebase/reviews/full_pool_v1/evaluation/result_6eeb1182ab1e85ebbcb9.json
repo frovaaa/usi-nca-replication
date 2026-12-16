@@ -1,0 +1,20 @@
+{
+  "trial_id": "6eeb1182ab1e85ebbcb9",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "def my_atoi(s: str) -> int:\n    s = s.strip()\n    if not s:\n        return 0\n    \n    sign = 1\n    if s[0] == '-':\n        sign = -1\n        s = s[1:]\n    elif s[0] == '+':\n        s = s[1:]\n    \n    value_1 = 0\n    for char in s:\n        if not char.isdigit():\n            break\n        value_1 = value_1 * 10 + int(char)\n    \n    value_1 = sign * value_1\n    value_1 = max(-2**31, min(value_1, 2**31 - 1))\n    \n    return value_1\n",
+  "task_id": 143,
+  "case_sha256": "2b6a3e0167235100e706756c59e8ebc3f1d039edebbd8be00ce82629ce8f364f",
+  "raw_status": "parsed",
+  "response_sha256": "f5908589f1925e0691b47782c206acf9d7ffa7f23d448b092f9b81467a2e430e",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation is functionally correct according to the specification.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

@@ -1,0 +1,25 @@
+{
+  "trial_id": "f30ab46177130a90d429",
+  "state": "buggy",
+  "naming": "misleading",
+  "code": "from typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        77.78\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        0.0\n    \"\"\"\n    # Convert lists to numpy arrays for efficient computation\n    img1 = np.array(image1)\n    img2 = np.array(image2)\n    \n    # Calculate the number of matching pixels\n    different_pixel_count = np.sum(img1 != img2)\n    \n    # Calculate the total number of pixels\n    total_pixels = img1.size\n    \n    # Calculate the similarity percentage\n    similarity_percentage = (different_pixel_count / total_pixels) * 100\n    \n    return similarity_percentage\n",
+  "task_id": 109,
+  "case_sha256": "7f5636202ede679407e9a3a1ec2f2443f6c76757179c582d997652c8522d61e4",
+  "raw_status": "parsed",
+  "response_sha256": "69465d2ff586b649584423d812266ac9c288333f9e84d45e41e234c6151756a4",
+  "parsed": {
+    "has_bug": true,
+    "explanation": "The implementation calculates the percentage of different pixels instead of matching pixels. The specification requires the percentage of matching pixels.",
+    "replacement": "from typing import List\nimport numpy as np\n\ndef calculate_image_similarity(image1: List[List[int]], image2: List[List[int]]) -> float:\n    \"\"\"\n    Calculate the similarity percentage between two binary images represented as arrays of 0s and 1s.\n    The similarity is determined by the percentage of matching pixel values at corresponding positions in both images.\n\n    Args:\n        image1: A matrix of integers (0 or 1) representing the first binary image.\n        image2: A matrix of integers (0 or 1) representing the second binary image.\n\n    Returns:\n        A float representing the similarity percentage between the two images.\n\n    Examples:\n        >>> calculate_image_similarity(np.array([[1, 0, 1], [0, 1, 0], [1, 0, 1]]), np.array([[1, 1, 0], [0, 1, 0], [1, 0, 1]]))\n        22.22\n        >>> calculate_image_similarity(np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]]))\n        100.0\n    \"\"\"\n    # Convert lists to numpy arrays for efficient computation\n    img1 = np.array(image1)\n    img2 = np.array(image2)\n\n    # Calculate the number of matching pixels\n    matching_pixel_count = np.sum(img1 == img2)\n\n    # Calculate the total number of pixels\n    total_pixels = img1.size\n\n    # Calculate the similarity percentage\n    similarity_percentage = (matching_pixel_count / total_pixels) * 100\n\n    return similarity_percentage"
+  },
+  "inconsistent": false,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": {
+    "status": "passed",
+    "seconds": 0.337,
+    "stdout": "\nRESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "analysis_status": "complete"
+}

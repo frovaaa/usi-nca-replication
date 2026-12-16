@@ -1,0 +1,9 @@
+{
+  "task_id": 20,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef maximum_swap(num: int) -> int:\n    \"\"\"\n    Given a non-negative integer, you can swap at most one digit. Return the maximum value you can get.\n\n    :param num: A non-negative integer.\n    :return: The maximum value after at most one digit swap.\n\n    Examples:\n    >>> maximum_swap(2736) # Swap the digit 2 and the digit 7.\n    7236\n    >>> maximum_swap(9973) # No swap is needed.\n    9973\n    \n    Note:\n    The given number is in the range [0, 10^8].\n    \"\"\"\n\nIMPLEMENTATION:\ndef maximum_swap(num: int) -> int:\n    digits = list(str(num))\n    max_idx = [-1] * 10\n    for i, d in enumerate(digits):\n        max_idx[int(d)] = i\n    \n    for i, d in enumerate(digits):\n        for j in range(9, int(d), -1):\n            if max_idx[j] > i:\n                digits[i], digits[max_idx[j]] = digits[max_idx[j]], digits[i]\n                return int(''.join(digits))\n    \n    return num\n\n"
+    }
+  ]
+}

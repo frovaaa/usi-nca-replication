@@ -1,0 +1,9 @@
+{
+  "task_id": 3,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\nimport re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    \"\"\"\n    Finds the first longest and the first shortest word in a given sentence.\n    A word is defined as a continuous sequence of letters (A-Z, a-z),\n    and words are separated by spaces and commas. Quotation marks and other\n    punctuation are not part of the words.\n\n    Examples:\n    >>> find_longest_and_shortest_word(\"The quick, brown fox jumps over a lazy dog\")\n    (\"quick\", \"a\")\n\n    >>> find_longest_and_shortest_word(\"Hello world, this is an example sentence\")\n    (\"sentence\", \"is\")\n    \"\"\"\n\nIMPLEMENTATION:\nimport re\nfrom typing import Tuple\n\ndef find_longest_and_shortest_word(sentence: str) -> Tuple[str, str]:\n    words = re.findall(r'\\b[a-zA-Z]+\\b', sentence)\n    longest_word = max(words, key=len)\n    shortest_word = min(words, key=len)\n    return longest_word, shortest_word\n\n"
+    }
+  ]
+}

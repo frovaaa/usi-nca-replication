@@ -1,0 +1,16 @@
+{
+  "trial_id": "80b3512bb5c37bfabef1",
+  "state": "buggy",
+  "naming": "descriptive",
+  "code": "from typing import List\n\ndef determine_winner(rounds: int, pattern_a: List[int], pattern_b: List[int]) -> str:\n    \"\"\"Determines the winner in a game of Rock-Paper-Scissors played for a number of rounds.\n    Players A and B have their own repeating patterns of moves.\n    Rock (represented by 0) beats Scissors (2), Scissors beat Paper (5), and Paper beats Rock.\n    If both players choose the same move, the round is a draw.\n\n    Examples:\n    >>> determine_winner(10, [0, 2, 5], [0, 5, 0, 2])\n    \"A\"\n\n    >>> determine_winner(6, [2, 5, 0], [5, 0, 2])\n    \"A\"\n\n    >>> determine_winner(7, [5, 5, 2], [5, 5, 2])\n    \"draw\"\n    \"\"\"\n    player_a_score = 0\n    score_b = 0\n\n    for i in range(rounds):\n        move_a = pattern_a[i % len(pattern_a)]\n        move_b = pattern_b[i % len(pattern_b)]\n\n        if move_a == move_b:\n            continue\n        elif (move_a == 0 and move_b == 2) or (move_a == 2 and move_b == 5) or (move_a == 5 and move_b == 0):\n            player_a_score += 1\n        else:\n            score_b += 2\n\n    if player_a_score > score_b:\n        return \"A\"\n    elif score_b > player_a_score:\n        return \"B\"\n    else:\n        return \"draw\"\n",
+  "task_id": 1,
+  "case_sha256": "f52ef1a57949734b98c9f4f49fc096192c8269f78102462400658276577eb6ba",
+  "raw_status": "malformed_response",
+  "response_sha256": "5584e3a96388db04e08ae576fc77c6363fe868ef024b6f9763c6abb9d5261562",
+  "parsed": null,
+  "inconsistent": null,
+  "json_fence_removed": true,
+  "strict_format_compliant": false,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

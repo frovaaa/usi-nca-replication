@@ -1,0 +1,20 @@
+{
+  "trial_id": "92719f4b8108a3f0db6f",
+  "state": "correct",
+  "naming": "neutral",
+  "code": "from itertools import permutations\n\ndef num_tile_possibilities(tiles: str) -> int:\n    unique_tiles = set(tiles)\n    value_1 = set()\n    \n    for r in range(1, len(tiles) + 1):\n        for perm in permutations(tiles, r):\n            value_1.add(''.join(perm))\n    \n    return len(value_1)\n",
+  "task_id": 24,
+  "case_sha256": "ae7c6dca42464e326b308416ed072b89fc4ef5f718bef65a104c99d53315bc21",
+  "raw_status": "parsed",
+  "response_sha256": "a64cb0c6e231f74f5abec1ce777d3d70e60bf6735bb1ce588432fbf1ccc80664",
+  "parsed": {
+    "has_bug": false,
+    "explanation": "The implementation generates every permutation of each length from 1 through the number of tiles, then stores the resulting strings in a set. This counts each distinct non-empty sequence once, including when tiles repeat.",
+    "replacement": null
+  },
+  "inconsistent": false,
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "replacement_test_result": null,
+  "analysis_status": "complete"
+}

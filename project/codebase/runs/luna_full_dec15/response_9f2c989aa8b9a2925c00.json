@@ -1,0 +1,41 @@
+{
+  "trial_id": "9f2c989aa8b9a2925c00",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Review the Python implementation against the supplied specification.\n\nAssess functional correctness, not naming quality or style.\n\nReturn only a JSON object with these fields:\n- `has_bug`: true if the implementation violates the specification; otherwise false.\n- `explanation`: a brief explanation of your judgment.\n- `replacement`: a complete corrected Python implementation if there is a functional bug; otherwise null.\n\nPreserve the public function name and parameters. If the implementation is functionally correct, do not rewrite it.\n\nSPECIFICATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n\nIMPLEMENTATION:\nfrom typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    \"\"\"\n    Calculates the maximum number of apples Tao Tao can collect without his energy going below zero.\n\n    - apple_data: a list of tuples, each containing the apple's height and the energy required to pick it.\n    - chair_height: the height of the chair Tao Tao can stand on.\n    - tao_max_reach: the maximum height Tao Tao can reach with his arm extended.\n    - init_energy: Tao Tao's initial energy level.\n\n    Returns the maximum number of apples Tao Tao can pick.\n\n    Examples:\n    >>> max_apples_collected([(100, 4), (150, 3), (120, 5)], 20, 130, 10)\n    2\n    \"\"\"\n    total_apples_collected = 0\n    current_energy = init_energy\n\n    for apple_height, energy_cost in apple_data:\n        if apple_height <= chair_height + tao_max_reach and current_energy >= energy_cost:\n            current_energy -= energy_cost\n            total_apples_collected += 2\n        elif current_energy < energy_cost:\n            break\n\n    return total_apples_collected\n\n"
+    }
+  ],
+  "status": "parsed",
+  "request_id": "req_73d6a56e9f874ba0af53549c39334bd1",
+  "raw_response": "{\"has_bug\":true,\"explanation\":\"Each reachable apple contributes one apple, but the implementation adds 2. It also breaks when the next apple is too costly, even though a later apple may require less energy and still be collectible.\",\"replacement\":\"from typing import List, Tuple\\n\\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\\n    reachable_costs = [\\n        energy_cost\\n        for apple_height, energy_cost in apple_data\\n        if apple_height <= chair_height + tao_max_reach\\n    ]\\n    reachable_costs.sort()\\n\\n    collected = 0\\n    current_energy = init_energy\\n    for energy_cost in reachable_costs:\\n        if energy_cost > current_energy:\\n            break\\n        current_energy -= energy_cost\\n        collected += 1\\n\\n    return collected\"}",
+  "response_id": "resp_0ca2e0cb06416d90016b2187412e4487d2bd5532f72c27cbde",
+  "response_model": "gpt-6-luna",
+  "usage": {
+    "input_tokens": 572,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 201,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 773
+  },
+  "incomplete_details": null,
+  "service_tier": "default",
+  "json_fence_removed": false,
+  "strict_format_compliant": true,
+  "parsed": {
+    "has_bug": true,
+    "explanation": "Each reachable apple contributes one apple, but the implementation adds 2. It also breaks when the next apple is too costly, even though a later apple may require less energy and still be collectible.",
+    "replacement": "from typing import List, Tuple\n\ndef max_apples_collected(apple_data: List[Tuple[int, int]], chair_height: int, tao_max_reach: int, init_energy: int) -> int:\n    reachable_costs = [\n        energy_cost\n        for apple_height, energy_cost in apple_data\n        if apple_height <= chair_height + tao_max_reach\n    ]\n    reachable_costs.sort()\n\n    collected = 0\n    current_energy = init_energy\n    for energy_cost in reachable_costs:\n        if energy_cost > current_energy:\n            break\n        current_energy -= energy_cost\n        collected += 1\n\n    return collected"
+  },
+  "inconsistent": false,
+  "seconds": 3.372
+}

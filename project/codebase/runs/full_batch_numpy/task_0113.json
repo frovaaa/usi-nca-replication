@@ -1,0 +1,31 @@
+{
+  "task_id": 113,
+  "original_mceval_id": "Julia/32",
+  "prompt": "from typing import List\n\ndef count_grass_clusters(field: List[str]) -> int:\n    \"\"\"\n    Count the number of grass clusters in a given field.\n\n    Given a field represented as an R x C grid with characters '#' representing grass and '.' representing empty spaces, calculate the number of grass clusters. A grass cluster consists of one or more adjacent grass patches sharing at least one side.\n\n    Parameters:\n    - field (list of str): A 2D array of characters representing the field.\n\n    Returns:\n    - int: The number of grass clusters in the field.\n\n    Example:\n    >>> count_grass_clusters([\"#....#\", \"..#...\", \"..#..#\", \"...##.\", \"#....#\"])\n    7\n    >>> count_grass_clusters([\".#....\", \"..#...\", \"..#..#\", \"...##.\", \".#....\"])\n    5\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate([\"#....#\", \"..#...\", \"..#..#\", \"...##.\", \"#....#\"]) == 7\n    assert candidate([\".#....\", \"..#...\", \"..#..#\", \"...##.\", \".#....\"]) == 5\n    assert candidate([\"#..#.\", \".##.#\", \"....#\", \".#.#.\"]) == 6\n    assert candidate([\"###\", \"###\", \"###\"]) == 1\n\ndef test_check():\n    check(count_grass_clusters)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef count_grass_clusters(field: List[str]) -> int:\n    \"\"\"\n    Count the number of grass clusters in a given field.\n\n    Given a field represented as an R x C grid with characters '#' representing grass and '.' representing empty spaces, calculate the number of grass clusters. A grass cluster consists of one or more adjacent grass patches sharing at least one side.\n\n    Parameters:\n    - field (list of str): A 2D array of characters representing the field.\n\n    Returns:\n    - int: The number of grass clusters in the field.\n\n    Example:\n    >>> count_grass_clusters([\"#....#\", \"..#...\", \"..#..#\", \"...##.\", \"#....#\"])\n    7\n    >>> count_grass_clusters([\".#....\", \"..#...\", \"..#..#\", \"...##.\", \".#....\"])\n    5\n    \"\"\"\n"
+    }
+  ],
+  "status": "runtime_error",
+  "timestamp_utc": "2026-11-19T22:32:06.129540+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef count_grass_clusters(field: List[str]) -> int:\n    def dfs(x, y):\n        if x < 0 or x >= len(field) or y < 0 or y >= len(field[0]) or field[x][y] == '.':\n            return\n        field[x] = field[x][:y] + '0' + field[x][y+1:]\n        dfs(x-1, y)\n        dfs(x+1, y)\n        dfs(x, y-1)\n        dfs(x, y+1)\n\n    count = 0\n    for i in range(len(field)):\n        for j in range(len(field[0])):\n            if field[i][j] == '#':\n                dfs(i, j)\n                count += 1\n    return count\n```",
+  "input_tokens": 224,
+  "output_tokens": 171,
+  "peak_allocated_gpu_mib": 29287.14501953125,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 6.02,
+  "code": "from typing import List\n\ndef count_grass_clusters(field: List[str]) -> int:\n    def dfs(x, y):\n        if x < 0 or x >= len(field) or y < 0 or y >= len(field[0]) or field[x][y] == '.':\n            return\n        field[x] = field[x][:y] + '0' + field[x][y+1:]\n        dfs(x-1, y)\n        dfs(x+1, y)\n        dfs(x, y-1)\n        dfs(x, y+1)\n\n    count = 0\n    for i in range(len(field)):\n        for j in range(len(field[0])):\n            if field[i][j] == '#':\n                dfs(i, j)\n                count += 1\n    return count\n",
+  "test_result": {
+    "status": "runtime_error",
+    "error_type": "RecursionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 10, in <module>\n  File \"supplied_tests.py\", line 8, in test_check\n  File \"supplied_tests.py\", line 2, in check\n  File \"candidate.py\", line 17, in count_grass_clusters\n  File \"candidate.py\", line 9, in dfs\n  File \"candidate.py\", line 8, in dfs\n  File \"candidate.py\", line 9, in dfs\nRecursionError: maximum recursion depth exceeded\n",
+    "seconds": 0.127,
+    "stdout": "RESULT:{\"status\": \"runtime_error\", \"error_type\": \"RecursionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 10, in <module>\\n  File \\\"supplied_tests.py\\\", line 8, in test_check\\n  File \\\"supplied_tests.py\\\", line 2, in check\\n  File \\\"candidate.py\\\", line 17, in count_grass_clusters\\n  File \\\"candidate.py\\\", line 9, in dfs\\n  File \\\"candidate.py\\\", line 8, in dfs\\n  File \\\"candidate.py\\\", line 9, in dfs\\nRecursionError: maximum recursion depth exceeded\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

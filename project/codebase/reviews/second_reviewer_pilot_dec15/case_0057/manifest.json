@@ -1,0 +1,52 @@
+{
+  "task_id": 211,
+  "case_sha256": "9bdbcb9059b731df18997b9a4965d24ea8fb4c9459320c2964e28a4597e9bae8",
+  "prompt_sha256": "3aea5e42f8f24492d0cc41158d3c683ad2df481d01d4de86b136fbfe9a9ea5cd",
+  "request_file_sha256": "9b0c37cd0464966f6256f194ea394a851f189ed67baf6d9aca881632dbc44521",
+  "order_seed": 20261120,
+  "specification": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    \"\"\"\n    Finds the missing number in a sequence that was originally an arithmetic progression.\n\n    The input is a list of three integers, representing the remaining numbers of the sequence after one number is lost. The function returns the missing number. The original sequence of four numbers was in arithmetic progression.\n\n    Examples:\n    >>> find_missing_number([3, 7, 5])\n    1 # the function returns 1 or 9, since the sequence could have been [1, 3, 5, 7] or [3, 5, 7, 9].\n    >>> find_missing_number([20, 14, 8])\n    26 # the function returns 26 or 2, since the sequence could have been [2, 8, 14, 20] or [8, 14, 20, 26].\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([3, 7, 5]) == 1 or candidate([3, 7, 5]) == 9\n    assert candidate([20, 14, 8]) == 26 or candidate([20, 14, 8]) == 2\n    assert candidate([12, 6, 18]) == 0 or candidate([12, 6, 18]) == 24\n    assert candidate([-4, 0, -8]) == -12 or candidate([-4, 0, -8]) == 4\n    assert candidate([15, 5, 10]) == 0 or candidate([15, 5, 10]) == 20\n\ndef test_check():\n    check(find_missing_number)\n\ntest_check()\n",
+  "bug_mutation": {
+    "rule": "arithmetic_operator",
+    "original": "numbers[2] - numbers[1]",
+    "replacement": "numbers[2] + numbers[1]"
+  },
+  "trials": [
+    {
+      "trial_id": "31bb5c51072807d856eb",
+      "state": "correct",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n"
+    },
+    {
+      "trial_id": "00dc2a0cc27f14ee9f40",
+      "state": "correct",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    value_1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if value_1 == diff2:\n        return numbers[0] - value_1\n    \n    if value_1 < diff2:\n        return numbers[0] - value_1\n    \n    return numbers[2] + diff2\n"
+    },
+    {
+      "trial_id": "54e98201280c309981e5",
+      "state": "correct",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] - numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n"
+    },
+    {
+      "trial_id": "c780df8688f3bf16a927",
+      "state": "buggy",
+      "naming": "descriptive",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    first_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if first_difference == diff2:\n        return numbers[0] - first_difference\n    \n    if first_difference < diff2:\n        return numbers[0] - first_difference\n    \n    return numbers[2] + diff2\n"
+    },
+    {
+      "trial_id": "352b1a1c850c951fbfd8",
+      "state": "buggy",
+      "naming": "neutral",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    value_1 = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if value_1 == diff2:\n        return numbers[0] - value_1\n    \n    if value_1 < diff2:\n        return numbers[0] - value_1\n    \n    return numbers[2] + diff2\n"
+    },
+    {
+      "trial_id": "75ac8a2f8cd91c193df7",
+      "state": "buggy",
+      "naming": "misleading",
+      "code": "from typing import List\n\ndef find_missing_number(numbers: List[int]) -> int:\n    numbers.sort()\n    second_difference = numbers[1] - numbers[0]\n    diff2 = numbers[2] + numbers[1]\n    \n    if second_difference == diff2:\n        return numbers[0] - second_difference\n    \n    if second_difference < diff2:\n        return numbers[0] - second_difference\n    \n    return numbers[2] + diff2\n"
+    }
+  ]
+}

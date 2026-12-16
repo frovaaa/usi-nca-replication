@@ -1,0 +1,31 @@
+{
+  "task_id": 69,
+  "original_mceval_id": "F#/35",
+  "prompt": "from typing import List, Tuple\n\ndef max_grouped_knapsack_value(total_weight: int, items: List[Tuple[int, int, int]]) -> int:\n    \"\"\"\n    Calculates the maximum total value of items that can be put into a knapsack of a given total weight,\n    considering that items are grouped and within each group, items are mutually exclusive.\n\n    Args:\n        total_weight: An integer representing the total weight capacity of the knapsack.\n        items: A list of tuples, each representing an item. Each tuple contains three integers:\n               - The weight of the item.\n               - The value of the item.\n               - The group number to which the item belongs.\n\n    Returns:\n        An integer representing the maximum total value that can be achieved within the given constraints.\n\n    Example:\n    >>> max_grouped_knapsack_value(50, [(10, 60, 1), (20, 100, 1), (30, 120, 2)])\n    220\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    test1 = candidate(50, [(10, 10, 1), (20, 20, 1), (30, 35, 2)])\n    assert test1 == 55, f\"Test Case 1 failed: Expected 55, got {test1}\"\n\n    test2 = candidate(50, [(10, 60, 1), (20, 100, 1), (30, 120, 2)])\n    assert test2 == 220, f\"Test Case 2 failed: Expected 220, got {test2}\"\n\n    test3 = candidate(50, [(10, 60, 1), (20, 100, 2), (30, 120, 2)])\n    assert test3 == 180, f\"Test Case 3 failed: Expected 180, got {test3}\"\n\n    test4 = candidate(50, [(10, 40, 1), (15, 60, 1), (25, 90, 2), (35, 120, 3)])\n    assert test4 == 180, f\"Test Case 4 failed: Expected 180, got {test4}\"\n\n    test5 = candidate(30, [(5, 10, 1), (10, 20, 1), (15, 30, 2)])\n    assert test5 == 50, f\"Test Case 5 failed: Expected 50, got {test5}\"\n\ndef test_check():\n    check(max_grouped_knapsack_value)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List, Tuple\n\ndef max_grouped_knapsack_value(total_weight: int, items: List[Tuple[int, int, int]]) -> int:\n    \"\"\"\n    Calculates the maximum total value of items that can be put into a knapsack of a given total weight,\n    considering that items are grouped and within each group, items are mutually exclusive.\n\n    Args:\n        total_weight: An integer representing the total weight capacity of the knapsack.\n        items: A list of tuples, each representing an item. Each tuple contains three integers:\n               - The weight of the item.\n               - The value of the item.\n               - The group number to which the item belongs.\n\n    Returns:\n        An integer representing the maximum total value that can be achieved within the given constraints.\n\n    Example:\n    >>> max_grouped_knapsack_value(50, [(10, 60, 1), (20, 100, 1), (30, 120, 2)])\n    220\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:27:16.437709+00:00",
+  "raw_response": "```python\nfrom typing import List, Tuple\n\ndef max_grouped_knapsack_value(total_weight: int, items: List[Tuple[int, int, int]]) -> int:\n    from collections import defaultdict\n\n    # Group items by their group number\n    grouped_items = defaultdict(list)\n    for weight, value, group in items:\n        grouped_items[group].append((weight, value))\n\n    # Initialize DP table\n    dp = [0] * (total_weight + 1)\n\n    # Process each group\n    for group_items in grouped_items.values():\n        # Create a temporary DP table for the current group\n        temp_dp = dp[:]\n        for weight, value in group_items:\n            for w in range(total_weight, weight - 1, -1):\n                temp_dp[w] = max(temp_dp[w], temp_dp[w - weight] + value)\n        # Update the main DP table with the results from the current group\n        dp = temp_dp\n\n    return dp[total_weight]\n```",
+  "input_tokens": 269,
+  "output_tokens": 209,
+  "peak_allocated_gpu_mib": 29306.0966796875,
+  "peak_reserved_gpu_mib": 29504.0,
+  "generation_seconds": 7.406,
+  "code": "from typing import List, Tuple\n\ndef max_grouped_knapsack_value(total_weight: int, items: List[Tuple[int, int, int]]) -> int:\n    from collections import defaultdict\n\n    # Group items by their group number\n    grouped_items = defaultdict(list)\n    for weight, value, group in items:\n        grouped_items[group].append((weight, value))\n\n    # Initialize DP table\n    dp = [0] * (total_weight + 1)\n\n    # Process each group\n    for group_items in grouped_items.values():\n        # Create a temporary DP table for the current group\n        temp_dp = dp[:]\n        for weight, value in group_items:\n            for w in range(total_weight, weight - 1, -1):\n                temp_dp[w] = max(temp_dp[w], temp_dp[w - weight] + value)\n        # Update the main DP table with the results from the current group\n        dp = temp_dp\n\n    return dp[total_weight]\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 20, in <module>\n  File \"supplied_tests.py\", line 18, in test_check\n  File \"supplied_tests.py\", line 9, in check\nAssertionError: Test Case 3 failed: Expected 180, got 220\n",
+    "seconds": 0.132,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 20, in <module>\\n  File \\\"supplied_tests.py\\\", line 18, in test_check\\n  File \\\"supplied_tests.py\\\", line 9, in check\\nAssertionError: Test Case 3 failed: Expected 180, got 220\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

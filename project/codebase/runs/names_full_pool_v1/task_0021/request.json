@@ -1,0 +1,9 @@
+{
+  "task_id": 21,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef find_added_letter(s: str, t: str) -> str:\n    \"\"\"Given two strings s and t, where t is formed by randomly shuffling the characters in s and adding one extra letter at a random position.\n    Find the letter that was added in t.\n\n    Args:\n        s: The original string.\n        t: The shuffled string with one extra letter.\n\n    Returns:\n        The letter that was added in t.\n\n    Examples:\n        >>> find_added_letter(\"abcd\", \"abcde\")\n        'e'\n        >>> find_added_letter(\"\", \"y\")\n        'y'\n\n    Constraints:\n        0 <= len(s) <= 1000\n        len(t) == len(s) + 1\n        s and t contain only lowercase letters.\n    \"\"\"\n\n\nIMPLEMENTATION:\nfrom collections import Counter\n\ndef find_added_letter(s: str, t: str) -> str:\n    count_s = Counter(s)\n    count_t = Counter(t)\n    for letter in count_t:\n        if count_t[letter] != count_s.get(letter, 0):\n            return letter\n\n"
+    }
+  ]
+}

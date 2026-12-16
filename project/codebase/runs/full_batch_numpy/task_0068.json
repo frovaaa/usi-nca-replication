@@ -1,0 +1,29 @@
+{
+  "task_id": 68,
+  "original_mceval_id": "F#/34",
+  "prompt": "def final_position(commands: str, time: int) -> tuple[int, int]:\n    \"\"\"\n    Calculates the final position of a robot after executing a given command string for a specified duration.\n    The command string consists of characters 'E', 'S', 'W', 'N', representing movements east, south, west, and north, respectively.\n    The robot repeats the command string from the beginning if it reaches the end before the time is up.\n\n    Examples:\n    >>> final_position(\"ENWS\", 5)\n    (1, 0)\n    (Moves: E -> N -> W -> S -> E)\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate(\"ENWS\", 5) == (1, 0), \"Test Case 1 failed\"\n    assert candidate(\"NNSS\", 3) == (0, 1), \"Test Case 2 failed\"\n    assert candidate(\"SWNE\", 4) == (0, 0), \"Test Case 3 failed\"\n    assert candidate(\"EESSWWNN\", 8) == (0, 0), \"Test Case 4 failed\"\n    assert candidate(\"W\", 10) == (-10, 0), \"Test Case 5 failed\"\n    assert candidate(\"NESW\", 2) == (1, 1), \"Test Case 6 failed\"\n    assert candidate(\"SSSEEE\", 6) == (3, -3), \"Test Case 7 failed\"\n\ndef test_check():\n    check(final_position)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\ndef final_position(commands: str, time: int) -> tuple[int, int]:\n    \"\"\"\n    Calculates the final position of a robot after executing a given command string for a specified duration.\n    The command string consists of characters 'E', 'S', 'W', 'N', representing movements east, south, west, and north, respectively.\n    The robot repeats the command string from the beginning if it reaches the end before the time is up.\n\n    Examples:\n    >>> final_position(\"ENWS\", 5)\n    (1, 0)\n    (Moves: E -> N -> W -> S -> E)\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:27:12.452929+00:00",
+  "raw_response": "```python\ndef final_position(commands: str, time: int) -> tuple[int, int]:\n    x, y = 0, 0\n    directions = {'E': (1, 0), 'S': (0, -1), 'W': (-1, 0), 'N': (0, 1)}\n    for i in range(time):\n        command = commands[i % len(commands)]\n        dx, dy = directions[command]\n        x += dx\n        y += dy\n    return x, y\n```",
+  "input_tokens": 175,
+  "output_tokens": 113,
+  "peak_allocated_gpu_mib": 29269.2373046875,
+  "peak_reserved_gpu_mib": 29468.0,
+  "generation_seconds": 3.98,
+  "code": "def final_position(commands: str, time: int) -> tuple[int, int]:\n    x, y = 0, 0\n    directions = {'E': (1, 0), 'S': (0, -1), 'W': (-1, 0), 'N': (0, 1)}\n    for i in range(time):\n        command = commands[i % len(commands)]\n        dx, dy = directions[command]\n        x += dx\n        y += dy\n    return x, y\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.181,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

@@ -1,0 +1,9 @@
+{
+  "task_id": 34,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Select one local variable from this Python implementation. Return its existing name, a descriptive name that matches its role, and a misleading name that suggests a contradictory role. Do not change parameters or function names.\n\nUse valid Python identifiers, not sentences. Return only a JSON object with the fields original, descriptive and misleading. Return null if no suitable variable exists.\n\nExample output format:\n{\"original\": \"max_length\", \"descriptive\": \"longest_run_length\", \"misleading\": \"shortest_run_length\"}\n\nSPECIFICATION:\ndef construct_preorder(inorder: str, postorder: str) -> str:\n    \"\"\"This function reconstructs the preorder traversal of a binary tree from its inorder and postorder traversals.\n    The nodes of the binary tree are represented by distinct uppercase letters.\n    It is assumed that the tree has no more than 8 nodes.\n    Example:\n    >>> construct_preorder(\"DBEAC\", \"DEBCA\")\n    'ABCDE'\n    >>> construct_preorder(\"HGFEIDBA\", \"HGFIEDBA\")\n    'ABDEFGHI'\n    \"\"\"\n\nIMPLEMENTATION:\ndef construct_preorder(inorder: str, postorder: str) -> str:\n    if not inorder or not postorder:\n        return \"\"\n    \n    root = postorder[-1]\n    root_index = inorder.index(root)\n    \n    left_inorder = inorder[:root_index]\n    right_inorder = inorder[root_index + 1:]\n    \n    left_postorder = postorder[:root_index]\n    right_postorder = postorder[root_index:-1]\n    \n    left_preorder = construct_preorder(left_inorder, left_postorder)\n    right_preorder = construct_preorder(right_inorder, right_postorder)\n    \n    return root + left_preorder + right_preorder\n\n"
+    }
+  ]
+}

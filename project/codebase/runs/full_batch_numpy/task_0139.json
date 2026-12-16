@@ -1,0 +1,31 @@
+{
+  "task_id": 139,
+  "original_mceval_id": "Perl/24",
+  "prompt": "from typing import List\n\ndef remaining_trees(road_length: int, regions: List[List[int]]) -> int:\n    \"\"\"\n    Given the length of a road and a list of regions where trees need to be removed, \n    this function calculates the number of trees remaining on the road after the removal.\n    Each region is represented by a pair of integers indicating the start and end points.\n    The road is represented as a number line with trees at every integer point.\n    The function returns the number of trees remaining after the removal.\n    >>> remaining_trees(1000, [[200, 300], [400, 500], [600, 700]])\n    698\n    >>> remaining_trees(500, [[100, 200], [300, 400]])\n    299\n    \"\"\"\n",
+  "tests": "def check(candidate):\n    assert candidate(1000, [[200, 300], [400, 500], [600, 700]]) == 698\n    assert candidate(500, [[100, 200], [300, 400]]) == 299\n    assert candidate(100, [[20, 30], [40, 50], [60, 70]]) == 68\n    assert candidate(50, [[10, 20], [30, 40]]) == 29\n    assert candidate(1000, [[200, 300], [400, 500], [600, 700], [800, 900]]) == 597\n    print(\"All tests passed\")\n\ncheck(remaining_trees)\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef remaining_trees(road_length: int, regions: List[List[int]]) -> int:\n    \"\"\"\n    Given the length of a road and a list of regions where trees need to be removed, \n    this function calculates the number of trees remaining on the road after the removal.\n    Each region is represented by a pair of integers indicating the start and end points.\n    The road is represented as a number line with trees at every integer point.\n    The function returns the number of trees remaining after the removal.\n    >>> remaining_trees(1000, [[200, 300], [400, 500], [600, 700]])\n    698\n    >>> remaining_trees(500, [[100, 200], [300, 400]])\n    299\n    \"\"\"\n"
+    }
+  ],
+  "status": "assertion_failure",
+  "timestamp_utc": "2026-11-19T22:34:51.067557+00:00",
+  "raw_response": "```python\nfrom typing import List\n\ndef remaining_trees(road_length: int, regions: List[List[int]]) -> int:\n    \"\"\"\n    Given the length of a road and a list of regions where trees need to be removed, \n    this function calculates the number of trees remaining on the road after the removal.\n    Each region is represented by a pair of integers indicating the start and end points.\n    The road is represented as a number line with trees at every integer point.\n    The function returns the number of trees remaining after the removal.\n    >>> remaining_trees(1000, [[200, 300], [400, 500], [600, 700]])\n    698\n    >>> remaining_trees(500, [[100, 200], [300, 400]])\n    299\n    \"\"\"\n    removed = [False] * (road_length + 1)\n    for start, end in regions:\n        for i in range(start, end + 1):\n            removed[i] = True\n    return road_length - sum(removed)\n```",
+  "input_tokens": 237,
+  "output_tokens": 245,
+  "peak_allocated_gpu_mib": 29294.7509765625,
+  "peak_reserved_gpu_mib": 29498.0,
+  "generation_seconds": 8.49,
+  "code": "from typing import List\n\ndef remaining_trees(road_length: int, regions: List[List[int]]) -> int:\n    \"\"\"\n    Given the length of a road and a list of regions where trees need to be removed, \n    this function calculates the number of trees remaining on the road after the removal.\n    Each region is represented by a pair of integers indicating the start and end points.\n    The road is represented as a number line with trees at every integer point.\n    The function returns the number of trees remaining after the removal.\n    >>> remaining_trees(1000, [[200, 300], [400, 500], [600, 700]])\n    698\n    >>> remaining_trees(500, [[100, 200], [300, 400]])\n    299\n    \"\"\"\n    removed = [False] * (road_length + 1)\n    for start, end in regions:\n        for i in range(start, end + 1):\n            removed[i] = True\n    return road_length - sum(removed)\n",
+  "test_result": {
+    "status": "assertion_failure",
+    "error_type": "AssertionError",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\n  File \"supplied_tests.py\", line 9, in <module>\n  File \"supplied_tests.py\", line 2, in check\nAssertionError\n",
+    "seconds": 0.126,
+    "stdout": "RESULT:{\"status\": \"assertion_failure\", \"error_type\": \"AssertionError\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<stdin>\\\", line 8, in <module>\\n  File \\\"supplied_tests.py\\\", line 9, in <module>\\n  File \\\"supplied_tests.py\\\", line 2, in check\\nAssertionError\\n\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}

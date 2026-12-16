@@ -1,0 +1,29 @@
+{
+  "task_id": 166,
+  "original_mceval_id": "Racket/4",
+  "prompt": "from typing import List\n\ndef last_stone_weight(stones: List[int]) -> int:\n    \"\"\"Given a list of stone weights (each weight is a positive integer), this function simulates a process\n    where in each round, the two heaviest stones are smashed together. The possible outcomes are:\n    - If x == y (both stones have the same weight), both stones are completely smashed;\n    - If x != y (stones have different weights), the stone with weight x is completely smashed, and\n      the stone with weight y has a new weight of y-x.\n    The process is repeated until at most one stone remains. The function returns the weight of this remaining\n    stone, or 0 if no stones are left.\n\n    Examples:\n    >>> last_stone_weight([2, 7, 4, 1, 8, 1])\n    1\n    >>> last_stone_weight([10])\n    10\n    \"\"\"",
+  "tests": "def check(candidate):\n    assert candidate([2, 7, 4, 1, 8, 1]) == 1\n    assert candidate([10]) == 10\n    assert candidate([8, 10, 4]) == 2\n    assert candidate([20, 15, 10, 5]) == 0\n    assert candidate([]) == 0\n\ndef test_check():\n    check(last_stone_weight)\n\ntest_check()\n",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Complete the following Python function.\nReturn the complete Python code, including imports, without explanations.\n\nfrom typing import List\n\ndef last_stone_weight(stones: List[int]) -> int:\n    \"\"\"Given a list of stone weights (each weight is a positive integer), this function simulates a process\n    where in each round, the two heaviest stones are smashed together. The possible outcomes are:\n    - If x == y (both stones have the same weight), both stones are completely smashed;\n    - If x != y (stones have different weights), the stone with weight x is completely smashed, and\n      the stone with weight y has a new weight of y-x.\n    The process is repeated until at most one stone remains. The function returns the weight of this remaining\n    stone, or 0 if no stones are left.\n\n    Examples:\n    >>> last_stone_weight([2, 7, 4, 1, 8, 1])\n    1\n    >>> last_stone_weight([10])\n    10\n    \"\"\""
+    }
+  ],
+  "status": "passed",
+  "timestamp_utc": "2026-11-19T22:38:09.824346+00:00",
+  "raw_response": "```python\nfrom typing import List\nimport heapq\n\ndef last_stone_weight(stones: List[int]) -> int:\n    stones = [-stone for stone in stones]  # Convert to max-heap by negating values\n    heapq.heapify(stones)\n    \n    while len(stones) > 1:\n        first = -heapq.heappop(stones)\n        second = -heapq.heappop(stones)\n        if first != second:\n            heapq.heappush(stones, -(first - second))\n    \n    return -stones[0] if stones else 0\n```",
+  "input_tokens": 247,
+  "output_tokens": 124,
+  "peak_allocated_gpu_mib": 29296.26953125,
+  "peak_reserved_gpu_mib": 29500.0,
+  "generation_seconds": 4.415,
+  "code": "from typing import List\nimport heapq\n\ndef last_stone_weight(stones: List[int]) -> int:\n    stones = [-stone for stone in stones]  # Convert to max-heap by negating values\n    heapq.heapify(stones)\n    \n    while len(stones) > 1:\n        first = -heapq.heappop(stones)\n        second = -heapq.heappop(stones)\n        if first != second:\n            heapq.heappush(stones, -(first - second))\n    \n    return -stones[0] if stones else 0\n",
+  "test_result": {
+    "status": "passed",
+    "seconds": 0.131,
+    "stdout": "RESULT:{\"status\": \"passed\"}\n",
+    "stderr": ""
+  },
+  "test_image": "sha256:42155eb01f96c9d50f7939c6aff884f7952dbcb215658a5eebe673fd228e14ba",
+  "test_timeout_seconds": 20
+}
